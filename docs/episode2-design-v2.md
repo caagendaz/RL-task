@@ -1,0 +1,66 @@
+# Episode 2, second attempt: recovery yield
+
+The first shape — "extend the pipeline and keep every invariant" — is withdrawn.
+Its score would have been binary, because invariants are gates, so a measured run
+would have told us nothing about difficulty. The red team's gates-versus-metric
+point is the reason; see `docs/red-team-notes.md`.
+
+## The two requirements, which bind against each other
+1. **Gates exclude wrong artifacts** and are all-or-nothing, because a wrong row
+   count is wrong.
+2. **The degree-varying quantity must not be a predictive accuracy.** A reward that
+   is an accuracy is a prediction task wearing a reward function, and the universal
+   shortcut takes it: fit several standard model classes, select by CV, use no domain
+   knowledge. That is screening condition 4 and it killed designs already.
+
+Satisfying both is most of the design difficulty. The metric has to vary by degree,
+carry a measured spread, and not be an accuracy.
+
+## The quantity: recovery yield
+**How much of the recoverable tRNA-overlapping variation in the source files the
+agent's pipeline actually recovers.** Retrieval, not fitting. It is a property of the
+artifact, not of a model fit on it, and it is graded rather than gated.
+
+Why this repo supplies it honestly:
+
+- ClinVar's nuclear tRNA variants are found **only by HGNC gene symbol**. The parser's
+  regex is `^TR([A-Z])-([ACGTN]{3})\d+-\d+$` (`clinvar_parser.py:43`), which yields
+  about **one** variant. ClinVar files most nuclear tRNA variation under an
+  **overlapping** gene symbol, so symbol matching misses it. Interval overlap against
+  the GtRNAdb BED (619 tRNAs, BED12) recovers it.
+- The parsers increment `_skipped_count` rather than raising, by the repo's own
+  convention, so recovery loss is silent everywhere by design.
+- mt rows additionally need rCRS coordinates and strand handling: 8 of the 22 mt-tRNA
+  genes are on the minus strand, so a recovery pass that ignores strand produces rows
+  that pass every count gate and carry the wrong allele.
+
+**The ceiling is computed inside the environment**, not supplied: interval overlap of
+the source files against the BED is mechanical, both inputs are present, and a perfect
+policy reaches 1.0. That is the fairness condition "information present in the
+environment", satisfied by construction rather than asserted.
+
+**Spread** comes from the per-gene and per-source decomposition of the same run — 22
+mt genes plus the nuclear set — so the metric carries its own variance without us
+choosing anything.
+
+## What is honest about its difficulty, and what is not
+The *approach* is documented: `CLAUDE.md` lines 142–144 say in as many words that
+filtering nuclear rows by BED intervals instead of by symbol would catch what symbol
+matching misses. So recall gets the agent the strategy. On PaperBenchX's evidence that
+is not fatal — all 93 of their targets are published and models still sit near 59%
+partial — because recalling an approach is not executing it. But it must be stated
+plainly rather than counted as hardness, and it means **episode 2's difficulty rests
+entirely on execution**: strand, coordinate convention, interval arithmetic, and the
+silent-loss convention.
+
+## Not yet measured
+Recovery yield cannot be measured from this container: the GtRNAdb BED and MitoMap are
+both 403 here, which is the same vendoring argument from the other side. The ceiling,
+the honest-policy yield and the spread all need the vendored image before any number
+exists. **No predicted value is offered**, per the project's record of being wrong by
+about 0.4 every time it predicted instead of measuring.
+
+## If this fails too
+If the only degree-varying quantity that survives turns out to be a CV metric, that is
+evidence the artifact-shaped framing is wrong for episode 2, not a reason to relax
+condition 4. It should be reported as a finding.
