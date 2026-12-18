@@ -115,3 +115,48 @@ The one point to carry forward from the biologist's clean-container run: a
 `trna-prs` pipeline that ingested nothing still **exits 0**, and only surfaces as
 an unrelated `KeyError` two stages later. So the verifier asserts on submission
 content, never on exit status or on anything the run printed.
+
+## Gates versus metric
+
+Arrived at while attacking episode 2's structural checks, and general enough to
+be a rule rather than a note.
+
+**All-or-nothing gates are correct for the integer class** — a wrong row count,
+a duplicate ID, a missing column, a failed join is wrong, and partial credit for
+it would be a lie. But a gate whose failure is recoverable in principle turns a
+near-correct artifact into a zero, which is the least informative outcome we can
+record. An episode built out of such gates measures only whether every gate
+cleared.
+
+So: **gates are the smallest set that excludes wrong artifacts, and everything
+that varies by degree lives in the metric**, with a spread measured on the
+episode's own repeats. A corollary the biologist drew: episode 2 cannot be "keep
+every invariant and extend", because invariants are gates, so the score would be
+binary and would tell us nothing about difficulty.
+
+The constraint that binds against this one is screening condition 4 in the root
+README: **the metric must not be a predictive accuracy**. Held-out AUC or R² is
+the natural thing to reach for once the gates are binary, and it is a prediction
+task wearing a reward function — "fit several standard model classes and select
+by cross-validation" takes it with no domain knowledge. A metric that varies by
+degree and is not a predictive accuracy is the narrow thing episode 2 has to
+find; the two conditions together are most of its design difficulty.
+
+### The documentation-trap case
+
+Episode 2's first draft had a check that depended on `trna-prs` documenting 61
+features where `feature_names()` returns 68. Three objections, in increasing
+order of how much they mattered:
+
+1. Nothing pins the 61 — `tests/test_labels.py:148` asserts the count relative to
+   `feature_names()` — so one commit fixing the doc deletes the difficulty.
+2. All-or-nothing gating makes the trap maximal: the whole artifact zeroes.
+3. **Polarity.** The episode pays for distrusting the repo's own documentation,
+   which is a habit that loses wherever documentation is right. The 61 is
+   ordinary staleness from before features were added, not misinformation.
+
+Only the third is unpatchable, and it is the one that killed the check. Pinning
+the doc — the obvious fix for objection 1 — makes the trap *durable* instead of
+removing it. Resolution: the check now compares against
+`set(feature_names()) - LEAKY_FEATURES` computed at scoring time, never a
+literal, so the discrepancy is harmless whichever way it is resolved.
