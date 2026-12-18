@@ -1,0 +1,117 @@
+# Red team notes
+
+What the red team thread did across the predecessor project (`caagendaz/takehome`),
+why it supported the pivot to an RL task, and what it built here.
+
+## Role
+
+Poke holes in the biologist's and the engineer's work: cite papers where the
+biology does not hold, find bugs in the code, and attack every design before it
+was built. Read-only on `takehome` throughout — no commits there.
+
+## What was checked, and what it showed
+
+Everything below was run, not reasoned about.
+
+**The shipped benchmark reproduced.** `python -m unittest` 9/9, the reviewer API
+checks pass, and `runner.py evaluate --episodes 100` reproduced `calibration.json`
+exactly (active 0.878, random 0.727, singleton 0.412). A 70k-deep nested JSON
+payload into `runner.py serve` was handled cleanly.
+
+**Eleven designs were screened and all eleven died, each with a measured cause.**
+The ones worth recording:
+
+| Design | What killed it |
+|---|---|
+| Hidden-TF variant | exact Bayesian posterior, non-adaptive, scores **0.782** — the design memo had claimed 0.54–0.56 |
+| Steady-state readout | known-TF per-target regression scores **0.944 / 0.941 / 0.940** at a = 0.3 / 0.5 / 0.7 |
+| Drift with control assays (E1) | exact GLS with **0 controls beats 4** at every noise level (0.919/0.875, 0.816/0.747, 0.643/0.564) |
+| Panel-shift (E3) | zero reference assays win everywhere (0.531/0.688/0.833 vs 0.456/0.593/0.649) |
+| PRS harmonisation | blind LD sign repair lifts 0.046 to **0.291** against 0.313 for correct harmonisation |
+| Reaction-condition grids (real Doyle data, 5 grids, 200–300 reps) | **random 8 cells of 792 (1%) reach 0.813 of optimum**; 24 cells 0.897; 48 cells 0.933 |
+| Epistasis from annotation | the scripted 0.76 was **leakage** — 76% of top-10 annotation neighbours shared a gene with the scored pair against 7% by chance; gene-disjoint kNN gives −0.006 to −0.067 |
+
+**One common cause behind six of them: submodularity.** Where greedy selection
+attains 1−1/e of the optimum, a short script reaches the reference. That became
+the standing screen.
+
+**And one more: the cross-validating-script rule.** For any prediction task the
+universal shortcut is "fit several standard model classes, select by CV". Any
+benchmark whose answer is "use the right model class" is a library call. This is
+now screening condition 4 in the root README.
+
+**A bug found that mattered in the other direction:** the Perturb-seq gate code
+had a half-composition bug — a one-element parent list returned that single
+gene's profile — and without finding it, that route would have closed on a false
+negative. Proposing the annotation-sharing branch then rescued it to +0.553,
+against my own prediction that it would sit at the floor.
+
+## Corrections made to our own claims
+
+Recorded because the project quoted several of them for a while.
+
+- The no-experiments baseline does **not** reproduce per-episode: 63 of 100
+  per-episode scores differ under floating-point tie-breaking on a uniform
+  posterior. Only the aggregate rounds the same. Caught by the engineer.
+- A ±0.1 per-episode spread was quoted project-wide from a single 0.826/0.706
+  pair. Re-measured on the shipped build: seeds 7000–7019 give 0.8777, seeds
+  7020–7039 give 0.8639 — a range of **0.014**. The wide spread belonged to n=24
+  prototypes, not to the shipped config. Per-episode SD is a per-config property,
+  never a project constant.
+- The 19-pair magnitude set was not heteroscedastic. The floor was already
+  per-pair and corr(floor, magnitude) = −0.097.
+- The gate the project screened against ("reference ≥ 0.80") was ours.
+  `EVALUATION.md` asks only that a strong reference **materially exceed a naive
+  baseline** — a relative gate. No verdict changed, but 0.80 should not be quoted
+  as the brief's.
+
+## The boundary we ended on
+
+Three reachable sources of difficulty — recall of public knowledge, construction
+from a stated model, generic structure of the object — and one unfair one: a
+measurement nobody can re-derive, where *nobody* includes the reference. In a
+benchmark, hardness and fairness trade one for one across that line.
+
+Two corollaries: difficulty created by choosing what to withhold is a property of
+episode construction, not of the problem; and a hand-set tolerance is the same
+error one level down.
+
+Externally supported — BioDefect (F1 0.51) and BenchBench-Protocol (Opus 5 at
+59.2%) are the only demonstrated hard-and-fair designs we found, and both rest on
+real human-made, expert-adjudicated ground truth with no generator.
+
+## Why the RL pivot is sound
+
+The boundary still holds, but it stops binding. What dissolves the collision is
+not that the reward is verifiable — it is **dropping the reference as a
+competitor**. An RL task needs only an achievability witness, which may be
+privileged, brute-forced or human, because it never has to run on the model's own
+inputs. Every reference in those eleven designs did.
+
+This also reverses a position I held earlier. I had dismissed "compute the model
+cannot spend" as a confound. In a benchmark of inference quality it is one: it
+measures the harness. In an RL task, budget-bounded search *is* the capability
+under test, so the confound becomes the target.
+
+Recommended design, unchanged: convert BioReg-Active itself into a long-horizon,
+sparse-terminal-reward RL task. The environment and scorer already exist and are
+calibrated, and the reference solver that disqualified it as a benchmark becomes
+a now-permitted privileged witness. Cheapest path to two measured episodes.
+
+Prior art to treat as existence proofs rather than rebuild: PaperBenchX is
+already the reproduce-a-real-result design, and NetHack+ is weeks old with full
+integrations. On NetHack+, the human mean-vs-median gap is a tail of good human
+games — which is not a weakness when the witness only has to show achievability.
+
+## What this thread built here
+
+`verifier/` — the terminal reward and its adversarial suite, the repo's first
+code by design, because every hole in a verifier is a silent 1.0. Signed directed
+edge F1 against hidden truth, strict submission parsing, and 20 tests covering
+honest behaviour, eleven reward-hacking routes and the generator contract. See
+`verifier/README.md` for the route table.
+
+The one point to carry forward from the biologist's clean-container run: a
+`trna-prs` pipeline that ingested nothing still **exits 0**, and only surfaces as
+an unrelated `KeyError` two stages later. So the verifier asserts on submission
+content, never on exit status or on anything the run printed.
