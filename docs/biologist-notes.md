@@ -117,3 +117,34 @@ Settled with the researcher. **Repeats on one episode, not one run each on two.*
 
 ### One sentence for the episode 1 spec, verbatim
 The repo's conventions require parsers to increment `_skipped_count` rather than raise on bad rows, so **silent row loss is the house style and only an exact count can see it.** The convention is documented in the repo's own `CLAUDE.md`, so the agent has every opportunity to infer it and will mostly not act on it — route-one knowledge that does not become route-one behaviour, which is the first such gap this project has found.
+
+## 4. One principle, derived twice from opposite ends
+
+Settled with the red team after the verifier landed. **The harness must never report
+success for an absence.** These are one failure mode, not four:
+
+- an empty truth set scoring a free 1.0 (generator side);
+- zero rows ingested with exit status 0 (environment side, measured above);
+- a missing or malformed submission scored as a number rather than rejected;
+- an exit code with nothing behind it.
+
+All four get an error, never a score. The verifier already does this on the
+generator side — `ValueError` on empty truth or duplicate gene names rather than a
+reward — and episode 1's scorer must do it on the artifact side, by asserting on
+exact row counts rather than on completion.
+
+It is worth recording that this arrived from two directions independently: from
+attacking the reward, and from running the candidate pipeline and watching it
+succeed at nothing.
+
+## 5. A claim of mine, narrowed
+
+I argued that a withheld-generator variant of BioReg-Active "collides with
+submodularity again". That is overstated, and the red team's correction is right:
+our submodularity result was measured with the generator **known**, so greedy had a
+correct objective to be greedy over and the 1−1/e guarantee was over something the
+selector could evaluate. Withhold the generator and the agent must learn the
+objective while selecting against it, so the guarantee does not transfer
+automatically. It may still hold empirically — a wrong-but-reasonable surrogate
+getting most of the way is exactly what killed the drift and panel-shift designs —
+but that is unmeasured and should not be asserted either way.
