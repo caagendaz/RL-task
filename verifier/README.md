@@ -50,3 +50,34 @@ beats low precision on many: two correct edges against a four-edge truth scores
 2/3, not 1/2. That is intended — abstention from an uncertain edge is a real
 decision — but it means the achievability witness has to be reported as an F1
 distribution, not as an edge count.
+
+## Two entry points
+
+`reward.terminal_reward` assumes a **submission object** — a structured answer the
+agent hands over. An episode whose deliverable is a **file** does not fit it, so
+`artifact.score_artifact` is a second entry point rather than a wrapper: the
+artifact has to be read before anything can be scored, and reading is an attack
+surface a submission object does not have.
+
+Both enforce the same three-way split, which is the principle this repo arrived at
+from two directions — attacking the reward, and watching a pipeline succeed at
+nothing:
+
+| Condition | Result |
+|---|---|
+| Truth absent, malformed, or a score outside [0, 1] | **raise** — a generator fault, never a reward |
+| Artifact missing, empty, unparseable, failing a structural check, or not regenerated | **0.0** — never an exception, never partial credit |
+| Readable and structurally sound | scored |
+
+**The harness must never report success for an absence.** An empty truth set, zero
+rows ingested, a missing submission and a bare exit code are one failure mode.
+
+`structural_checks` are named predicates and tolerance-free by construction — row
+counts, required columns, ID uniqueness, join rates, value domains. A hand-set
+tolerance is the same error one level down, so anything needing one belongs in the
+scored quantity, with the tolerance derived from the episode's own repeated
+measurement and kept private.
+
+`provenance` is optional and exists for one attack: a file copied from the
+episode's inputs can satisfy every structural check. Pair it with a clean-container
+rerun so only regenerated outputs count.
