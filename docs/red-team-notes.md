@@ -160,3 +160,38 @@ the doc — the obvious fix for objection 1 — makes the trap *durable* instead
 removing it. Resolution: the check now compares against
 `set(feature_names()) - LEAKY_FEATURES` computed at scoring time, never a
 literal, so the discrepancy is harmless whichever way it is resolved.
+
+## Ask for the denominator first
+
+Episode 2 died on a measurement that cost two downloads and two joins, and no
+model calls. Recording the rule because it is the cheapest screen we found.
+
+**Before proposing a quantity, ask whether it has a denominator.** A metric needs
+headroom at the top and enough items at the bottom; either one missing makes it
+useless, and both are usually knowable before any environment exists.
+
+The two failure shapes, both hit by episode 2:
+
+- **No headroom.** The mt half of the recovery-yield metric was bounded by a
+  curated 22-gene map that is complete by construction, and the existing code
+  already recovers chrM. A metric with no headroom is a gate wearing a metric's
+  clothes: near-1.0 for any pipeline that works, near-0 for one that does not.
+- **Small denominator.** The nuclear half was meant to supply the headroom. The
+  interval join found 1,401 ClinVar GRCh38 rows overlapping a nuclear tRNA
+  against 48 by symbol match — 29-fold, apparently vindicating the target repo's
+  own caveat. But 694 are copy number gains, 593 copy number losses, and 1,347 of
+  1,401 span over 100 kb. **The small-variant denominator is 30 rows, 29 of them
+  SNVs.** Yield then moves in 3.3-point steps and one recovered variant reads as a
+  capability gap — the Doyle grids' 0.48–0.71 per-replicate SD in a new costume.
+
+The substitution in that measurement does not change the conclusion: GtRNAdb 403s
+from our containers, so nuclear coordinates came from the RefSeq GRCh38
+annotation, which is tRNAscan-SE-derived like GtRNAdb — 669 nuclear features
+against GtRNAdb's 619. An 8% difference in interval count cannot move 30 into the
+thousands, and the verdict turns on that gap, not on the exact count.
+
+A by-product worth more than the dead episode: `trna-prs`'s caveat that BED
+interval filtering would catch nuclear variants missed by symbol matching is
+**true in row count and false in substance** — the extra rows are chromosomal CNVs
+that merely span the gene. ClinVar holds roughly 30 nuclear tRNA small variants in
+total, which is also why no nuclear tRNA variant-effect model exists.
