@@ -64,3 +64,38 @@ about 0.4 every time it predicted instead of measuring.
 If the only degree-varying quantity that survives turns out to be a CV metric, that is
 evidence the artifact-shaped framing is wrong for episode 2, not a reason to relax
 condition 4. It should be reported as a finding.
+
+## The ceiling is a choice, and the choice is published
+
+The red team attacked the "mechanical ceiling" claim and it does not survive as
+stated. `docs/red-team-ceiling-attack.md` has the five conventions with line
+references; I verified the three load-bearing ones against `vcf_parser.py` directly:
+
+- **`_lookup_trna_region` tests POS alone** (`vcf_parser.py:318`:
+  `interval["start"] <= pos <= interval["end"]`) — a point, not the variant's span. So
+  **indel normalisation decides membership at both edges.** Left-anchored VCF indels
+  carry POS at the base before the event, so an insertion at a tRNA's first base has
+  POS equal to `chromStart`, and the `int(start) + 1` BED-to-1-based conversion
+  (`:346`) puts it outside the gene; right-aligned, the same variant is inside. Yield
+  lost to that is not a capability, and it is invisible in the aggregate.
+- **The loop returns on the first containing interval** (`:319`), so a variant inside
+  two overlapping loci is attributed by BED file order. The total is unaffected — but
+  the per-gene decomposition is my spread source, so **the assignment rule must be
+  fixed before any spread is quoted.**
+- **`load_trna_bed` drops every non-chrM interval before reading the BED** (`:331`), so
+  the 22 mt genes come from the curated `MT_TRNA_GENE_MAP` and the nuclear set from the
+  BED. **Two sources define the ceiling, not one.**
+
+**The remedy is not to define the edges correctly**, because there is no correct answer
+at the edges. It is to **state the predicate publicly and in full**: edge conventions
+public, only tolerances private. That is the opposite split from the metric and it is
+the right way round — an agent that loses yield to a defensible convention it was never
+told is being graded on a hidden tolerance.
+
+**Then measure the ceiling's sensitivity** across the five alternatives. If the yield
+ordering holds, the choice does not bind, which is itself a result. If the ceiling
+moves materially, withdraw the mechanical claim rather than patch it. This needs the
+vendored image; it cannot be run from here.
+
+What survives unchanged: computing the ceiling **inside** the environment is what holds
+a perfect policy at 1.0, and that is still sound.
