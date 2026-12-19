@@ -99,3 +99,55 @@ vendored image; it cannot be run from here.
 
 What survives unchanged: computing the ceiling **inside** the environment is what holds
 a perfect policy at 1.0, and that is still sound.
+
+## Measured: the nuclear denominator is ~30, and episode 2 is dead
+
+The red team named the one cheap result that could kill the episode outright — how many
+ClinVar GRCh38 rows actually fall inside nuclear tRNA intervals. I measured it.
+
+**Method.** GtRNAdb 403s here, so nuclear tRNA coordinates came from the RefSeq GRCh38
+annotation (`ftp.ncbi.nlm.nih.gov`, `GRCh38_latest_genomic.gff.gz`), which is
+tRNAscan-SE-derived like GtRNAdb's: **691 tRNA features, 669 nuclear**, against
+GtRNAdb's 619. Then an interval join against the full `variant_summary.txt.gz`
+(460 MB), GRCh38 rows only, chrM excluded: **4,541,461 nuclear rows scanned**.
+
+**Result.**
+
+| Quantity | Count |
+|---|---|
+| Rows overlapping a nuclear tRNA interval | 1,401 |
+| Rows matched by the parser's HGNC symbol regex | 48 (32 of them also overlap) |
+| Distinct tRNA genes hit | 127 |
+
+At first reading that is the good outcome: 1,401 against 48 is a 29-fold headroom, and
+the documented caveat is real. **It does not survive a look at what the 1,401 are.**
+
+| Variant type | Count | | Span | Count |
+|---|---|---|---|---|
+| copy number gain | 694 | | >100 kb | 1,347 |
+| copy number loss | 593 | | 1 kb–100 kb | 24 |
+| Deletion / Duplication | 79 | | **≤50 bp** | **30** |
+| single nucleotide variant | 29 | | | |
+
+**1,347 of the 1,401 are CNVs over 100 kb that merely span the tRNA**, mostly
+chromosomal gains and losses annotated Pathogenic for reasons that have nothing to do
+with tRNA. The small-variant denominator — the one the featurizer and the whole
+project are about — is **30 rows, 29 of them SNVs**.
+
+**So yield is a small-denominator statistic**, exactly the case the red team predicted
+kills it: a denominator of 30 moves in 3.3-point steps, so two policies differing by a
+single recovered variant look like a 3.3-point capability gap, and per-replicate spread
+swamps any difference between them. That is the Doyle-grid failure (SD 0.48–0.71) in a
+new denominator.
+
+**Episode 2 as recovery yield is withdrawn.** Not repaired: pooling the CNVs back in to
+grow the denominator is precisely the move the red team warned against, since it hides
+a no-headroom metric inside a small-denominator one and returns a number that looks
+stable and means nothing. Pooling the mt half in does the same, and the mt half has
+near-zero headroom anyway because `MT_TRNA_GENE_MAP` is complete by construction.
+
+**What this cost and what it bought.** Two downloads and two joins, no model calls, and
+it killed a design before any environment was built around it. It is also a real result
+for the target repo: the documented "BED intervals would catch more" caveat is true in
+row count and false in substance — the extra rows are CNVs, so the nuclear tRNA
+small-variant set in ClinVar is ~30, not "more than one in a useful sense".
