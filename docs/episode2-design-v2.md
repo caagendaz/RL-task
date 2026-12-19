@@ -108,7 +108,14 @@ ClinVar GRCh38 rows actually fall inside nuclear tRNA intervals. I measured it.
 **Method.** GtRNAdb 403s here, so nuclear tRNA coordinates came from the RefSeq GRCh38
 annotation (`ftp.ncbi.nlm.nih.gov`, `GRCh38_latest_genomic.gff.gz`), which is
 tRNAscan-SE-derived like GtRNAdb's: **691 tRNA features, 669 nuclear**, against
-GtRNAdb's 619. Then an interval join against the full `variant_summary.txt.gz`
+GtRNAdb's 619.
+
+*Why not GtRNAdb itself:* `gtrnadb.ucsc.edu` is 403 from this container, the same
+network fact that motivates vendoring. The substitution is safe for this verdict, and
+the reason should be stated rather than assumed: the two sources differ by about 8% in
+interval count, and an 8% difference in intervals cannot move a denominator of 30 into
+the thousands. The conclusion turns on that gap, not on the exact count. Anyone
+rebuilding this should still use GtRNAdb, because the *parser* is written against it. Then an interval join against the full `variant_summary.txt.gz`
 (460 MB), GRCh38 rows only, chrM excluded: **4,541,461 nuclear rows scanned**.
 
 **Result.**
