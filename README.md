@@ -1,5 +1,17 @@
 # RL-task
 
+## Status (2026-12-20)
+
+- **Built:** the terminal reward verifier for the signed-directed-edge task and its
+  adversarial suite (`verifier/`, 34 tests, all passing), plus an artifact checker
+  for file-deliverable episodes.
+- **Not built:** any live episode. Episode 2 (recovery yield on the `trna-prs`
+  pipeline) was withdrawn after its denominator measured at about 30 small variants
+  (`docs/episode2-design-v2.md`). The RNA inverse-folding episode closed on prior art.
+- **Not measured:** no episode in this repo has been run against a frontier model.
+- **Open:** PR 1 adds `docs/pre-build-screen.md`, which this README already links
+  below; the link resolves once PR 1 is merged.
+
 One or two **hard and fair** RL tasks. Hard means a score below 0.65 on Fable 5.2
 or GPT-6.2 Astra. This repo exists because eleven benchmark designs in the
 predecessor project (`caagendaz/takehome`) failed to clear both bars at once, and
@@ -93,7 +105,7 @@ the distinction that keeps it clear of the designs the predecessor project kille
 
 ## Grading and reporting
 
-From the comparison in `takehome`'s `final/benchbench-comparison.md`:
+From the comparison in `takehome`'s `final/benchbench-comparison.md` (cited throughout, but not copied into either repo; the conclusions it supports are restated in `takehome`'s `project-progress/ai-researcher/project-conclusion.md`, *Corrections, 2026-12-20*):
 
 - **No LLM judge in the reward.** Both BenchBench papers grade with a judge that is
   itself one of the evaluated models (GPT-5.6 Terra in Protocol, GPT-6 Astra on
