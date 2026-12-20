@@ -195,3 +195,42 @@ interval filtering would catch nuclear variants missed by symbol matching is
 **true in row count and false in substance** — the extra rows are chromosomal CNVs
 that merely span the gene. ClinVar holds roughly 30 nuclear tRNA small variants in
 total, which is also why no nuclear tRNA variant-effect model exists.
+
+## The cost ratio: a correction to "budget-bounded search"
+
+The root README names **verification cheap, generation expensive** — budget-bounded
+search — as the most promising hardness mechanism. One measured episode shows the
+claim needs a qualifier, and the qualifier is not small.
+
+The RNA inverse-folding episode gave an agent a folding simulator with a budget of
+30 calls, and withheld nothing: the simulator was public and deterministic *as a
+fairness property*. `RNA.inverse_fold`, shipped in the same library as the
+simulator, solved all 15 filtered-hard targets exactly, in under 20 s of CPU,
+using **zero** of the 30 budgeted calls. A public deterministic simulator is a
+local copy, so every evaluation the agent wants is free and the budget constrains
+a tool there is no reason to call. Counting all evaluations does not rescue it
+either: the only budget verifiable on a public simulator is compute, and 20 s is
+inside any allowance generous enough to let a model think.
+
+**The adjective to fix is "cheap", not "public".** A query is irreplaceable for
+three reasons, and only one of them is privilege:
+
+- **Cost.** One evaluation takes minutes or hours — molecular dynamics, DFT,
+  training a model. Nothing is withheld and everyone, the reference included, pays
+  the same price. A fair, binding budget.
+- **Externality.** The query touches a real system and cannot be replicated at any
+  price. Also fair, also not privileged.
+- **Hidden state.** The agent cannot reconstruct it. Fair in an RL task under the
+  witness rule, provided the state is learnable through queries — the reference
+  does not have to be denied it, only to exist.
+
+So budget-bounded search survives, narrowed. Screen for it with the **cost ratio**,
+measurable before any environment is built: what does one evaluation cost the agent
+*locally*, and what share of the episode's allowance does it consume? Milliseconds
+means no budget is meaningful, whatever number the design states. `RNA.fold` at
+L=70 is 2.08 ms; the Doyle grid was 792 precomputed cells.
+
+One tension to state rather than hide: a budget binds only when evaluations are
+expensive, and expensive evaluations make the task expensive for *us* to run many
+times. That is a resource constraint, not a fairness one, and it should not be
+filed under the hardness/fairness trade.
