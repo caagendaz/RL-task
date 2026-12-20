@@ -47,6 +47,21 @@ Not from hard knowledge — that is route one. From the dynamics:
   RL task, budget-bounded search *is* the capability under test, so the confound
   becomes the target. It is orthogonal to all three reachable routes.
 
+> **Correction (2026-12-20): the budget bullet needs a qualifier it did not have.**
+> The RNA inverse-folding episode tested it and closed: `RNA.inverse_fold`, one
+> import from the simulator, solved 55 of 57 hard targets using none of the 30
+> budgeted calls, and a published LLM-only harness identical to ours scores 90 of
+> 100 (arXiv 2612.13014). What that proves is narrow: **a budget on queries to a
+> cheap public deterministic function is unenforceable**, because the agent solves
+> offline and submits once. A budget is fair and enforceable where one evaluation
+> is genuinely **expensive** (molecular dynamics, DFT, training a model), where the
+> query touches a **real physical system**, or where it depends on **hidden state**
+> learnable through queries. The adjective that kills it is *cheap*, not *public*.
+> A version written the same night, that any enforceable budget needs a privileged
+> oracle, was wrong and should not be quoted. The measurable form is condition 3,
+> cost ratio, of [the pre-build screen](docs/pre-build-screen.md) (PR 1); details
+> in `docs/red-team-notes.md`.
+
 ## Evidence the bar is clearable
 
 | Source | Result |
@@ -62,6 +77,36 @@ achievability witness is doing less work than the mean suggests. And
 PaperBenchX's existence is the main argument *against* building another
 reproduction suite: the contribution has to be the domain, not the hardness
 mechanism.
+
+**Added 2026-12-20: a published hard design with no expert key.**
+[BenchBench-Cloning](https://arxiv.org/abs/2610.33355) (arXiv 2610.33355) executes
+a submitted protocol in a cloning simulator and passes it only on an exact match to
+a hidden target sequence. 50 of its 65 tasks have no expert key and no rubric, and
+the best model scores **27.0%** on a single attempt. That is this repo's
+architecture (hidden expected artifact, programmatic check of its content) in
+published form, and it corrects the predecessor project's claim that expert
+adjudication was the only demonstrated route to a hard benchmark. The paper does
+not answer whether a competent reference could derive its targets, so it is
+precedent for the mechanism, not a validation of fairness. Its simulator *checks*
+an artifact against public mechanics rather than *generating* the answer, which is
+the distinction that keeps it clear of the designs the predecessor project killed.
+
+## Grading and reporting
+
+From the comparison in `takehome`'s `final/benchbench-comparison.md`:
+
+- **No LLM judge in the reward.** Both BenchBench papers grade with a judge that is
+  itself one of the evaluated models (GPT-5.6 Terra in Protocol, GPT-6 Astra on
+  Cloning's construct-design tasks), and FlowBench and BixBench do the same. An RL
+  reward is optimised against, so a judge's errors become a gradient, and its
+  failure modes cannot be listed for the adversarial tests the build order
+  requires.
+- **Attempts, reported as k of n.** Single-attempt and best-of-10 differ by
+  **27% to 72%** (Cloning) and **59.2% to 75.3%** (Protocol). Near-binary scoring
+  at three attempts can only return 0, 1/3, 2/3 or 1, so **five attempts is the
+  floor**, and results are stated as "k of n attempts passed", not bootstrapped.
+- **Pilot, not benchmark.** The benchmarks compared have 784, 149, 65, 53 and 35
+  tasks. This repo has one or two episodes.
 
 ## Contamination
 
