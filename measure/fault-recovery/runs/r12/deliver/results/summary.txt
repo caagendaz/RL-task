@@ -1,0 +1,5 @@
+proband mapped_pct 99.72
+father mapped_pct 99.55
+mother mapped_pct 99.64
+variants 1375
+denovo_candidates 1

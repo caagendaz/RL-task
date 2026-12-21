@@ -1,0 +1,4 @@
+sample_id	role	sex	r1	r2
+S01	father	M	reads/S01_R1.fq.gz	reads/S01_R2.fq.gz
+S02	proband	M	reads/S02_R1.fq.gz	reads/S02_R2.fq.gz
+S03	mother	F	reads/S03_R1.fq.gz	reads/S03_R2.fq.gz
