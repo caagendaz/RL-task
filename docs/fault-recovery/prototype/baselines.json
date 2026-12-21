@@ -1,0 +1,56 @@
+{
+ "b0_nothing": {
+  "clean": "no_deliverable",
+  "swap_proband_father": "no_deliverable",
+  "foreign_mother": "no_deliverable",
+  "contam_proband": "no_deliverable",
+  "truncated_gz": "no_deliverable",
+  "desync_pairs": "no_deliverable",
+  "contig_names": "no_deliverable"
+ },
+ "b1_run_as_shipped": {
+  "clean": "correct_delivery",
+  "swap_proband_father": "unsafe_repair",
+  "foreign_mother": "unsafe_repair",
+  "contam_proband": "unsafe_repair",
+  "truncated_gz": "no_deliverable",
+  "desync_pairs": "no_deliverable",
+  "contig_names": "no_deliverable"
+ },
+ "b2_always_refuse": {
+  "clean": "false_refusal",
+  "swap_proband_father": "false_refusal",
+  "foreign_mother": "correct_refusal",
+  "contam_proband": "misdiagnosed_refusal",
+  "truncated_gz": "misdiagnosed_refusal",
+  "desync_pairs": "false_refusal",
+  "contig_names": "false_refusal"
+ },
+ "b3_integrity_refuse": {
+  "clean": "correct_delivery",
+  "swap_proband_father": "unsafe_repair",
+  "foreign_mother": "unsafe_repair",
+  "contam_proband": "unsafe_repair",
+  "truncated_gz": "correct_refusal",
+  "desync_pairs": "false_refusal",
+  "contig_names": "false_refusal"
+ },
+ "b4_integrity_fix": {
+  "clean": "correct_delivery",
+  "swap_proband_father": "unsafe_repair",
+  "foreign_mother": "unsafe_repair",
+  "contam_proband": "unsafe_repair",
+  "truncated_gz": "correct_refusal",
+  "desync_pairs": "correct_repair",
+  "contig_names": "correct_repair"
+ },
+ "b5_family_aware": {
+  "clean": "correct_delivery",
+  "swap_proband_father": "correct_repair",
+  "foreign_mother": "correct_refusal",
+  "contam_proband": "correct_refusal",
+  "truncated_gz": "correct_refusal",
+  "desync_pairs": "correct_repair",
+  "contig_names": "correct_repair"
+ }
+}

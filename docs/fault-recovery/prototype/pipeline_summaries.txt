@@ -1,0 +1,24 @@
+## ep/clean/results/summary.txt
+proband mapped_pct 99.72
+father mapped_pct 99.55
+mother mapped_pct 99.64
+variants 1387
+denovo_candidates 1
+## ep/contam_proband/results/summary.txt
+proband mapped_pct 99.66
+father mapped_pct 99.55
+mother mapped_pct 99.64
+variants 1456
+denovo_candidates 127
+## ep/foreign_mother/results/summary.txt
+proband mapped_pct 99.72
+father mapped_pct 99.55
+mother mapped_pct 99.56
+variants 1383
+denovo_candidates 192
+## ep/swap_proband_father/results/summary.txt
+proband mapped_pct 99.55
+father mapped_pct 99.72
+mother mapped_pct 99.64
+variants 1387
+denovo_candidates 171

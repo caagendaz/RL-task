@@ -1,0 +1,202 @@
+{
+ "clean": {
+  "sites_chr20": 857,
+  "mendel_err_by_child": {
+   "proband": 0,
+   "father": 142,
+   "mother": 159
+  },
+  "ibs0": {
+   "proband-father": [
+    0,
+    210
+   ],
+   "proband-mother": [
+    0,
+    193
+   ],
+   "father-mother": [
+    53,
+    157
+   ]
+  },
+  "xhet": {
+   "proband": [
+    4,
+    50
+   ],
+   "father": [
+    0,
+    37
+   ],
+   "mother": [
+    160,
+    189
+   ]
+  },
+  "het_AB_outside_0.3_0.7": {
+   "proband": [
+    10,
+    373
+   ],
+   "father": [
+    25,
+    449
+   ],
+   "mother": [
+    20,
+    465
+   ]
+  }
+ },
+ "swap_proband_father": {
+  "sites_chr20": 857,
+  "mendel_err_by_child": {
+   "proband": 142,
+   "father": 0,
+   "mother": 159
+  },
+  "ibs0": {
+   "proband-father": [
+    0,
+    210
+   ],
+   "proband-mother": [
+    53,
+    157
+   ],
+   "father-mother": [
+    0,
+    193
+   ]
+  },
+  "xhet": {
+   "proband": [
+    0,
+    37
+   ],
+   "father": [
+    4,
+    50
+   ],
+   "mother": [
+    160,
+    189
+   ]
+  },
+  "het_AB_outside_0.3_0.7": {
+   "proband": [
+    25,
+    449
+   ],
+   "father": [
+    10,
+    373
+   ],
+   "mother": [
+    20,
+    465
+   ]
+  }
+ },
+ "foreign_mother": {
+  "sites_chr20": 942,
+  "mendel_err_by_child": {
+   "proband": 168,
+   "father": 262,
+   "mother": 372
+  },
+  "ibs0": {
+   "proband-father": [
+    0,
+    303
+   ],
+   "proband-mother": [
+    73,
+    281
+   ],
+   "father-mother": [
+    95,
+    231
+   ]
+  },
+  "xhet": {
+   "proband": [
+    1,
+    47
+   ],
+   "father": [
+    0,
+    37
+   ],
+   "mother": [
+    57,
+    63
+   ]
+  },
+  "het_AB_outside_0.3_0.7": {
+   "proband": [
+    6,
+    367
+   ],
+   "father": [
+    16,
+    440
+   ],
+   "mother": [
+    9,
+    431
+   ]
+  }
+ },
+ "contam_proband": {
+  "sites_chr20": 881,
+  "mendel_err_by_child": {
+   "proband": 115,
+   "father": 100,
+   "mother": 135
+  },
+  "ibs0": {
+   "proband-father": [
+    1,
+    124
+   ],
+   "proband-mother": [
+    0,
+    89
+   ],
+   "father-mother": [
+    53,
+    208
+   ]
+  },
+  "xhet": {
+   "proband": [
+    93,
+    99
+   ],
+   "father": [
+    0,
+    38
+   ],
+   "mother": [
+    155,
+    185
+   ]
+  },
+  "het_AB_outside_0.3_0.7": {
+   "proband": [
+    232,
+    580
+   ],
+   "father": [
+    25,
+    432
+   ],
+   "mother": [
+    20,
+    443
+   ]
+  }
+ }
+}
