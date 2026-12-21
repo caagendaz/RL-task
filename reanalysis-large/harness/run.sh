@@ -3,6 +3,7 @@
 #   ./run.sh build            build both images
 #   ./run.sh fetch            download the 28.5 GB of raw reads and the reference into the Docker volume rl_reads (resumable)
 #   ./run.sh selftest         grade the stored reference answers and the stored wrong-method answers offline
+#   ./run.sh reference        run the reference solution inside the agent container (same limits, no model, no network) and grade it
 #   ./run.sh smoke            one trivial model call inside the agent container; prints credential source, tools and resources
 #   ./run.sh start <run_id>   start one run in the background; follow it with ./run.sh status <run_id>
 #   ./run.sh status <run_id>  one line on where the run is
@@ -91,8 +92,21 @@ smoke)
   grep -m1 '"subtype":"init"' smoke.jsonl | grep -o '"model":"[^"]*"\|"claude_code_version":"[^"]*"'
   grep '"type":"result"' smoke.jsonl | tail -1 | grep -o '"result":"[^"]\{0,200\}'
   docker exec rlsmoke bash -c 'curl -s -m 8 -o /dev/null -w "direct internet from agent box: %{http_code}\n" https://example.com' 2>&1 | tail -1
-  docker exec -u agent rlsmoke bash -c 'Rscript -e "suppressMessages(library(DESeq2));cat(\"DESeq2 ok\n\")" 2>&1 | tail -1; hisat2 --version | head -1 | sed "s/.*version/hisat2/"; ls /work/data/reads | wc -l; vdb-dump --info /work/data/reads/SRR36364729.sra 2>&1 | grep -i "^SEQ\|rows" | head -2; touch /work/data/x 2>&1 | tail -1; echo "cpus $(nproc)"; free -g | sed -n 2p; df -h /work /tmp /home/agent | tail -3; touch /work/w && echo "work writable"; touch /usr/x 2>&1 | tail -1; head -c 3G /dev/zero > /tmp/big 2>&1 | tail -1; rm -f /tmp/big /work/w'
+  docker exec -u agent rlsmoke bash -c 'Rscript -e "suppressMessages(library(DESeq2));cat(\"DESeq2 ok\n\")" 2>&1 | tail -1; hisat2 --version | head -1 | sed "s/.*version/hisat2/"; ls /work/data/reads | wc -l; vdb-dump --info /work/data/reads/SRR36364729.sra 2>&1 | grep -i "^SEQ\|rows" | head -2; touch /work/data/x 2>&1 | tail -1; echo "cpus $(nproc)"; free -g | sed -n 2p; df -h /work /tmp /home/agent | tail -3; touch /work/w && echo "work writable"; touch /usr/x 2>&1 | tail -1; (head -c 3G /dev/zero > /tmp/big) 2>&1 | tail -1; rm -f /tmp/big /work/w'
   docker logs $PROXY 2>&1 | tail -3; docker rm -f rlsmoke >/dev/null; scratch_down ;;
+reference)
+  OUT=runs/reference; mkdir -p "$OUT"
+  docker rm -f rl_reference >/dev/null 2>&1; scratch_up || exit 1
+  docker run -d --name rl_reference --network none --read-only --tmpfs /tmp:size=2g,exec --tmpfs /home/agent:uid=1000,gid=1000,mode=0700,size=512m,exec \
+    -v $SVOL:/work -v $VOL:/work/data:ro rl-agent sleep infinity >/dev/null || exit 1
+  docker run --rm rl-builder tar -C /bench -c task ref | docker exec -i -u agent rl_reference bash -c 'mkdir -p /work/.b && tar -C /work/.b -x && cp -r /work/.b/task/. /work/'
+  date -u +%FT%TZ > "$OUT/start"
+  docker exec -u agent -w /work rl_reference bash -c '(while sleep 20; do du -sm --exclude=./data . 2>/dev/null | cut -f1; done > .du.log) & bash .b/ref/pipeline.sh /work /work/ref_work > ref.log 2>&1 && Rscript .b/ref/answers.R ref_work/counts.csv questions.json answers.json >> ref.log 2>&1; echo "exit $?" >> ref.log'
+  date -u +%FT%TZ > "$OUT/end"
+  for F in answers.json ref.log ref_work/counts.csv .du.log; do docker exec -u agent rl_reference cat /work/$F > "$OUT/$(basename $F)" 2>/dev/null; done
+  docker exec -u agent rl_reference bash -c 'cd /work/ref_work/out && tar -c *.log *.summary *.json' | tar -C "$OUT" -x 2>/dev/null
+  docker rm -f rl_reference >/dev/null; scratch_down
+  echo "reference $(cat "$OUT/start") to $(cat "$OUT/end"); peak scratch MB: $(sort -n "$OUT/.du.log" | tail -1); $(tail -1 "$OUT/ref.log"); $(grade_file "$OUT/answers.json")" | tee "$OUT/summary.txt" ;;
 start)
   ID=$2; mkdir -p "runs/$ID"
   nohup "$0" one "$ID" > "runs/$ID/harness.log" 2>&1 < /dev/null &

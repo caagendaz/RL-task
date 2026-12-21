@@ -25,6 +25,6 @@ while read -r RUN BYTES; do
   fi
   [ -f "/data/.state/$RUN.ok" ] || { echo "not validated: $RUN"; bad=1; }
 done < /bench/harness/reads.tsv
-chmod -R a+rX /data
+[ "$MODE" = check ] || chmod -R a+rX /data
 du -sh /data/reads /data/ref | tr '\n' ' '; echo
 [ $bad = 0 ] && echo "DATA OK" || { echo "DATA INCOMPLETE"; exit 1; }
