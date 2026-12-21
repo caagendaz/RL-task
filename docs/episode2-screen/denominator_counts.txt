@@ -1,0 +1,25 @@
+intervals 619 nuclear GRCh38 rows 4645202
+overlap rows 1902 distinct VariationID 1902
+symbol rows 18 symbol&overlap 2
+type [('copy number gain', 900), ('copy number loss', 863), ('Deletion', 61), ('Duplication', 40), ('single nucleotide variant', 30), ('Inversion', 5), ('Complex', 2), ('Indel', 1)]
+span Counter({'>100k': 1842, '<=50': 31, '1k-100k': 29})
+small 31 distinct 31 has_vcf 31
+ small type Counter({'single nucleotide variant': 30, 'Duplication': 1})
+ small class Counter({'vus': 24, 'likely_benign': 4, 'pathogenic': 1, 'benign': 1, 'UNKNOWN': 1})
+ small genes 8 max per gene [('tRNA-Ile-AAT-4-1', 10), ('tRNA-Ser-AGA-2-6', 9), ('tRNA-Thr-AGT-1-2', 6), ('tRNA-Asn-GTT-2-6', 2), ('tRNA-SeC-TCA-1-1', 1)]
+ small high-confidence 29
+ small sym 1 gene symbols [('CTC1', 25), ('NDUFS7', 2), ('TRU-TCA1-1', 1), ('ARSG', 1), ('ATP5F1A', 1), ('ALOXE3', 1)]
+ small review Counter({'criteria provided, single submitter': 28, 'no assertion criteria provided': 1, 'criteria provided, multiple submitters, no conflicts': 1, '-': 1})
+ usable labelled 6 Counter({'likely_benign': 4, 'pathogenic': 1, 'benign': 1})
+    217868 19 45478610 G C single nucleotide variant pathogenic TRU-TCA1-1 ['tRNA-SeC-TCA-1-1'] no assertion criteria provided
+    892256 17 8227051 T C single nucleotide variant likely_benign CTC1 ['tRNA-Ile-AAT-4-1'] criteria provided, single submitter
+    1279830 17 68394837 C T single nucleotide variant benign ARSG ['tRNA-Und-NNN-5-1'] criteria provided, multiple submitters, no conflicts
+    3911342 19 1383608 G A single nucleotide variant likely_benign NDUFS7 ['tRNA-Asn-GTT-2-6'] criteria provided, single submitter
+    3911343 19 1383609 G GT Duplication likely_benign NDUFS7 ['tRNA-Asn-GTT-2-6'] criteria provided, single submitter
+    4822304 17 8119174 T C single nucleotide variant likely_benign ALOXE3 ['tRNA-Lys-TTT-3-5'] criteria provided, single submitter
+symbol rows detail Counter({('copy number loss', False, False): 9, ('copy number gain', False, False): 7, ('copy number loss', True, False): 1, ('single nucleotide variant', True, True): 1})
+MT: parser rows 666 distinct loci 666
+ class Counter({'vus': 280, 'benign': 232, 'likely_benign': 88, 'likely_pathogenic': 47, 'pathogenic': 11, 'unknown': 8})
+ genes 22 [15, 21, 22, 22, 23, 23, 23, 27, 28, 28, 28, 29, 29, 30, 33, 33, 38, 38, 39, 39, 40, 58]
+ P/LP per gene [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 4, 6, 6, 6, 13] genes with any 19 total 58
+ type Counter({'single nucleotide variant': 638, 'Deletion': 13, 'Duplication': 10, 'Insertion': 5})
