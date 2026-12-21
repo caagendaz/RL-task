@@ -29,13 +29,18 @@ net_up() {
     docker network connect bridge $PROXY
   fi
 }
-scratch_up() { # a fresh, empty scratch volume with a hard size limit: an ext4 image file inside Docker's own disk
-  docker volume rm -f $SVOL >/dev/null 2>&1
-  docker run --rm -u root -v $SDIR:/img rl-builder bash -c "rm -f /img/scratch.img && truncate -s ${SCRATCH_GB}G /img/scratch.img && mkfs.ext4 -q -F -m 0 -E root_owner=1000:1000 /img/scratch.img" || return 1
-  docker volume create --driver local -o type=ext4 -o device=$SDIR/scratch.img -o o=loop $SVOL >/dev/null || return 1
+scratch_up() { # a fresh, empty scratch volume with a hard size limit: an ext4 image file inside Docker's own disk,
+  # attached to a loop device by a short-lived privileged helper (the agent container itself is never privileged)
+  scratch_down
+  docker run --rm --privileged -u root -v /dev:/dev -v $SDIR:/img rl-builder bash -c "truncate -s ${SCRATCH_GB}G /img/scratch.img && mkfs.ext4 -q -F -m 0 -E root_owner=1000:1000 /img/scratch.img && losetup -f --show /img/scratch.img" > .loopdev || return 1
+  LOOP=$(tail -1 .loopdev); case "$LOOP" in /dev/loop*) ;; *) echo "no loop device: $LOOP" >&2; return 1;; esac
+  docker volume create --driver local -o type=ext4 -o device=$LOOP $SVOL >/dev/null || return 1
 }
 scratch_down() {
   docker volume rm -f $SVOL >/dev/null 2>&1
+  LOOP=$(tail -1 .loopdev 2>/dev/null)
+  case "$LOOP" in /dev/loop*) docker run --rm --privileged -u root -v /dev:/dev rl-builder losetup -d "$LOOP" >/dev/null 2>&1;; esac
+  rm -f .loopdev
   docker run --rm -u root -v $SDIR:/img rl-builder rm -f /img/scratch.img
 }
 start_box() { # name ; root filesystem is read-only, so the capped scratch volume and two small tmpfs are the only writable space
