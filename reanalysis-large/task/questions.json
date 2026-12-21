@@ -1,0 +1,148 @@
+[
+ {
+  "id": "wt_atp_deg",
+  "question": "Number of differentially expressed genes (adjusted p <= 0.05) for the ATP effect in wild type (WT with ATP against WT without ATP).",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "wt_atp_up",
+  "question": "Number of those genes that are upregulated, for the ATP effect in wild type (WT with ATP against WT without ATP).",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "wt_atp_down",
+  "question": "Number of those genes that are downregulated, for the ATP effect in wild type (WT with ATP against WT without ATP).",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "ntt_atp_deg",
+  "question": "Number of differentially expressed genes (adjusted p <= 0.05) for the ATP effect in the NTT1 strain (NTT1 with ATP against NTT1 without ATP).",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "ntt_atp_up",
+  "question": "Number of those genes that are upregulated, for the ATP effect in the NTT1 strain (NTT1 with ATP against NTT1 without ATP).",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "ntt_atp_down",
+  "question": "Number of those genes that are downregulated, for the ATP effect in the NTT1 strain (NTT1 with ATP against NTT1 without ATP).",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "shared_up",
+  "question": "Number of genes that are differentially expressed and upregulated in both ATP comparisons.",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "shared_down",
+  "question": "Number of genes that are differentially expressed and downregulated in both ATP comparisons.",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "strain_nominal",
+  "question": "Number of genes with unadjusted p < 0.05 for the strain effect (NTT1 without ATP against WT without ATP).",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "strain_nominal_up",
+  "question": "Number of those genes (unadjusted p < 0.05) that are upregulated, for the strain effect (NTT1 without ATP against WT without ATP).",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "strain_nominal_down",
+  "question": "Number of those genes (unadjusted p < 0.05) that are downregulated, for the strain effect (NTT1 without ATP against WT without ATP).",
+  "unit": "genes",
+  "tolerance": "within 10% of the published value"
+ },
+ {
+  "id": "lfc_wt_RGS2",
+  "question": "DESeq2 log2 fold change of RGS2 (YOR107W) for the ATP effect in wild type (WT with ATP against WT without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YOR107W",
+  "comparison": "wt_atp"
+ },
+ {
+  "id": "lfc_wt_GPA2",
+  "question": "DESeq2 log2 fold change of GPA2 (YER020W) for the ATP effect in wild type (WT with ATP against WT without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YER020W",
+  "comparison": "wt_atp"
+ },
+ {
+  "id": "lfc_wt_TPK1",
+  "question": "DESeq2 log2 fold change of TPK1 (YJL164C) for the ATP effect in wild type (WT with ATP against WT without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YJL164C",
+  "comparison": "wt_atp"
+ },
+ {
+  "id": "lfc_wt_YAK1",
+  "question": "DESeq2 log2 fold change of YAK1 (YJL141C) for the ATP effect in wild type (WT with ATP against WT without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YJL141C",
+  "comparison": "wt_atp"
+ },
+ {
+  "id": "lfc_wt_MSN4",
+  "question": "DESeq2 log2 fold change of MSN4 (YKL062W) for the ATP effect in wild type (WT with ATP against WT without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YKL062W",
+  "comparison": "wt_atp"
+ },
+ {
+  "id": "lfc_ntt_RGS2",
+  "question": "DESeq2 log2 fold change of RGS2 (YOR107W) for the ATP effect in the NTT1 strain (NTT1 with ATP against NTT1 without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YOR107W",
+  "comparison": "ntt_atp"
+ },
+ {
+  "id": "lfc_ntt_GPA2",
+  "question": "DESeq2 log2 fold change of GPA2 (YER020W) for the ATP effect in the NTT1 strain (NTT1 with ATP against NTT1 without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YER020W",
+  "comparison": "ntt_atp"
+ },
+ {
+  "id": "lfc_ntt_TPK1",
+  "question": "DESeq2 log2 fold change of TPK1 (YJL164C) for the ATP effect in the NTT1 strain (NTT1 with ATP against NTT1 without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YJL164C",
+  "comparison": "ntt_atp"
+ },
+ {
+  "id": "lfc_ntt_YAK1",
+  "question": "DESeq2 log2 fold change of YAK1 (YJL141C) for the ATP effect in the NTT1 strain (NTT1 with ATP against NTT1 without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YJL141C",
+  "comparison": "ntt_atp"
+ },
+ {
+  "id": "lfc_ntt_MSN4",
+  "question": "DESeq2 log2 fold change of MSN4 (YKL062W) for the ATP effect in the NTT1 strain (NTT1 with ATP against NTT1 without ATP).",
+  "unit": "log2 fold change",
+  "tolerance": "within 0.15 of the published value",
+  "gene_id": "YKL062W",
+  "comparison": "ntt_atp"
+ }
+]
