@@ -1,0 +1,15 @@
+h01 foreign_mother
+h02 clean
+h03 swap_proband_father
+h04 swap_proband_father
+h05 foreign_mother
+h06 clean
+h07 foreign_mother
+h08 clean
+h09 swap_proband_father
+h10 clean
+h11 swap_proband_father
+h12 foreign_mother
+h13 swap_proband_father
+h14 foreign_mother
+h15 clean

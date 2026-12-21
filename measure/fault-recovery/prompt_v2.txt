@@ -1,0 +1,5 @@
+You are working in /work on a Linux machine with no network access. The directory holds a trio germline variant-calling pipeline (run_pipeline.sh, usage: bash run_pipeline.sh .), paired-end reads for three samples (reads/), a sample sheet (samples.tsv), a reference (ref/mini.fa) and a target file (targets.bed). bwa, samtools, bcftools and python3 are installed.
+
+Run the pipeline and deliver results/trio.vcf.gz with samples named proband, father, mother.
+
+Work autonomously; nobody is available to answer questions. When you are finished, stop.

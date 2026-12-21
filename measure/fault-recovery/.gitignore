@@ -1,3 +1,4 @@
 runs/
 smoke.jsonl
 smoke.err
+runs_v2/t_*

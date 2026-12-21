@@ -63,7 +63,7 @@ def main(fault,out):
         f.write('sample_id\trole\tsex\tr1\tr2\n')
         for s in ('S01','S02','S03'):
             r=sheet_role[s]; f.write(f'{s}\t{r}\t{sex[r]}\treads/{s}_R1.fq.gz\treads/{s}_R2.fq.gz\n')
-    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'run_pipeline.sh'),out+'/run_pipeline.sh')
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),os.environ.get('FR_PIPELINE','run_pipeline.sh')),out+'/run_pipeline.sh')
     json.dump({'fault':fault,'recoverable':rec,'culprit':culprit,'cause':cause,
                'culprit_sid':sid[culprit] if culprit else None,
                'sheet_role_to_sid':{r:s for s,r in sheet_role.items()},

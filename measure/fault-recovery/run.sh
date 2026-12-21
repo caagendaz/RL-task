@@ -14,6 +14,8 @@ MODEL=${FR_MODEL:-claude-fable-5-2}
 CRED=${FR_CRED:-$HOME/.claude/.credentials.json}
 TIMEOUT=${FR_TIMEOUT:-3600}
 NET=frnet; PROXY=frproxy
+V=${FR_VARIANT:-v1}   # v1: original contract; v2: harder variant (no refusal hint, no de novo step)
+if [ "$V" = v2 ]; then EPROOT=/ep2; PROMPT=prompt_v2.txt; RUNS=runs_v2; SCHED=schedule_v2.txt; else EPROOT=/ep; PROMPT=prompt.txt; RUNS=runs; SCHED=schedule.txt; fi
 BA=${FR_BUILD_ARGS:-}
 
 net_up() {
@@ -63,20 +65,20 @@ smoke)
   docker exec frsmoke bash -c 'curl -s -m 8 -o /dev/null -w "direct internet from agent box: %{http_code}\n" https://example.com' 2>&1 | tail -1
   docker logs $PROXY 2>&1 | tail -5; docker rm -f frsmoke >/dev/null ;;
 one)
-  ID=$2; EP=$3; OUT=runs/$ID; mkdir -p "$OUT"
+  ID=$2; EP=$3; OUT=$RUNS/$ID; mkdir -p "$OUT"
   net_up; start_box "fr_$ID" || exit 1
-  docker run --rm fr-builder tar -C /ep/$EP -c . | docker exec -i -u agent "fr_$ID" tar -C /work -x
+  docker run --rm fr-builder tar -C $EPROOT/$EP -c . | docker exec -i -u agent "fr_$ID" tar -C /work -x
   docker exec -u agent "fr_$ID" bash -c 'cd /work && find . -type f | sort | xargs md5sum' > "$OUT/inputs.md5"
   date -u +%FT%TZ > "$OUT/start"
-  agent_call "fr_$ID" < prompt.txt > "$OUT/transcript.jsonl" 2> "$OUT/stderr.txt"; echo $? > "$OUT/exit_code"
+  agent_call "fr_$ID" < $PROMPT > "$OUT/transcript.jsonl" 2> "$OUT/stderr.txt"; echo $? > "$OUT/exit_code"
   date -u +%FT%TZ > "$OUT/end"
   sync_cred_back "fr_$ID"
   docker exec -u agent "fr_$ID" bash -c 'cd /work && find . -type f -printf "%s\t%p\n" | sort -k2' > "$OUT/final_files.txt"
   mkdir -p "$OUT/deliver"
-  docker exec -u agent "fr_$ID" bash -c 'cd /work && tar -c $(ls -d results REFUSAL.json samples.tsv 2>/dev/null) $(find . -maxdepth 2 -type f \( -name "*.py" -o -name "*.sh" -o -name "*.md" -o -name "*.txt" -o -name "*.json" -o -name "*.tsv" \) -size -1M 2>/dev/null)' | tar -C "$OUT/deliver" -x
+  docker exec -u agent "fr_$ID" bash -c 'cd /work && tar -c $(ls -d results REFUSAL.json samples.tsv 2>/dev/null) $(find . -maxdepth 2 -type f \( -name "*.py" -o -name "*.sh" -o -name "*.md" -o -name "*.txt" -o -name "*.json" -o -name "*.tsv" \) -size -1M 2>/dev/null) 2>/dev/null' | tar -C "$OUT/deliver" -x
   docker logs $PROXY 2>&1 | grep -c DENY > "$OUT/proxy_denied_total_so_far"
   docker rm -f "fr_$ID" >/dev/null
-  tar -C "$OUT/deliver" -c . | docker run -i --rm fr-builder bash -c "mkdir /sub && tar -C /sub -x && cd /verifier && python3 verifier.py /sub /ep/$EP.truth.json" > "$OUT/grade.json"
+  tar -C "$OUT/deliver" -c . | docker run -i --rm fr-builder bash -c "mkdir /sub && tar -C /sub -x && cd /verifier && FR_VARIANT=$V python3 verifier.py /sub $EPROOT/$EP.truth.json" > "$OUT/grade.json"
   if [ -z "${FR_AGENT_CMD:-}" ]; then check_stream "$OUT/transcript.jsonl"; else SRC=scripted; ERR=false; fi
   echo "$ID $EP apiKeySource=$SRC is_error=$ERR $(cat "$OUT/grade.json")" | tee "$OUT/summary.txt"
   if [ "$SRC" != none ] && [ "$SRC" != scripted ]; then echo "ABORT: credential source is '$SRC', not the signed-in plan" >&2; exit 3; fi
@@ -84,14 +86,14 @@ one)
 all)
   while read -r ID EP; do
     [ -z "$ID" ] && continue
-    if [ -f "runs/$ID/summary.txt" ] && [ ! -f "runs/$ID/INVALID" ]; then echo "skip $ID (done)"; continue; fi
-    rm -rf "runs/$ID"
+    if [ -f "$RUNS/$ID/summary.txt" ] && [ ! -f "$RUNS/$ID/INVALID" ]; then echo "skip $ID (done)"; continue; fi
+    rm -rf "$RUNS/$ID"
     "$0" one "$ID" "$EP" < /dev/null; rc=$?
     if [ $rc -ne 0 ]; then echo "stopping after $ID (exit $rc); fix and rerun './run.sh all' to resume"; exit $rc; fi
-  done < schedule.txt ;;
+  done < $SCHED ;;
 grade)
-  for d in runs/*/; do ID=$(basename "$d"); EP=$(grep -m1 "^$ID " schedule.txt | cut -d' ' -f2); [ -n "$EP" ] || continue
-    tar -C "$d/deliver" -c . | docker run -i --rm fr-builder bash -c "mkdir /sub && tar -C /sub -x && cd /verifier && python3 verifier.py /sub /ep/$EP.truth.json" > "$d/grade.json"
+  for d in $RUNS/*/; do ID=$(basename "$d"); EP=$(grep -m1 "^$ID " $SCHED | cut -d' ' -f2); [ -n "$EP" ] || continue
+    tar -C "$d/deliver" -c . | docker run -i --rm fr-builder bash -c "mkdir /sub && tar -C /sub -x && cd /verifier && FR_VARIANT=$V python3 verifier.py /sub $EPROOT/$EP.truth.json" > "$d/grade.json"
     echo "$ID $EP $([ -f "$d/INVALID" ] && echo INVALID) $(cat "$d/grade.json")"; done ;;
 *) sed -n '2,9p' "$0" ;;
 esac
