@@ -1,0 +1,4 @@
+proband mapped_pct 99.72
+father mapped_pct 99.55
+mother mapped_pct 99.56
+variants 1386

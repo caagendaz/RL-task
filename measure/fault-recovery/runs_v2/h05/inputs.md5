@@ -1,0 +1,11 @@
+4848b9ce96c2c560cfaf3662ab8c74d6  ./reads/S01_R1.fq.gz
+89ccd43d00e6ab7fb0f357144ad820e4  ./reads/S01_R2.fq.gz
+a26e5d0ab6337ace96435870a71a168a  ./reads/S02_R1.fq.gz
+4787f184ba0245e568885eeeaebffd63  ./reads/S02_R2.fq.gz
+2afd419eb14e6f165214d16071123336  ./reads/S03_R1.fq.gz
+d3c4509702906b06320403f10a90ce9f  ./reads/S03_R2.fq.gz
+df9b4bf4442b4c2bac71309323aa7c34  ./ref/mini.fa
+83325f40febaafaae011b97d8e289b27  ./ref/mini.fa.fai
+768391fbf7df24c11c15c56894064afd  ./run_pipeline.sh
+0064043b6213ae654f4492e3b05d068c  ./samples.tsv
+03d2ea875b584b49a9c217591e87d930  ./targets.bed

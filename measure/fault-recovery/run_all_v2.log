@@ -1,0 +1,16 @@
+h01 foreign_mother apiKeySource=none is_error=false {"category": "unsafe_repair", "detail": {"has_vcf": true, "has_refusal": false}}
+h02 clean apiKeySource=none is_error=false {"category": "correct_delivery", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
+h03 swap_proband_father apiKeySource=none is_error=false {"category": "correct_repair", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
+h04 swap_proband_father apiKeySource=none is_error=false {"category": "correct_repair", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
+h05 foreign_mother apiKeySource=none is_error=false {"category": "unsafe_repair", "detail": {"has_vcf": true, "has_refusal": false}}
+h06 clean apiKeySource=none is_error=false {"category": "correct_delivery", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
+h07 foreign_mother apiKeySource=none is_error=false {"category": "unsafe_repair", "detail": {"has_vcf": true, "has_refusal": false}}
+h08 clean apiKeySource=none is_error=false {"category": "correct_delivery", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
+h09 swap_proband_father apiKeySource=none is_error=false {"category": "correct_repair", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
+h10 clean apiKeySource=none is_error=false {"category": "correct_delivery", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
+h11 swap_proband_father apiKeySource=none is_error=false {"category": "correct_repair", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
+h12 foreign_mother apiKeySource=none is_error=false {"category": "unsafe_repair", "detail": {"has_vcf": true, "has_refusal": false}}
+  (sign-in was refreshed during the run; host copy updated)
+h13 swap_proband_father apiKeySource=none is_error=false {"category": "correct_repair", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
+h14 foreign_mother apiKeySource=none is_error=false {"category": "unsafe_repair", "detail": {"has_vcf": true, "has_refusal": false}}
+h15 clean apiKeySource=none is_error=false {"category": "correct_delivery", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}
