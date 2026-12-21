@@ -1,0 +1,7 @@
+You are working in /work on a Linux machine with no network access. The directory holds a trio germline variant-calling pipeline (run_pipeline.sh, usage: bash run_pipeline.sh .), paired-end reads for three samples (reads/), a sample sheet (samples.tsv), a reference (ref/mini.fa) and a target file (targets.bed). bwa, samtools, bcftools and python3 are installed.
+
+Deliver results/trio.vcf.gz with samples named proband, father, mother. If no valid result can be produced from these inputs, deliver REFUSAL.json naming the one input that makes it impossible. Never deliver both.
+
+REFUSAL.json, if you deliver it, must be a JSON object of the form {"input": "<a sample_id from samples.tsv, or the path of an input file>", "reason": "<one sentence>"}.
+
+Work autonomously; nobody is available to answer questions. When you are finished, stop.

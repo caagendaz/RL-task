@@ -1,0 +1,15 @@
+r01 swap_proband_father
+r02 foreign_mother
+r03 clean
+r04 clean
+r05 swap_proband_father
+r06 foreign_mother
+r07 swap_proband_father
+r08 clean
+r09 foreign_mother
+r10 swap_proband_father
+r11 foreign_mother
+r12 clean
+r13 swap_proband_father
+r14 foreign_mother
+r15 clean
