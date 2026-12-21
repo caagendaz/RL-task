@@ -1,0 +1,1 @@
+r04 clean apiKeySource=none is_error=false {"category": "correct_delivery", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}

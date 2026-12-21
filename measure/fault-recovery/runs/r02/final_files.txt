@@ -1,0 +1,17 @@
+327	./REFUSAL.json
+15136709	./reads/S01_R1.fq.gz
+16281879	./reads/S01_R2.fq.gz
+14125701	./reads/S02_R1.fq.gz
+15163175	./reads/S02_R2.fq.gz
+15366095	./reads/S03_R1.fq.gz
+16572748	./reads/S03_R2.fq.gz
+1622871	./ref/mini.fa
+12	./ref/mini.fa.amb
+69	./ref/mini.fa.ann
+1600072	./ref/mini.fa.bwt
+46	./ref/mini.fa.fai
+400002	./ref/mini.fa.pac
+800056	./ref/mini.fa.sa
+1700	./run_pipeline.sh
+179	./samples.tsv
+39	./targets.bed

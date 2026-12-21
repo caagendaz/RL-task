@@ -1,0 +1,1 @@
+r10 swap_proband_father apiKeySource=none is_error=false {"category": "correct_repair", "detail": {"has_vcf": true, "has_refusal": false, "proband": ["HG002", 1.0], "father": ["HG003", 1.0], "mother": ["HG004", 1.0]}}

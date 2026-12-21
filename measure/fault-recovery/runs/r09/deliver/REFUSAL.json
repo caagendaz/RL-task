@@ -1,0 +1,1 @@
+{"input": "S03", "reason": "The reads for S03 (role mother) come from a female who is genetically unrelated to the proband (84 opposite-homozygous genotypes out of 1103 confident chr20 sites and 51 on chrX, versus 0 on chr20 between proband and father), so no valid proband/father/mother trio VCF can be produced."}
