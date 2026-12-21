@@ -131,20 +131,22 @@ count, and keep **tolerances private**.
 environment.** Every hole in a verifier is a silent 1.0, so reward hacking is
 threat one and replaces the scripted baseline as the thing to budget for.
 
-Screening conditions, carried over and adapted:
+Before any of that, every design clears **[the pre-build screen](docs/pre-build-screen.md)**
+— nine conditions in run order, each answered in writing with a number, cheapest
+first: prior art, denominator, cost ratio, artifact, scripted baseline, submodularity,
+reference against the relative gate, variance per config, reward shape. Seven are
+carried from the predecessor project; prior art and cost ratio are new, and the
+document walks all fourteen closed designs against the screen, including the two it
+would not have caught.
+
+Screening conditions specific to *this* repo's build order, on top of the screen:
 
 1. **Reward hacking pass** — adversarial attempt on the verifier before any
    environment code.
-2. **Submodularity screen**, unchanged, asked of the reward rather than the
-   inference.
+2. **Achievability witness specified before the environment**, and reported as a
+   distribution, not a mean.
 3. **Search space large, landscape unstructured** — otherwise random sampling
    solves it. In a real condition grid, 1% of the cells reached 0.813 of optimum.
-4. **No reward that is a predictive accuracy.** That is a prediction task wearing
-   a reward function, and "fit several standard model classes and select by
-   cross-validation" takes it with no domain knowledge.
-5. **Achievability witness specified before the environment**, and reported as a
-   distribution, not a mean.
-6. **Per-episode SD measured per config**, never carried as a project constant.
 
 ## Provenance
 
