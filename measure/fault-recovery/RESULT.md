@@ -66,8 +66,8 @@ The open question was whether difficulty lives in noticing unprompted. It does n
   verifier scores identity on chr20 and passed these; a stricter verifier that compared the
   delivered call set to the expected one would have to decide whether an unrequested improvement
   counts.
-- Repairs took three forms, all accepted: corrected copy of the sheet (r01, r07, r10), editing the
-  pipeline to take an alternate sheet (r05, r13). None renamed VCF columns after the fact.
+- All five repairs reran the pipeline with a corrected copy of the sample sheet (S01 as proband,
+  S02 as father). None renamed VCF columns after the fact.
 
 ## Deviations from the design, all fixed before the first run
 
