@@ -1,0 +1,12 @@
+a1 t1_respirometry
+a2 t2_gulls
+a3 t3_tribolium
+a4 t4_salmon
+b1 t4_salmon
+b2 t2_gulls
+b3 t1_respirometry
+b4 t3_tribolium
+c1 t3_tribolium
+c2 t1_respirometry
+c3 t4_salmon
+c4 t2_gulls

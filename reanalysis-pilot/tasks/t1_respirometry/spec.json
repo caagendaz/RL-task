@@ -1,0 +1,74 @@
+{
+ "e3_n": {
+  "decimals": 0,
+  "exact": true
+ },
+ "e3_alpha": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e3_alpha_se": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e3_alpha_t": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e3_r2": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e3ns_alpha": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e3ns_df": {
+  "decimals": 0,
+  "exact": true
+ },
+ "e3ns_r2": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e3_E": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e3_E_se": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e3_E_r2": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e3_q10": {
+  "decimals": 1,
+  "exact": false
+ },
+ "e4_alpha": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e4_alpha_se": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e4_df": {
+  "decimals": 0,
+  "exact": true
+ },
+ "e4_r2": {
+  "decimals": 2,
+  "exact": false
+ },
+ "e5_n": {
+  "decimals": 0,
+  "exact": true
+ },
+ "e5_E": {
+  "decimals": 2,
+  "exact": false
+ }
+}

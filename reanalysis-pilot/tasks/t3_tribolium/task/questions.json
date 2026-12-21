@@ -1,0 +1,82 @@
+[
+ {
+  "id": "br_F_m1",
+  "question": "Birth rate at 1 month(s) after the heatwave: F statistic of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "br_F_m3",
+  "question": "Birth rate at 3 month(s) after the heatwave: F statistic of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "br_F_m5",
+  "question": "Birth rate at 5 month(s) after the heatwave: F statistic of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "br_F_m7",
+  "question": "Birth rate at 7 month(s) after the heatwave: F statistic of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "dr_F_m1",
+  "question": "Mortality rate at 1 month(s) after the heatwave: F statistic of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "dr_F_m3",
+  "question": "Mortality rate at 3 month(s) after the heatwave: F statistic of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "dr_F_m5",
+  "question": "Mortality rate at 5 month(s) after the heatwave: F statistic of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "dr_F_m7",
+  "question": "Mortality rate at 7 month(s) after the heatwave: F statistic of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "br_df2_m5",
+  "question": "Birth rate at 5 months: residual (denominator) degrees of freedom.",
+  "unit": "count"
+ },
+ {
+  "id": "dr_df2_m7",
+  "question": "Mortality rate at 7 months: residual (denominator) degrees of freedom.",
+  "unit": "count"
+ },
+ {
+  "id": "meta_n_pops",
+  "question": "Number of populations in the meta-regressions.",
+  "unit": "count"
+ },
+ {
+  "id": "a_lrt",
+  "question": "Intrinsic growth rate a: likelihood-ratio chi-square of heatwave duration.",
+  "unit": ""
+ },
+ {
+  "id": "K_lrt",
+  "question": "Carrying capacity K: likelihood-ratio chi-square of heatwave duration.",
+  "unit": ""
+ },
+ {
+  "id": "fec_chisq_m1",
+  "question": "Fecundity at 1 month: chi-square of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "fec_chisq_m3",
+  "question": "Fecundity at 3 months: chi-square of treatment.",
+  "unit": ""
+ },
+ {
+  "id": "sex_F",
+  "question": "Sex ratio at 3 months: F statistic of treatment.",
+  "unit": ""
+ }
+]

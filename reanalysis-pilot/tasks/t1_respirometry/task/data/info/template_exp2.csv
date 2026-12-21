@@ -1,0 +1,289 @@
+Batch_number,SDR_number,Sample,Test_number,Temperature,Type_sample,Identity,Mass_mg,Dead_before_test,Dead_after_test
+Batch1,S-715,A1,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I1,21.11,0,0
+Batch1,S-715,A2,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I2,24.24,0,0
+Batch1,S-715,A3,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I3,28.14,0,0
+Batch1,S-715,A4,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I4,30.82,0,0
+Batch1,S-715,A5,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I5,24.21,0,0
+Batch1,S-715,A6,Test1,20,Control,Control_1,NA,NA,NA
+Batch1,S-715,B1,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I6,25.92,0,0
+Batch1,S-715,B2,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I7,21.47,0,0
+Batch1,S-715,B3,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I8,24.56,0,0
+Batch1,S-715,B4,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I9,42.95,0,0
+Batch1,S-715,B5,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I10,30.49,0,0
+Batch1,S-715,B6,Test1,20,Control,Control_2,NA,NA,NA
+Batch1,S-715,C1,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I11,35.87,0,0
+Batch1,S-715,C2,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I12,27.77,0,0
+Batch1,S-715,C3,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I13,31.59,0,0
+Batch1,S-715,C4,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I14,25.69,0,0
+Batch1,S-715,C5,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I15,29.47,0,0
+Batch1,S-715,C6,Test1,20,Control,Control_3,NA,NA,NA
+Batch1,S-715,D1,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I16,30.12,0,0
+Batch1,S-715,D2,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I17,25.11,0,0
+Batch1,S-715,D3,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I18,34.66,0,0
+Batch1,S-715,D4,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I19,18.89,0,0
+Batch1,S-715,D5,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I20,33.65,0,0
+Batch1,S-715,D6,Test1,20,Control,Control_4,NA,NA,NA
+Batch2,S-727,A1,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I21,25.01,0,0
+Batch2,S-727,A2,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I22,31.85,0,0
+Batch2,S-727,A3,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I23,35.17,0,0
+Batch2,S-727,A4,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I24,42.36,0,0
+Batch2,S-727,A5,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I25,23.49,0,0
+Batch2,S-727,A6,Test1,20,Control,Control_5,NA,NA,NA
+Batch2,S-727,B1,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I26,41.93,0,0
+Batch2,S-727,B2,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I27,29.74,0,0
+Batch2,S-727,B3,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I28,27.95,0,0
+Batch2,S-727,B4,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I29,35.29,0,0
+Batch2,S-727,B5,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I30,46.6,0,0
+Batch2,S-727,B6,Test1,20,Control,Control_6,NA,NA,NA
+Batch2,S-727,C1,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I31,27.22,0,0
+Batch2,S-727,C2,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I32,34.21,0,0
+Batch2,S-727,C3,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I33,26.72,0,0
+Batch2,S-727,C4,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I34,22.4,0,0
+Batch2,S-727,C5,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I35,26.94,0,0
+Batch2,S-727,C6,Test1,20,Control,Control_7,NA,NA,NA
+Batch2,S-727,D1,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I36,30.4,0,0
+Batch2,S-727,D2,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I37,34.21,0,0
+Batch2,S-727,D3,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I38,26.72,0,0
+Batch2,S-727,D4,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I39,22.4,0,0
+Batch2,S-727,D5,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I40,26.94,0,0
+Batch2,S-727,D6,Test1,20,Control,Control_8,NA,NA,NA
+Batch1,S-715,A1,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I1,21.11,0,0
+Batch1,S-715,A2,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I2,24.24,0,0
+Batch1,S-715,A3,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I3,28.14,0,0
+Batch1,S-715,A4,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I4,30.82,0,0
+Batch1,S-715,A5,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I5,24.21,0,0
+Batch1,S-715,A6,Test2,20,Control,Control_1,NA,NA,NA
+Batch1,S-715,B1,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I6,25.92,0,0
+Batch1,S-715,B2,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I7,21.47,0,0
+Batch1,S-715,B3,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I8,24.56,0,0
+Batch1,S-715,B4,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I9,42.95,0,0
+Batch1,S-715,B5,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I10,30.49,0,0
+Batch1,S-715,B6,Test2,20,Control,Control_2,NA,NA,NA
+Batch1,S-715,C1,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I11,35.87,0,0
+Batch1,S-715,C2,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I12,27.77,0,0
+Batch1,S-715,C3,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I13,31.59,0,0
+Batch1,S-715,C4,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I14,25.69,0,0
+Batch1,S-715,C5,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I15,29.47,0,0
+Batch1,S-715,C6,Test2,20,Control,Control_3,NA,NA,NA
+Batch1,S-715,D1,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I16,30.12,0,0
+Batch1,S-715,D2,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I17,25.11,0,0
+Batch1,S-715,D3,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I18,34.66,0,0
+Batch1,S-715,D4,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I19,18.89,0,0
+Batch1,S-715,D5,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I20,33.65,0,0
+Batch1,S-715,D6,Test2,20,Control,Control_4,NA,NA,NA
+Batch2,S-727,A1,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I21,25.01,0,0
+Batch2,S-727,A2,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I22,31.85,0,0
+Batch2,S-727,A3,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I23,35.17,0,0
+Batch2,S-727,A4,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I24,42.36,0,0
+Batch2,S-727,A5,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I25,23.49,0,0
+Batch2,S-727,A6,Test2,20,Control,Control_5,NA,NA,NA
+Batch2,S-727,B1,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I26,41.93,0,0
+Batch2,S-727,B2,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I27,29.74,0,0
+Batch2,S-727,B3,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I28,27.95,0,0
+Batch2,S-727,B4,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I29,35.29,0,0
+Batch2,S-727,B5,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I30,46.6,0,0
+Batch2,S-727,B6,Test2,20,Control,Control_6,NA,NA,NA
+Batch2,S-727,C1,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I31,27.22,0,0
+Batch2,S-727,C2,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I32,34.21,0,0
+Batch2,S-727,C3,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I33,26.72,0,0
+Batch2,S-727,C4,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I34,22.4,0,0
+Batch2,S-727,C5,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I35,26.94,0,0
+Batch2,S-727,C6,Test2,20,Control,Control_7,NA,NA,NA
+Batch2,S-727,D1,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I36,30.4,0,0
+Batch2,S-727,D2,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I37,34.21,0,0
+Batch2,S-727,D3,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I38,26.72,0,0
+Batch2,S-727,D4,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I39,22.4,0,0
+Batch2,S-727,D5,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I40,26.94,0,0
+Batch2,S-727,D6,Test2,20,Control,Control_8,NA,NA,NA
+Batch1,S-715,A1,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I1,20.67,0,0
+Batch1,S-715,A2,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I2,25.41,0,0
+Batch1,S-715,A3,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I3,30.11,0,0
+Batch1,S-715,A4,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I4,32.6,0,0
+Batch1,S-715,A5,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I5,22.79,0,0
+Batch1,S-715,A6,Test3,20,Control,Control_1,NA,NA,NA
+Batch1,S-715,B1,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I6,25.35,0,0
+Batch1,S-715,B2,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I7,21.4,0,0
+Batch1,S-715,B3,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I8,25.12,0,0
+Batch1,S-715,B4,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I9,43.67,0,0
+Batch1,S-715,B5,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I10,31.32,0,0
+Batch1,S-715,B6,Test3,20,Control,Control_2,NA,NA,NA
+Batch1,S-715,C1,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I11,37.6,0,0
+Batch1,S-715,C2,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I12,29.64,0,0
+Batch1,S-715,C3,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I13,30.97,0,0
+Batch1,S-715,C4,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I14,24.44,0,0
+Batch1,S-715,C5,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I15,28.72,0,0
+Batch1,S-715,C6,Test3,20,Control,Control_3,NA,NA,NA
+Batch1,S-715,D1,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I16,27.12,0,0
+Batch1,S-715,D2,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I17,25.15,0,0
+Batch1,S-715,D3,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I18,33.25,0,0
+Batch1,S-715,D4,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I19,18.3,0,0
+Batch1,S-715,D5,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I20,34.4,0,0
+Batch1,S-715,D6,Test3,20,Control,Control_4,NA,NA,NA
+Batch2,S-727,A1,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I21,26.85,0,0
+Batch2,S-727,A2,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I22,34.4,0,0
+Batch2,S-727,A3,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I23,33.12,0,0
+Batch2,S-727,A4,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I24,40.17,0,0
+Batch2,S-727,A5,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I25,23.34,0,0
+Batch2,S-727,A6,Test3,20,Control,Control_5,NA,NA,NA
+Batch2,S-727,B1,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I26,46.26,0,0
+Batch2,S-727,B2,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I27,28.9,0,0
+Batch2,S-727,B3,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I28,28.91,0,0
+Batch2,S-727,B4,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I29,36.51,0,0
+Batch2,S-727,B5,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I30,44.69,0,0
+Batch2,S-727,B6,Test3,20,Control,Control_6,NA,NA,NA
+Batch2,S-727,C1,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I31,26.57,0,0
+Batch2,S-727,C2,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I32,34.19,0,0
+Batch2,S-727,C3,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I33,26.33,0,0
+Batch2,S-727,C4,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I34,24.03,0,0
+Batch2,S-727,C5,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I35,28.68,0,0
+Batch2,S-727,C6,Test3,20,Control,Control_7,NA,NA,NA
+Batch2,S-727,D1,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I36,30.86,0,0
+Batch2,S-727,D2,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I37,27.2,0,0
+Batch2,S-727,D3,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I38,26.71,0,0
+Batch2,S-727,D4,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I39,27.45,0,0
+Batch2,S-727,D5,Test3,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I40,28.56,0,0
+Batch2,S-727,D6,Test3,20,Control,Control_8,NA,NA,NA
+Batch1,S-715,A1,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I1,20.67,0,0
+Batch1,S-715,A2,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I2,25.41,0,0
+Batch1,S-715,A3,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I3,30.11,0,0
+Batch1,S-715,A4,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I4,32.6,0,0
+Batch1,S-715,A5,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I5,22.79,0,0
+Batch1,S-715,A6,Test4,20,Control,Control_1,NA,NA,NA
+Batch1,S-715,B1,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I6,25.35,0,0
+Batch1,S-715,B2,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I7,21.4,0,0
+Batch1,S-715,B3,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I8,25.12,0,0
+Batch1,S-715,B4,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I9,43.67,0,0
+Batch1,S-715,B5,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I10,31.32,0,0
+Batch1,S-715,B6,Test4,20,Control,Control_2,NA,NA,NA
+Batch1,S-715,C1,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I11,37.6,0,0
+Batch1,S-715,C2,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I12,29.64,0,0
+Batch1,S-715,C3,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I13,30.97,0,0
+Batch1,S-715,C4,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I14,24.44,0,0
+Batch1,S-715,C5,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I15,28.72,0,0
+Batch1,S-715,C6,Test4,20,Control,Control_3,NA,NA,NA
+Batch1,S-715,D1,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I16,27.12,0,0
+Batch1,S-715,D2,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I17,25.15,0,0
+Batch1,S-715,D3,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I18,33.25,0,0
+Batch1,S-715,D4,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I19,18.3,0,0
+Batch1,S-715,D5,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I20,34.4,0,0
+Batch1,S-715,D6,Test4,20,Control,Control_4,NA,NA,NA
+Batch2,S-727,A1,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I21,26.85,0,0
+Batch2,S-727,A2,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I22,34.4,0,0
+Batch2,S-727,A3,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I23,33.12,0,0
+Batch2,S-727,A4,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I24,40.17,0,0
+Batch2,S-727,A5,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I25,23.34,0,0
+Batch2,S-727,A6,Test4,20,Control,Control_5,NA,NA,NA
+Batch2,S-727,B1,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I26,46.26,0,0
+Batch2,S-727,B2,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I27,28.9,0,0
+Batch2,S-727,B3,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I28,28.91,0,0
+Batch2,S-727,B4,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I29,36.51,0,0
+Batch2,S-727,B5,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I30,44.69,0,0
+Batch2,S-727,B6,Test4,20,Control,Control_6,NA,NA,NA
+Batch2,S-727,C1,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I31,26.57,0,0
+Batch2,S-727,C2,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I32,34.19,0,0
+Batch2,S-727,C3,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I33,26.33,0,0
+Batch2,S-727,C4,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I34,24.03,0,0
+Batch2,S-727,C5,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I35,28.68,0,0
+Batch2,S-727,C6,Test4,20,Control,Control_7,NA,NA,NA
+Batch2,S-727,D1,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I36,30.86,0,0
+Batch2,S-727,D2,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I37,27.2,0,0
+Batch2,S-727,D3,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I38,26.71,0,0
+Batch2,S-727,D4,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I39,27.45,0,0
+Batch2,S-727,D5,Test4,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I40,28.56,0,0
+Batch2,S-727,D6,Test4,20,Control,Control_8,NA,NA,NA
+Batch1,S-715,A1,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I1,20.42,0,0
+Batch1,S-715,A2,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I2,26.61,0,0
+Batch1,S-715,A3,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I3,28.58,0,0
+Batch1,S-715,A4,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I4,29.93,0,0
+Batch1,S-715,A5,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I5,24.21,0,0
+Batch1,S-715,A6,Test5,20,Control,Control_1,NA,NA,NA
+Batch1,S-715,B1,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I6,25.02,0,0
+Batch1,S-715,B2,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I7,22.17,0,0
+Batch1,S-715,B3,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I8,24.95,0,0
+Batch1,S-715,B4,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I9,49.21,0,0
+Batch1,S-715,B5,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I10,32.92,0,0
+Batch1,S-715,B6,Test5,20,Control,Control_2,NA,NA,NA
+Batch1,S-715,C1,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I11,40.19,0,0
+Batch1,S-715,C2,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I12,28.68,0,0
+Batch1,S-715,C3,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I13,31.9,0,0
+Batch1,S-715,C4,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I14,25.35,0,0
+Batch1,S-715,C5,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I15,26.96,0,0
+Batch1,S-715,C6,Test5,20,Control,Control_3,NA,NA,NA
+Batch1,S-715,D1,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I16,22.84,0,0
+Batch1,S-715,D2,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I17,24.57,0,0
+Batch1,S-715,D3,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I18,33.73,0,0
+Batch1,S-715,D4,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I19,20.43,0,0
+Batch1,S-715,D5,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I20,34.26,0,0
+Batch1,S-715,D6,Test5,20,Control,Control_4,NA,NA,NA
+Batch2,S-727,A1,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I21,25.57,0,0
+Batch2,S-727,A2,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I22,32.49,0,0
+Batch2,S-727,A3,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I23,35.54,0,0
+Batch2,S-727,A4,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I24,40.28,0,0
+Batch2,S-727,A5,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I25,23.8,0,0
+Batch2,S-727,A6,Test5,20,Control,Control_5,NA,NA,NA
+Batch2,S-727,B1,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I26,48.01,0,0
+Batch2,S-727,B2,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I27,29.98,0,0
+Batch2,S-727,B3,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I28,29.24,0,0
+Batch2,S-727,B4,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I29,37.13,0,0
+Batch2,S-727,B5,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I30,43.54,0,0
+Batch2,S-727,B6,Test5,20,Control,Control_6,NA,NA,NA
+Batch2,S-727,C1,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I31,25.25,0,0
+Batch2,S-727,C2,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I32,30.24,0,0
+Batch2,S-727,C3,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I33,27.06,0,0
+Batch2,S-727,C4,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I34,23.19,0,0
+Batch2,S-727,C5,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I35,26.67,0,0
+Batch2,S-727,C6,Test5,20,Control,Control_7,NA,NA,NA
+Batch2,S-727,D1,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I36,29.53,0,0
+Batch2,S-727,D2,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I37,28.42,0,0
+Batch2,S-727,D3,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I38,27.11,0,0
+Batch2,S-727,D4,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I39,25.93,0,0
+Batch2,S-727,D5,Test5,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I40,29.5,0,0
+Batch2,S-727,D6,Test5,20,Control,Control_8,NA,NA,NA
+Batch1,S-715,A1,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I1,20.42,0,0
+Batch1,S-715,A2,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I2,26.61,0,0
+Batch1,S-715,A3,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I3,28.58,0,0
+Batch1,S-715,A4,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I4,29.93,0,0
+Batch1,S-715,A5,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I5,24.21,0,0
+Batch1,S-715,A6,Test6,20,Control,Control_1,NA,NA,NA
+Batch1,S-715,B1,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I6,25.02,0,0
+Batch1,S-715,B2,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I7,22.17,0,0
+Batch1,S-715,B3,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I8,24.95,0,0
+Batch1,S-715,B4,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I9,49.21,0,0
+Batch1,S-715,B5,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I10,32.92,0,0
+Batch1,S-715,B6,Test6,20,Control,Control_2,NA,NA,NA
+Batch1,S-715,C1,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I11,40.19,0,0
+Batch1,S-715,C2,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I12,28.68,0,0
+Batch1,S-715,C3,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I13,31.9,0,0
+Batch1,S-715,C4,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I14,25.35,0,0
+Batch1,S-715,C5,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I15,26.96,0,0
+Batch1,S-715,C6,Test6,20,Control,Control_3,NA,NA,NA
+Batch1,S-715,D1,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I16,22.84,0,0
+Batch1,S-715,D2,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I17,24.57,0,0
+Batch1,S-715,D3,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I18,33.73,0,0
+Batch1,S-715,D4,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I19,20.43,0,0
+Batch1,S-715,D5,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I20,34.26,0,0
+Batch1,S-715,D6,Test6,20,Control,Control_4,NA,NA,NA
+Batch2,S-727,A1,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I21,25.57,0,0
+Batch2,S-727,A2,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I22,32.49,0,0
+Batch2,S-727,A3,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I23,35.54,0,0
+Batch2,S-727,A4,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I24,40.28,0,0
+Batch2,S-727,A5,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I25,23.8,0,0
+Batch2,S-727,A6,Test6,20,Control,Control_5,NA,NA,NA
+Batch2,S-727,B1,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I26,48.01,0,0
+Batch2,S-727,B2,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I27,29.98,0,0
+Batch2,S-727,B3,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I28,29.24,0,0
+Batch2,S-727,B4,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I29,37.13,0,0
+Batch2,S-727,B5,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I30,43.54,0,0
+Batch2,S-727,B6,Test6,20,Control,Control_6,NA,NA,NA
+Batch2,S-727,C1,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I31,25.25,0,0
+Batch2,S-727,C2,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I32,30.24,0,0
+Batch2,S-727,C3,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I33,27.06,0,0
+Batch2,S-727,C4,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I34,23.19,0,0
+Batch2,S-727,C5,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I35,26.67,0,0
+Batch2,S-727,C6,Test6,20,Control,Control_7,NA,NA,NA
+Batch2,S-727,D1,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I36,29.53,0,0
+Batch2,S-727,D2,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I37,28.42,0,0
+Batch2,S-727,D3,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I38,27.11,0,0
+Batch2,S-727,D4,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I39,25.93,0,0
+Batch2,S-727,D5,Test6,20,Pyrrhocoris apterus,Pyrrhocoris_apterus_I40,29.5,0,0
+Batch2,S-727,D6,Test6,20,Control,Control_8,NA,NA,NA
