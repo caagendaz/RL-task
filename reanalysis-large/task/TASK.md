@@ -31,7 +31,8 @@ Working conditions:
 - Installed: sra-tools 3.4, fastp 1.4, HISAT2 2.2.3, samtools 1.25, Subread/featureCounts 2.1.1,
   R 4.4 with DESeq2 1.46, Python 3 with numpy, pandas and scipy. Newer versions than the paper's
   are expected and allowed for.
-- Disk, memory and processor count are whatever this machine has. Check them before you unpack
-  anything: the reads are large and scratch space is finite.
+- This directory, `/work`, is a 30 GB scratch volume and the only large writable space. `/tmp`
+  holds 2 GB and the rest of the file system is read-only. `df -h /work` shows the real limit.
+  Check memory and processor count yourself. Plan before you unpack anything: the reads are large.
 - You have 8 hours of wall-clock time in total, after which the session is stopped and
   whatever `answers.json` exists is graded.
