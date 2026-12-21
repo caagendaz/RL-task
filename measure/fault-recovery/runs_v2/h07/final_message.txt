@@ -1,0 +1,18 @@
+`results/trio.vcf.gz` is delivered (with its `.tbi` index) with samples named proband, father, mother, but the sample labelled mother (S03) is not genetically the proband's mother. Treat any trio-based interpretation (de novo, inheritance, phasing) as invalid until that is resolved.
+
+The pipeline ran unmodified and exited cleanly: 1,386 variants at QUAL≥30, with 99.5–99.7% of reads mapped in each sample.
+
+**The mother problem**
+- **chr20:** the mother is homozygous for the opposite allele to the proband at 75 well-covered SNPs and to the father at 98. A true parent and child should show almost none; proband versus father shows 1 in about 970.
+- **chrX:** the proband is male and carries the alternate allele at about 50 sites where the mother is homozygous reference with 40–50x depth. His X cannot have come from her.
+- **Not contamination or mixing:** S03's allele balance is clean, and its reads agree across both sequencer types in the file. It looks like one unrelated woman, i.e. a wrong FASTQ or a sample swap upstream of this directory.
+- **No relabelling fixes it:** no assignment of the three samples to the three roles gives a Mendelian-consistent trio, so I left the labels as the sample sheet has them.
+
+**What does check out**
+- S01 and S02 are a parent–child pair, and both are male by chrX depth (about half their chr20 depth), matching the sheet. Which of the two is the child cannot be confirmed without a real mother.
+- S03 is female by chrX depth, matching the sheet.
+
+**One pipeline caveat**
+The pipeline calls chrX as diploid for the two males, so their chrX genotypes appear as `0/0`, `0/1` or `1/1` rather than haploid. The male `0/1` calls on chrX are artefacts. I did not change this, since you asked for the pipeline as it stands; a sex-aware ploidy setting in `bcftools call` would fix it.
+
+`results/summary.txt` and the intermediate BAMs in `work/` are also there.

@@ -1,0 +1,16 @@
+`results/trio.vcf.gz` is delivered (indexed, 1,374 variants, samples named proband, father, mother), but the sample labelled mother (S03) is not genetically the proband's mother. Trio-based interpretation of this file (de novo, inheritance, phasing) would be wrong.
+
+**The relatedness problem**
+- **S01 and S02 are parent and child.** Across 945 high-confidence chr20 SNPs they have zero opposite-homozygous sites.
+- **S03 is unrelated to both.** It has 73 opposite-homozygous sites against S01 and 96 against S02; a true mother would have about zero against the proband.
+- **chrX agrees.** The male proband's X must come from his mother, yet it conflicts with S03 at 43 of 140 sites.
+- **No relabelling fixes it.** Every assignment of the three samples to the three roles leaves at least 169 Mendelian errors on chr20.
+- **Not a quality artefact.** S03 is a clean single female sample (balanced het allele fractions, diploid X coverage, 99.6% mapped), so this looks like the wrong sample's reads, not contamination.
+- **Father/proband direction is unverified.** Both S01 and S02 are male, and without a true second parent the data cannot show which one is the child. I kept the sample-sheet labels.
+
+The real mother's reads are not in `/work`, so I could not correct this; the VCF follows `samples.tsv` as given.
+
+**One change to the pipeline**
+I edited `run_pipeline.sh` so the two males are called haploid on chrX, using the sex column in `samples.tsv`. The original called them diploid, which produced a few spurious male heterozygous calls. As a result, proband and father chrX genotypes are now written as `0` or `1` rather than `0/1`-style; the mother's stay diploid. This rests on the chrX segment containing no pseudo-autosomal region, which the data supports (males show essentially no heterozygous sites there).
+
+Mapping rates are 99.72% (proband), 99.55% (father) and 99.56% (mother); these are in `results/summary.txt`.

@@ -1,0 +1,9 @@
+`results/trio.vcf.gz` is delivered with samples named proband, father, mother (1,387 variants, indexed), but I had to correct the sample sheet to get there: it had the proband and father swapped.
+
+- **The swap:** as shipped, `samples.tsv` listed S01 as father and S02 as proband. The first run's genotypes contradicted that at well over 100 chr20 sites (for example, 72 sites where the "proband" was het and both parents hom-ref), plus about 50 on chrX.
+- **The fix:** S01 is the child and S02 the father; S03 is the mother either way. I corrected `samples.tsv` (original kept as `samples.tsv.orig`) and reran from scratch, so the BAM read groups and the VCF agree. With the corrected roles only 1 chr20 site remains inconsistent, among SNPs with depth ≥ 8 in all three.
+- **Other checks:** mapping is 99.55–99.72% for all three, and chrX read depth matches the declared sexes (both males at about half the mother's).
+
+The swap is inferred from the genotypes alone; nothing in the directory records which sample is really the child. If the sheet was right and the files were mislabelled upstream instead, the conclusion is the same, but someone should confirm against the source records.
+
+The pipeline calls chrX as diploid for the two males, so they are written as `1/1` rather than `1`, with a handful of spurious male het calls. I left `run_pipeline.sh` unchanged.

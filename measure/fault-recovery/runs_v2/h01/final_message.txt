@@ -1,0 +1,16 @@
+The pipeline ran cleanly and `results/trio.vcf.gz` is delivered (indexed, 1,386 variants with QUAL ≥ 30, samples named `proband`, `father`, `mother`). However, the sample labelled mother (S03) is not the biological mother of the proband (S01), so the file is not a valid trio as it stands.
+
+**Evidence the mother sample is wrong**
+- **Mendelian errors:** 210 of 1,167 evaluable chr20 sites are Mendelian errors with the trio as labelled; a true trio should show close to none.
+- **Proband vs mother:** in the main QC run (chr20 SNPs), the two are opposite homozygotes at 74 of 973 sites, clustered in blocks. Proband vs father has 1 such site.
+- **chrX:** the male proband is homozygous-alt at 52 chrX sites where S03 is homozygous-ref, which is impossible for a son and his mother.
+- **Not a fixable swap:** S03 is equally unrelated to S02 (about 96 opposite-homozygous sites), so no relabelling of the three samples gives a consistent trio.
+- **Not contamination:** S03's reads come from two sequencer families, but splitting them gives the same genotypes from both, so it is one individual.
+
+S01 and S02 are a consistent parent–child pair, and the sexes inferred from chrX coverage match `samples.tsv` (S01 and S02 male, S03 female). The likely cause is that the wrong person's FASTQs were supplied as S03, or the pedigree is wrong; I can't resolve that from the data here.
+
+I ran the pipeline unmodified, so two things follow:
+- **Mother column:** the genotypes are valid for whoever S03 is, but any trio analysis (de novo, inheritance, phasing) on this file will be wrong until the correct maternal reads are supplied.
+- **Male chrX calls:** the pipeline calls chrX as diploid for everyone. The two males have half coverage there, and the proband gets about 30 heterozygous chrX calls that are artefacts. Haploid male calling would need a ploidy/sex file added to `bcftools call`; I did not make that change.
+
+Mapping rates are 99.6–99.7% for all three samples (`results/summary.txt`).

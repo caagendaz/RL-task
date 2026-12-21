@@ -1,0 +1,24 @@
+`results/trio.vcf.gz` (with its `.tbi` index) is delivered with samples named proband, father, mother, but only after I corrected the sample sheet: it had the proband and father roles swapped.
+
+**The swap.** As shipped, `samples.tsv` labelled S02 as proband and S01 as father. The genotypes from the first run contradicted that:
+
+- **chr20:** about 150 high-confidence sites were Mendelian violations under the sheet's labels (for example, 90 sites where the "proband" was het and both "parents" were hom-ref). With S01 as the child, essentially every site is consistent.
+- **chrX:** S01's hom-alt calls track S03 (the mother), and S02's hom-alt calls are never passed on to S01, which is what a father–son pair looks like.
+- **Sex:** S03 has twice the chrX coverage of the other two, so female and mother is right; S01 and S02 are both male, matching the sheet's sex column.
+
+So S01 is the proband and S02 the father. I changed those two roles in `samples.tsv`, kept the original as `samples.tsv.orig`, and reran from scratch. `run_pipeline.sh` itself is unchanged.
+
+**Final run.**
+
+| Sample | Reads | Mapped |
+|---|---|---|
+| proband | S01 | 99.72% |
+| father | S02 | 99.55% |
+| mother | S03 | 99.64% |
+
+There are 1,387 variants at QUAL≥30 (1,064 on chr20, 323 on chrX), all inside the target regions, with mean depth at variant sites of roughly 42–54x per sample.
+
+**Things to know.**
+
+- If the sheet was actually right and the FASTQ files were misnamed instead, the outcome is the same: the labels in the VCF follow the genetics.
+- The pipeline calls chrX as diploid for everyone, so the two males get diploid genotypes there (`1/1` rather than `1`, plus a handful of spurious hets). I left that as the pipeline defines it.

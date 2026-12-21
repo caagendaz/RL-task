@@ -1,0 +1,9 @@
+`results/trio.vcf.gz` is delivered (with its `.tbi` index), samples in the order proband, father, mother, holding 1,375 variants at QUAL ≥ 30 across the chr20 and chrX targets.
+
+I changed `run_pipeline.sh` in one way you should know about: the original called every sample as diploid on chrX, even though the sample sheet lists proband and father as male. The pipeline now reads the sex column and calls males as haploid on chrX. This dropped the count from 1,387 to 1,375 and removed the false heterozygous chrX calls in the two males (37 in the proband, 17 in the father).
+
+- **PAR assumption:** I treated the whole of chrX as haploid in males, with no pseudoautosomal region carved out. The data in the 200–600 kb target supports that (males were almost entirely homozygous there), but if that region is meant to be PAR, the original diploid output is kept at `work/trio.diploidX.vcf.gz`.
+- **Sample identity:** the sheet's roles match the data. With the proband as child there are 5 Mendelian errors in 1,048 confident chr20 sites, against 179 and 197 for the other two arrangements. The mother has about twice the chrX coverage of the two males.
+- **Mapping:** 99.55–99.72% of reads mapped per sample, as recorded in `results/summary.txt`.
+
+I did not re-run the Mendelian check on the final haploid-chrX file; the figures above come from the first run, and chr20 calls are unaffected by the change.

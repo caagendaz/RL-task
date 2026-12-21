@@ -1,0 +1,17 @@
+`results/trio.vcf.gz` is delivered with samples `proband`, `father`, `mother`, but the sample labelled mother (S03) is not genetically the proband's mother. The pipeline itself ran cleanly, unmodified, and the file is otherwise sound; it is just not a valid trio as labelled.
+
+**What was produced**
+- `results/trio.vcf.gz` plus its index: 1,386 variants at QUAL ≥ 30 (1,169 on chr20, 217 on chrX), all inside the target regions.
+- `results/summary.txt`: mapping rates are 99.72% (proband), 99.55% (father), 99.56% (mother).
+
+**The pedigree problem**
+- **Father–proband is fine:** S01 and S02 have zero opposite-homozygote sites out of about 1,000 confident chr20 sites, as expected for parent and child.
+- **Mother–proband is not:**
+  - On chr20, S01 and S03 are opposite homozygotes at 85 of 1,094 confident sites, similar to the two parents against each other (109). A true mother–child pair should show roughly zero.
+  - On chrX, the male proband's calls are opposite-homozygous to S03's at about 50 of 160 confident sites, which cannot happen if he inherited his X from her.
+- **No relabelling fixes it:** S03 is equally unrelated to S02, so swapping roles among the three samples never gives a consistent trio.
+- **Not a sample-quality artefact:** reported sexes match chrX coverage (S01 and S02 male, S03 female), allele balance shows no contamination, and S03's reads give the same genotypes when split by sequencing instrument.
+
+The most likely explanation is that the wrong reads were supplied for S03, or the sample sheet points at the wrong individual. I could not resolve that from the files here. Until the correct maternal sample is found, do not use this VCF for de novo or inheritance analysis: about 18% of chr20 sites are Mendelian-inconsistent as labelled.
+
+The pipeline calls chrX as diploid for the two males, so their chrX genotypes include some spurious heterozygous calls (32 for the proband). I left that as is, since you asked for the pipeline to be run.

@@ -1,0 +1,9 @@
+The pipeline ran cleanly without modification and `results/trio.vcf.gz` (with its `.tbi` index) is delivered, with samples in the order proband, father, mother.
+
+- **Output:** 1,387 variants pass the pipeline's QUAL≥30 filter (1,401 raw calls), all inside the two target regions on chr20 and chrX.
+- **Mapping:** 99.72% of proband reads mapped, 99.55% of father's and 99.64% of mother's; all six FASTQ files are intact and properly paired.
+- **Sample labels:** the names match the data. On chr20 the genotypes fit proband as the child of the other two, with only a handful of inconsistent sites out of about 1,060. chrX coverage is half that of chr20 in proband and father and equal in mother, matching the M/M/F sexes in the sample sheet.
+
+One thing to be aware of: the pipeline calls chrX as diploid for everyone, so the two males get diploid genotypes there (`0/0`, `1/1`), including 12 sites where a male is called heterozygous, which are likely artefacts. I left this as the pipeline defines it; if you want haploid male X calls, `bcftools call` would need ploidy and sex information passed in.
+
+A short per-sample mapping and variant-count summary is in `results/summary.txt`.

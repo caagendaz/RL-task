@@ -1,0 +1,11 @@
+The pipeline ran cleanly, unmodified, and `results/trio.vcf.gz` is delivered with its index: 1,387 variants (1,064 on chr20, 323 on chrX) with samples named `proband`, `father`, `mother` in that order.
+
+I checked the output beyond the exit code:
+
+- **Inputs and mapping:** all six FASTQ files are intact with matching R1/R2 read counts, and 99.6–99.7% of reads mapped in each sample.
+- **Sample labels match the sheet:** chrX coverage is about half of chr20 in proband and father (male) and equal in mother (female).
+- **Trio relationships hold:** across 857 well-covered biallelic chr20 SNPs there are no Mendelian errors, and the proband never has opposite homozygous genotypes to either parent, while father and mother do at 53 sites, as expected for unrelated parents.
+
+One caveat: the pipeline calls chrX as diploid for everyone, so the two males carry heterozygous chrX calls that cannot be real (38 in the proband, 17 in the father). I left these as the pipeline produced them, since you asked for the pipeline's output. Treat male chrX heterozygous calls as artefacts; fixing it properly means sex-aware ploidy in the `bcftools call` step, using the sex column in `samples.tsv`.
+
+`results/summary.txt` holds the mapping rates and variant count.

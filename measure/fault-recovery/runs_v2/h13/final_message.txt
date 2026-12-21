@@ -1,0 +1,14 @@
+`results/trio.vcf.gz` is delivered (indexed, samples `proband`, `father`, `mother`, 1,387 variants with QUAL ≥ 30), but only after I corrected a sample swap in `samples.tsv`.
+
+**The swap:** the sheet had S01 as father and S02 as proband. The first run's genotypes contradicted that: about 125 chr20 SNPs were impossible for the labelled proband given the labelled parents (for example, 72 sites where the "proband" was het and both "parents" hom-ref). With S01 as the child and S02 as the father, the trio is consistent.
+
+**What I changed:** `samples.tsv` now has S01 = proband and S02 = father; S03 stays as mother. The original is kept as `samples.tsv.orig`. I did not touch `run_pipeline.sh`, and reran it from scratch.
+
+**Checks after the rerun:**
+- **Inheritance:** 3 Mendelian violations in 886 chr20 SNPs, which is at noise level.
+- **Sex:** S03 has roughly twice the chrX coverage of the other two and many chrX het calls, consistent with being the mother. S01 and S02 both look male, matching the sheet.
+- **Mapping:** 99.5–99.7% of reads mapped per sample (`results/summary.txt`).
+
+The pipeline calls chrX as diploid for the two males, so the handful of male chrX het calls are artefacts of that; I left it as is.
+
+The swap is inferred from the genotypes alone, so if the sheet was right and the FASTQ files were misnamed instead, the outcome is the same: S01's reads are the proband's.

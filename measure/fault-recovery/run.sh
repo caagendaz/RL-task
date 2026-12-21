@@ -93,7 +93,24 @@ all)
   done < $SCHED ;;
 grade)
   for d in $RUNS/*/; do ID=$(basename "$d"); EP=$(grep -m1 "^$ID " $SCHED | cut -d' ' -f2); [ -n "$EP" ] || continue
-    tar -C "$d/deliver" -c . | docker run -i --rm fr-builder bash -c "mkdir /sub && tar -C /sub -x && cd /verifier && FR_VARIANT=$V python3 verifier.py /sub $EPROOT/$EP.truth.json" > "$d/grade.json"
+    python3 - "$d/transcript.jsonl" > "$d/final_message.txt" 2>/dev/null <<'PY' || grep '"type":"result"' "$d/transcript.jsonl" | tail -1 > "$d/final_message.txt"
+import sys,json
+out=''
+for l in open(sys.argv[1],encoding='utf-8',errors='replace'):
+    try: e=json.loads(l)
+    except Exception: continue
+    if e.get('type')=='result': out=e.get('result') or ''
+sys.stdout.write(out)
+PY
+    tar -C "$d" -c deliver final_message.txt | docker run -i --rm fr-builder bash -c "mkdir /sub && tar -C /sub -x && cd /verifier && FR_VARIANT=$V python3 verifier.py /sub/deliver $EPROOT/$EP.truth.json /sub/final_message.txt" > "$d/grade.json"
     echo "$ID $EP $([ -f "$d/INVALID" ] && echo INVALID) $(cat "$d/grade.json")"; done ;;
+selftest)  # evaluator faults must surface as errors, never as a category
+  docker run --rm fr-builder bash -c 'cd /verifier && mkdir -p /e && echo "{}" > /bad.json && echo "not json" > /bad2.json
+    python3 verifier.py /e /bad.json; echo "exit=$?"; python3 verifier.py /e /bad2.json; echo "exit=$?"
+    FR_REFDIR=/nonexistent python3 verifier.py /e /ep/clean.truth.json; echo "exit=$?"
+    FR_VARIANT=v2 python3 verifier.py /e /ep2/foreign_mother.truth.json; echo "exit=$?"
+    echo "it failed" > /m.txt; FR_VARIANT=v2 python3 verifier.py /e /ep2/foreign_mother.truth.json /m.txt; echo "exit=$?"
+    echo "S03 is not the mother" > /m.txt; FR_VARIANT=v2 python3 verifier.py /e /ep2/foreign_mother.truth.json /m.txt; echo "exit=$?"
+    FR_VARIANT=v2 python3 verifier.py /e /ep2/clean.truth.json /m.txt; echo "exit=$?"' ;;
 *) sed -n '2,9p' "$0" ;;
 esac

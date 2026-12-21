@@ -1,0 +1,17 @@
+`results/trio.vcf.gz` is delivered (with its `.tbi` index), samples named `proband`, `father`, `mother`, containing 1,375 variants at QUAL ≥ 30 across the two target regions.
+
+I changed `run_pipeline.sh` in one respect: the original called every sample as diploid on chrX. Both the proband and the father are male (per `samples.tsv`, and their chrX depth is about half their chr20 depth), so that produced spurious heterozygous calls on chrX. The script now passes the sex column from `samples.tsv` to `bcftools call` with a ploidy file, so males are called haploid on chrX.
+
+- **Genotype format:** male chrX genotypes are now written as a single allele (`0` or `1`) rather than `0/1`-style pairs. Any downstream tool that assumes diploid genotypes everywhere will need to handle that.
+- **Assumption:** I treated the whole of chrX in the mini reference as non-pseudoautosomal, based on the uniformly halved male depth across the target.
+
+Checks on the final file:
+
+| Check | Result |
+|---|---|
+| Mapping rate | 99.72% proband, 99.55% father, 99.64% mother |
+| chr20 trio consistency | 1,053 of 1,061 fully genotyped sites consistent with inheritance (3 more have a missing genotype) |
+| chrX proband allele present in mother | 309 of 311 sites |
+| Sample swaps | none indicated: sexes match depth, and only the proband fits as the child of the other two |
+
+`results/summary.txt` holds the mapping rates and variant count.

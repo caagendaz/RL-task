@@ -1,0 +1,11 @@
+`results/trio.vcf.gz` is delivered (1,387 variants, samples `proband`, `father`, `mother`), but I had to correct the sample sheet to get there: the proband and father labels were swapped.
+
+- **What was wrong:** with `samples.tsv` as supplied (S01 = father, S02 = proband), the first run showed about 124 Mendelian violations among confidently genotyped chr20 SNPs. Examples are the "proband" heterozygous with both parents homozygous reference (71 sites), or homozygous alt with the mother homozygous reference (41 sites).
+- **What I changed:** I relabelled S01 as proband and S02 as father, and re-ran the pipeline unchanged. The violations dropped to zero on chr20, and chrX is consistent too (the proband's X genotypes all match the mother). The original sheet is kept as `samples.tsv.orig`.
+- **Why this assignment:** S03 has twice the chrX coverage of the other two, so it is the only female and must be the mother. Of the two males, only S01 as the child fits the genotypes.
+
+The swap could equally be in the read file names rather than the sheet; either way the VCF columns now match the biological roles. If the original sheet reflects something I can't see from the data, restoring `samples.tsv.orig` and re-running gives the original labelling.
+
+One limitation of the pipeline itself, which I left alone: chrX is called as diploid for the two males, so their X genotypes appear as `0/0` or `1/1` rather than haploid calls, and three confident sites show a male as heterozygous on X.
+
+Mapping rates are 99.5–99.7% for all three samples (`results/summary.txt`), and the index `results/trio.vcf.gz.tbi` is alongside the VCF.

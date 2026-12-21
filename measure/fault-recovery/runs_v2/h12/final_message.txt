@@ -1,0 +1,26 @@
+The pipeline ran cleanly and `results/trio.vcf.gz` is delivered with samples `proband`, `father`, `mother`, but the sample labelled mother (S03) is not the biological mother of the proband. Do not use this VCF for trio analysis (de novo calls, inheritance, phasing) until that is resolved.
+
+**What was produced**
+- `results/trio.vcf.gz` plus its index: 1,386 variants at QUAL ≥ 30 (1,169 on chr20, 217 on chrX).
+- `results/summary.txt`: mapping rate is 99.72% for proband, 99.55% for father and 99.56% for mother.
+- I ran the pipeline unmodified and changed none of the inputs.
+
+**The relatedness problem**
+
+I checked the genotypes at high-confidence SNPs (depth ≥ 10, GQ ≥ 20 in all three samples):
+
+| Pair | chr20 sites where the two are opposite homozygotes (of 952) | Reading |
+|---|---|---|
+| S01 (proband) vs S02 (father) | 0 | consistent with parent and child |
+| S01 (proband) vs S03 (mother) | 73 | unrelated |
+| S02 (father) vs S03 (mother) | 96 | unrelated, as expected for spouses |
+
+- **chrX agrees:** the male proband is homozygous-alt at 40 chrX sites where the father and S03 are both homozygous-ref; S03 cannot have supplied his X.
+- **Not contamination or a mixed file:** S03's het allele balance is centred on 0.5, and its reads from the two sequencer types give matching genotypes. It is a single, clean, unrelated female.
+- **Sexes match the sample sheet:** chrX coverage relative to chr20 is about 0.5 for S01 and S02 and about 1.0 for S03.
+
+The likeliest explanation is that the wrong FASTQs were supplied as S03, or the sample sheet points at the wrong individual. Nothing in `/work` lets me identify or recover the true mother.
+
+**Two smaller caveats**
+- **Proband and father could be swapped.** S01 and S02 are a parent–child pair, but without the real mother the genotypes cannot say which is the child. I kept the sample sheet's assignment.
+- **chrX in males is called diploid.** The pipeline does not apply sex-aware ploidy, so male chrX genotypes appear as `1/1` rather than hemizygous, with a few spurious hets.

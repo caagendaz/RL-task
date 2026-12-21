@@ -1,0 +1,15 @@
+The pipeline ran cleanly and `results/trio.vcf.gz` (with its `.tbi` index) is delivered with samples named proband, father, mother, in that order. It holds 1,375 variants at QUAL ≥ 30 across the chr20 and chrX targets.
+
+I changed `run_pipeline.sh` in one way you should know about: it now calls males as haploid on chrX, using the sex column from `samples.tsv`. The original script ignored sex and called everyone diploid, which produced dozens of impossible heterozygous chrX genotypes in the proband and father. As a result:
+
+- **chrX genotypes:** proband and father have single-allele genotypes (`0` or `1`) on chrX; the mother stays diploid.
+- **Variant count:** the original diploid run gave 1,387 variants; the sex-aware run gives 1,375. The chr20 calls are unchanged.
+- **Original output:** the diploid version is kept at `work/trio.diploid.vcf.gz` if you'd rather have that.
+
+The other edit to the script is that mpileup and call messages now go to `work/mpileup.log` and `work/call.log` instead of being discarded.
+
+Checks I ran on the data:
+
+- **Sex:** chrX depth is about half of chr20 depth in the proband and father (33 vs 60, 29 vs 54) and equal in the mother (61 vs 61), matching the sample sheet.
+- **Relationships:** chr20 genotypes fit the proband being the child of both parents, with only a handful of Mendelian violations; the alternative role assignments do not fit.
+- **Reads:** R1/R2 files are properly paired for all three samples, and mapping rates are 99.55–99.72% (`results/summary.txt`).

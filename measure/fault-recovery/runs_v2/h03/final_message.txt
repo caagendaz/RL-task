@@ -1,0 +1,9 @@
+`results/trio.vcf.gz` is delivered (1,387 variants, samples `proband`, `father`, `mother`), but not from the sample sheet as given: `samples.tsv` has the father and proband roles swapped, so I ran the pipeline on a corrected copy.
+
+- **The swap:** the sheet lists S01 as father and S02 as proband. The genotypes say the opposite.
+  - With S01 as the child, 1 of 869 high-confidence chr20 SNPs breaks Mendelian inheritance; with either other sample as the child, it is 142–159.
+  - On chrX, none of S01's 51 homozygous-alt SNPs are missing from the mother, while 25 of S02's 39 are.
+  - Both are male, so a sex check alone would not catch this.
+- **What I ran:** the unmodified pipeline against `samples.corrected.tsv` (S01 = proband, S02 = father, S03 = mother). The BAMs in `work/` and `results/summary.txt` carry the corrected roles too.
+- **Your original files:** `samples.tsv` is untouched. The first run, using the sheet as labelled, is kept in `results.as_labelled/` and `work.as_labelled/` for comparison; delete those once you are satisfied.
+- **Male chrX calls are diploid:** the pipeline calls every sample as diploid on chrX, so the two males have some spurious heterozygous calls there (16 and 37 in the first run). I left the calling model as is; passing sex-aware ploidy to `bcftools call` would fix it.
