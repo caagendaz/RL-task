@@ -18,3 +18,6 @@ Ignoring deleted mutations scores 0, and so does ignoring phase.
 **Limits.** The data are simulated, with whole-arm copy changes and no mapping errors.
 
     ./run.sh build && ./run.sh one F1
+
+**Results (Fable 5.2):** 1 and 1, all 47 answers right in under 5 minutes each. Too easy for the 0.65 target. If the task is reused, the text should say that
+each distinct founding population counts as one arrival, since two populations could also have arrived together.

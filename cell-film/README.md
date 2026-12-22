@@ -14,3 +14,5 @@ Four links that the tracks leave open because of a gap were set by eye (`BY_EYE`
 image edge are left out. Assigning each end cell to the nearest start cell gets 21 of 28 ancestors.
 
     ./run.sh build && ./run.sh one H1
+
+**Results (Fable 5.2):** 1 and 1, all 28 cells right both times, by looking at enlarged frames. Too easy for the 0.65 target.
