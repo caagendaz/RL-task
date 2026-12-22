@@ -38,7 +38,7 @@ one)
   # if the CLI refreshed its sign-in inside the box, keep the host copy valid
   if docker exec -u agent $B cat /home/agent/.claude/.credentials.json > "$CRED.lenew" 2>/dev/null && [ -s "$CRED.lenew" ] && ! cmp -s "$CRED.lenew" "$CRED"; then
     cp "$CRED" "$CRED.lebak"; cp "$CRED.lenew" "$CRED"; fi; rm -f "$CRED.lenew"
-  docker exec -u agent $B bash -c 'cd /work && tar -c output $(find . -maxdepth 3 -name "*.py" -not -path "./output/*" -size -1M)' | tar -C "$OUT/deliver" -x
+  docker exec -u agent $B bash -c 'cd /work && tar -c output $(find . -maxdepth 3 -name "*.py" -not -path "./output/*" -size -1024k)' | tar -C "$OUT/deliver" -x
   docker rm -f $B >/dev/null
   SRC=$(grep -m1 -o '"apiKeySource":"[^"]*"' "$OUT/transcript.jsonl" | cut -d'"' -f4)
   ERR=$(grep '"type":"result"' "$OUT/transcript.jsonl" | tail -1 | grep -o '"is_error":[a-z]*' | cut -d: -f2)

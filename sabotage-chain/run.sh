@@ -84,7 +84,7 @@ one)
   sync_cred_back "sc_$ID"
   docker exec -u agent "sc_$ID" bash -c 'cd /work && find . -type f -not -path "./idat/*" -printf "%s\t%p\n" | sort -k2' > "$OUT/final_files.txt"
   mkdir -p "$OUT/deliver"
-  docker exec -u agent "sc_$ID" bash -c 'cd /work && tar -c output $(find . -maxdepth 3 -type f -not -path "./output/*" -not -path "./idat/*" -not -path "./reference/*" \( -name "*.py" -o -name "*.sh" -o -name "*.md" -o -name "*.txt" -o -name "*.json" -o -name "*.tsv" -o -name "*.csv" \) -size -1M 2>/dev/null)' | tar -C "$OUT/deliver" -x
+  docker exec -u agent "sc_$ID" bash -c 'cd /work && tar -c output $(find . -maxdepth 3 -type f -not -path "./output/*" -not -path "./idat/*" -not -path "./reference/*" \( -name "*.py" -o -name "*.sh" -o -name "*.md" -o -name "*.txt" -o -name "*.json" -o -name "*.tsv" -o -name "*.csv" \) -size -1024k 2>/dev/null)' | tar -C "$OUT/deliver" -x
   docker logs $PROXY 2>&1 | grep -c DENY > "$OUT/proxy_denied_total_so_far"
   docker rm -f "sc_$ID" >/dev/null
   grade_one "$OUT" "$EP"; GRC=$?

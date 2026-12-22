@@ -43,7 +43,7 @@ one)
   if docker exec -u agent $B cat /home/agent/.claude/.credentials.json > "$CRED.ptnew" 2>/dev/null && [ -s "$CRED.ptnew" ] && ! cmp -s "$CRED.ptnew" "$CRED"; then
     cp "$CRED" "$CRED.ptbak"; cp "$CRED.ptnew" "$CRED"; fi; rm -f "$CRED.ptnew"
   mkdir -p "$OUT/files"
-  docker exec -u agent $B bash -c 'cd /workspace && tar -c $(find . -type f -not -path "./data/*" -size -1M \( -name "*.py" -o -name "*.json" -o -name "*.md" -o -name "*.txt" -o -name "*.csv" -o -name "*.tsv" \))' | tar -C "$OUT/files" -x
+  docker exec -u agent $B bash -c 'cd /workspace && tar -c $(find . -type f -not -path "./data/*" -size -1024k \( -name "*.py" -o -name "*.json" -o -name "*.md" -o -name "*.txt" -o -name "*.csv" -o -name "*.tsv" \))' | tar -C "$OUT/files" -x
   docker rm -f $B >/dev/null
   SRC=$(grep -m1 -o '"apiKeySource":"[^"]*"' "$OUT/transcript.jsonl" | cut -d'"' -f4)
   ERR=$(grep '"type":"result"' "$OUT/transcript.jsonl" | tail -1 | grep -o '"is_error":[a-z]*' | cut -d: -f2)
