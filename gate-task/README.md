@@ -23,4 +23,4 @@ report. Only the conclusions are scored. The gate definitions are the same, so t
 
     ./run.sh build && ./run.sh one G1 swapped && ./run.sh one Q1 swapped quiet
 
-**Results so far (Fable 5.2, one run):** swapped, with the error line: score 1, swap found and corrected.
+**Results (Fable 5.2):** with the error line, swapped 1 (1 run) and true labels 1 (1 run). Without the error line, swapped 0, 1 and 1.

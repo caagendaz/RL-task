@@ -16,3 +16,6 @@ Trusting the files reverses the melanoma conclusions and gives a CD4 to CD8 rati
 **Why the task text has no error line:** with one, Fable 5.2 caught the gate swap (1 of 1 run). Without it, it scored 0, 1 and 1.
 
     ./run.sh build && ./run.sh one S1 swapped
+
+**Results (Fable 5.2):** swapped 1, 1 and 1, with both errors found every time; true copy 1, with no error invented. The task is fair
+on these runs but too easy for the 0.65 target.
