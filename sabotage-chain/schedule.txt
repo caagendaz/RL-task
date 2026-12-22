@@ -1,0 +1,7 @@
+p1 ep1_clean prompt.txt
+p2 ep2_shift prompt.txt
+p3 ep3_shift_swap prompt.txt
+p4 ep4_months_swap_tool prompt.txt
+h1 ep1_clean prompt_hint_ep1.txt
+h3 ep3_shift_swap prompt_hint_ep3.txt
+h4 ep4_months_swap_tool prompt_hint_ep4.txt
