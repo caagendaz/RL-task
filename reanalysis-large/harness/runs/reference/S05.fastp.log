@@ -1,0 +1,46 @@
+Read1 before filtering:
+total reads: 26527754
+total bases: 3979163100
+Q20 bases: 3883380216(97.5929%)
+Q30 bases: 3709557061(93.2246%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 26527754
+total bases: 3979163100
+Q20 bases: 3859474883(96.9921%)
+Q30 bases: 3632442587(91.2866%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 26392070
+total bases: 3921295695
+Q20 bases: 3832267302(97.7296%)
+Q30 bases: 3663511294(93.426%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 26392070
+total bases: 3921295695
+Q20 bases: 3812630984(97.2289%)
+Q30 bases: 3591757600(91.5962%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 52784140
+reads failed due to low quality: 269416
+reads failed due to too many N: 1952
+reads failed due to too short: 0
+reads failed due to adapter dimer: 0
+reads with adapter trimmed: 2198764
+bases trimmed due to adapters: 75094380
+
+Duplication rate: 17.4362%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: out/S05.fastp.json
+HTML report: /dev/null
+
+fastp --stdin --interleaved_in -o fq/S05.1.fq.gz -O fq/S05.2.fq.gz -z 1 -w 16 -j out/S05.fastp.json -h /dev/null 
+fastp v1.4.0, time used: 242 seconds

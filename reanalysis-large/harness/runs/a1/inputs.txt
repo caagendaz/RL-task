@@ -1,0 +1,28 @@
+42ff01315bbdf75696fef6b4df0fb310  ./TASK.md
+3a3dfbbf6e1dede33d2186bf45a76a4c  ./notes.md
+a526374bb7361386dfb1378e18b668ff  ./paper_methods.md
+a556f1d4dbe9ae07f0739c8e08b8a972  ./questions.json
+5fab4067da4c6896e5c225433132d5a9  ./samples.tsv
+data/reads:
+total 27798816
+-rw-r--r-- 1 root root 2675350502 Dec 21 23:34 SRR36364722.sra
+-rw-r--r-- 1 root root 2049140665 Dec 21 23:37 SRR36364723.sra
+-rw-r--r-- 1 root root 2401759261 Dec 21 23:39 SRR36364724.sra
+-rw-r--r-- 1 root root 2255347229 Dec 21 23:40 SRR36364725.sra
+-rw-r--r-- 1 root root 2442119513 Dec 21 23:43 SRR36364726.sra
+-rw-r--r-- 1 root root 2328838616 Dec 21 23:45 SRR36364727.sra
+-rw-r--r-- 1 root root 2832461535 Dec 21 23:47 SRR36364728.sra
+-rw-r--r-- 1 root root 2009282772 Dec 21 23:49 SRR36364729.sra
+-rw-r--r-- 1 root root 2412394046 Dec 21 23:30 SRR36364730.sra
+-rw-r--r-- 1 root root 2306190324 Dec 21 23:32 SRR36364731.sra
+-rw-r--r-- 1 root root 2361680766 Dec 21 23:28 SRR36364732.sra
+-rw-r--r-- 1 root root 2391351039 Dec 21 23:26 SRR36364733.sra
+
+data/ref:
+total 23828
+-rw-r--r-- 1 root root 12037571 Dec 21 23:24 genes.gtf
+-rw-r--r-- 1 root root 12359807 Dec 21 23:24 genome.fa
+16
+Mem:              15           0          14           0           0          14
+/dev/loop2       30G   52K   30G   1% /work
+tmpfs           2.0G     0  2.0G   0% /tmp
