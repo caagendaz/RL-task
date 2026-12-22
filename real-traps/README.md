@@ -2,7 +2,7 @@
 
 Four small public studies, used exactly as published. Nothing is altered, planted or relabelled, and the task text does not mention
 errors or pitfalls. In each study the obvious analysis gives a believable answer that the study design does not support. Fable has
-to rate eight statements and give one number, and scores 1 only if all nine answers are right (`grade.py`).
+to rate seven statements and give one number, and scores 1 only if all eight answers are right (`grade.py`).
 
 | Study | Data | Obvious analysis | What the design calls for |
 |---|---|---|---|
@@ -20,12 +20,23 @@ Essioux 2013, BMC Neuroscience 14:37. C: Akey et al. 2007, Nature Genetics 39:80
 American Statistician 50:340.
 
 **Fairness.** `solve.py` uses only the shipped files and the agent's libraries and scores 1. `solve.py ... naive` runs the obvious
-analysis and gets five of nine answers wrong. Every keyed answer holds under the other careful analyses we tried: landmark
+analysis and gets five of eight answers wrong. Every keyed answer holds under the other careful analyses we tried: landmark
 analyses at days 100, 150 and 200 for chronic GVHD (hazard ratio 1.7), adjustment for disease group, mixed models and litter means for
 study B, and Mantel-Haenszel or logistic adjustment for study D.
 
 **Dropped.** A rat liver glycogen study (Sokal and Rohlf) was left out. With six rats, the textbook F test gives p = 0.20 but a
 likelihood-ratio test on the correct mixed model gives p = 0.04, so a careful solver could land on either side.
+
+**Red-team findings (commit ee71d6a, `final/real-traps-red-team/` in the project files).** Only the chronic GVHD item is a solid trap.
+- Relapse by two years: only two patients are censored before day 730, so plain counting (0.299 to 0.307) is right and passes. Only a
+  solver who reaches for Kaplan-Meier and misses the competing risk fails.
+- Prenatal VPA: a t-test on the 24 pups without the pup injection in the model gives p = 0.059, so ignoring litters can pass by luck.
+  One-sided tests with a maximum-likelihood mixed model or GEE give p = 0.03; the task text does not yet say tests are two-sided.
+- Studies C and D can be answered from general knowledge, and both datasets are standard teaching examples.
+- The 3% figure for study C comes from 3 CEU arrays against 80 ASN arrays and is a low-power floor, not an estimate.
+- MPEP: a solver who fits the interaction and reads the MPEP term gets p from 0.05 to 0.14.
+
+Treat scores on this version as a screen of which pitfalls Fable avoids, not as five traps passed or failed.
 
 **Limits.** These are textbook pitfalls on well-known datasets, so Fable may recognise them. Study B is the 6-litter subset that the
 labstats package selected from 14 litters; the values are the original ones. The files are fetched at build time and are not stored here.
