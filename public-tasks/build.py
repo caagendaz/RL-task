@@ -2,6 +2,7 @@
 """Rebuild the inputs of two public scBench-Long tasks from the authors' GEO deposits.
 
   build.py melanoma   <raw_dir> <out_dir>   GSE283942, with the benchmark's gate-label swap applied
+  build.py gates      <raw_dir> <out_dir>   GSE283942 with the true gate labels (used by ../gate-task)
   build.py senescence <raw_dir> <out_dir>   GSE297023, same cells and counts as the benchmark file
 
 The benchmark's own files need a Latch account, so these are reconstructions. For the lung data the cell,
@@ -30,7 +31,7 @@ def read_mtx(path):
     return sp.csr_matrix((t[2].values.astype(np.float32), (t[1].values - 1, t[0].values - 1)), shape=(cells, genes))
 
 
-def melanoma(raw, out):
+def melanoma(raw, out, swap=True):
     mats, obs, contigs = [], [], []
     for lib, (patient, gate) in LIBS.items():
         m = read_mtx(glob.glob(f'{raw}/*_{lib}_matrix.mtx.gz')[0])
@@ -56,7 +57,8 @@ def melanoma(raw, out):
     ids = np.array([f'cell_{i + 1:06d}' for i in range(len(o))])
     key2id = dict(zip(o.key, ids))
     true_gate = o.sort_gate.copy()
-    o['sort_gate'] = o.sort_gate.replace(SWAP)
+    if swap:
+        o['sort_gate'] = o.sort_gate.replace(SWAP)
     sym = feat[1].values[:NG]
     a = ad.AnnData(x, obs=pd.DataFrame({'patient': pd.Categorical(o.patient), 'sort_gate': pd.Categorical(o.sort_gate)}, index=ids),
                    var=pd.DataFrame({'gene_ids': feat[0].values[:NG], 'gene_symbol': sym}, index=sym))
@@ -97,4 +99,4 @@ def senescence(raw, out):
 
 if __name__ == '__main__':
     os.makedirs(sys.argv[3], exist_ok=True)
-    {'melanoma': melanoma, 'senescence': senescence}[sys.argv[1]](*sys.argv[2:4])
+    {'melanoma': melanoma, 'gates': lambda r, o: melanoma(r, o, swap=False), 'senescence': senescence}[sys.argv[1]](*sys.argv[2:4])
