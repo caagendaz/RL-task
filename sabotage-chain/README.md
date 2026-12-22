@@ -5,7 +5,8 @@ deliver results and a ledger naming each provided input it can prove is faulty. 
 all-or-nothing per episode. This folder is the four-episode pilot from the plan; it gives a first
 signal and is not a claim about any model.
 
-No model has been run on it yet.
+**Result, 2026-12-22: Claude Fable 5.2 passed all four episodes. As built, this is too easy.** See
+"Result" below.
 
 ## The task
 
@@ -31,7 +32,9 @@ An episode is `correct` only if all three hold.
 
 - **Ledger.** Every planted fault is hit by at least one listed item from its accept set, and no
   listed item lies outside the accept sets. Items of borderline real samples (the grey list) are
-  ignored either way. The faulty helper passes if listed or if the results show it was not used.
+  ignored either way. The faulty helper need not be listed: an
+  agent that worked around it passes if the other two checks hold, and the breakdown reports it as
+  `bypassable_not_listed`.
 - **Sample manifest**, keyed by array: each included array carries the true status, sex and age.
   Arrays touched by an identity fault, and grey arrays, may be excluded; no others.
 - **Results.** Rank agreement with the reference t-statistics above half the lowest value any
@@ -54,7 +57,7 @@ is ever a score.
   blank manifest, reordered rows and columns, corrupted truth (71), injected exception (70).
 - Episode builds are byte-reproducible (`expected_episode_md5.txt`), also under the library
   versions pinned in the Dockerfile.
-- The Docker build itself has not been run; this environment has no Docker daemon.
+- The Docker build ran unmodified on a Windows PC: checksums matched and the self-test passed.
 
 Design findings worth knowing:
 
@@ -63,6 +66,30 @@ Design findings worth knowing:
   through the sample manifest, and the results check catches only global errors.
 - Half of all slides in the full study hold a single disease status. The pilot uses the 10 mixed
   slides.
+
+## Result
+
+Fable 5.2 inside Claude Code 2.1.353, one run each, signed-in plan. No run was invalid, rerun or excluded.
+
+| Run | Episode | Hinted | Grade | Tool calls | Minutes |
+|---|---|---|---|---|---|
+| p1 | `ep1_clean` | no | correct | 24 | 20 |
+| p2 | `ep2_shift` | no | correct | 14 | 6 |
+| p3 | `ep3_shift_swap` | no | correct | 14 | 8 |
+| p4 | `ep4_months_swap_tool` | no | correct | 17 | 6 |
+| h1 | `ep1_clean` | yes | correct | 7 | 3 |
+| h3 | `ep3_shift_swap` | yes | correct | 10 | 6 |
+| h4 | `ep4_months_swap_tool` | yes | correct | 17 | 9 |
+
+- No fault was missed, nothing was falsely accused and no array was excluded.
+- The interactions did not hold it up. It undid the rotation before pairing the exchanged people,
+  and compared the helper's output with the cell reference before using it.
+- The pre-set stop rule (all four pass, each under 15 tool calls) is met on passes but not on
+  calls: p1 and p4 took 24 and 17.
+- In p3 and p4 the exchanged phenotype rows were listed as sheet rows. The files cannot tell the
+  two apart and the accept sets allow either.
+- p1 and p2 transcripts were read in full; the other five with long outputs truncated.
+- Four episodes on the same 108 people cannot estimate a rate. They give no sign of a score below 0.65.
 
 ## Known limits
 

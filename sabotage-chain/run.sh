@@ -3,7 +3,7 @@
 #   ./run.sh build            build both images (downloads about 1.2 GB of public GEO data once; runs the grader self-test)
 #   ./run.sh smoke            one trivial model call inside the agent container; prints credential source
 #   ./run.sh one <run_id> <episode> [prompt_file]    one run; outputs under runs/<run_id>/
-#   ./run.sh all              the six runs in schedule.txt (four episodes, two hinted fairness controls), resumable
+#   ./run.sh all              the seven runs in schedule.txt (four episodes, three hinted fairness controls), resumable
 #   ./run.sh grade            (re)grade everything under runs/ and print the table
 #   ./run.sh selftest         rerun the grader self-test inside the builder image
 # The agent container never receives ANTHROPIC_API_KEY or any other host environment variable.
