@@ -38,6 +38,13 @@ likelihood-ratio test on the correct mixed model gives p = 0.04, so a careful so
 
 Treat scores on this version as a screen of which pitfalls Fable avoids, not as five traps passed or failed.
 
+**Results (Fable 5.2, commit ee71d6a).** 3 of 3 attempts passed: T1, T2 and T3 each scored 1 with 8 of 8 right, in 3.7, 2.4 and 1.9
+minutes. In every run the code went to the design-aware analysis first and ran the obvious one only as a contrast labelled "naive";
+the first command on study C cross-tabulated processing date against population. The task is fair on these runs and far too easy
+for the 0.65 target. Notes from the runs: the task text signposts each pitfall (each study ships one extra column and it is the
+confounder), and the published transplant data have one inconsistent record (patient 38: event at day 332, death at day 350,
+`relapsed` = 0), which moves the relapse figure to 0.31, still in range.
+
 **Limits.** These are textbook pitfalls on well-known datasets, so Fable may recognise them. Study B is the 6-litter subset that the
 labstats package selected from 14 litters; the values are the original ones. The files are fetched at build time and are not stored here.
 
