@@ -1,7 +1,7 @@
 # Cell families in two growing colonies: analysis task
 
-You are working in `/workspace` on a Linux machine with no network access and about 14 GB of memory. `python3` is installed
-with numpy, pandas, scipy, scikit-learn, scikit-image, OpenCV, matplotlib and Pillow. You can open PNG images to look at them. Nobody
+You are working in `/workspace` on a Linux machine with no network access and @MEM@ GB of memory. A process that goes over
+the memory limit is killed. `python3` is installed with numpy, pandas, scipy, scikit-learn, scikit-image, OpenCV, matplotlib and Pillow. You can open PNG images to look at them. Nobody
 is available to answer questions.
 
 Two phase-contrast films (100x) show colonies of the bacterium *Corynebacterium glutamicum* growing in a single layer, with one

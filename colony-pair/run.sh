@@ -24,10 +24,12 @@ one)
   # the agent sees only the frames and the two cell lists
   docker run --rm --user root -v cp-vol:/o:ro -v cp-view:/w pt-base bash -c "find /w -mindepth 1 -delete; cp -r /o/$EP/* /w/ && chmod -R a+rX /w" || exit 2
   mkdir -p "$OUT/deliver"; docker rm -f $B >/dev/null 2>&1
-  docker run -d --name $B --hostname analysis --network $NET -v cp-view:/workspace/data:ro -e HTTPS_PROXY=http://$PROXY:8888 --shm-size 1g -e https_proxy=http://$PROXY:8888 cl-agent sleep infinity >/dev/null || exit 1
+  # keep 2 GB for Docker itself, so that a run that uses too much memory loses a process and not the whole Docker engine
+  MEM=${CP_MEM:-$(( $(docker info --format '{{.MemTotal}}') / 1073741824 - 2 ))}; [ "$MEM" -ge 4 ] || { echo "Docker has too little memory" >&2; exit 1; }
+  docker run -d --name $B --memory ${MEM}g --memory-swap ${MEM}g --hostname analysis --network $NET -v cp-view:/workspace/data:ro -e HTTPS_PROXY=http://$PROXY:8888 --shm-size 1g -e https_proxy=http://$PROXY:8888 cl-agent sleep infinity >/dev/null || exit 1
   docker exec -i -u agent $B bash -c 'umask 077; cat > /home/agent/.claude/.credentials.json' < "$CRED"
-  docker exec -i -u agent $B bash -c 'mkdir -p /workspace/output && cat > /workspace/README.md' < "shipped_README.md"
-  date -u +%FT%TZ > "$OUT/start"
+  docker exec -i -u agent $B bash -c 'mkdir -p /workspace/output && cat > /workspace/README.md' < <(sed "s/@MEM@/$MEM/" shipped_README.md)
+  echo "$MEM" > "$OUT/memory_gb"; date -u +%FT%TZ > "$OUT/start"
   docker exec -i -u agent -w /workspace $B timeout "$TIMEOUT" claude -p --model "$MODEL" --output-format stream-json --verbose \
     --dangerously-skip-permissions --disallowedTools WebSearch WebFetch --strict-mcp-config --no-session-persistence \
     < prompt.txt > "$OUT/transcript.jsonl" 2> "$OUT/stderr.txt"; echo $? > "$OUT/exit_code"
