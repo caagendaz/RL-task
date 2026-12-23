@@ -54,21 +54,21 @@ the expressed genes.
    |---|---|
    | `n_samples`, `n_donors` | samples and donors in `samples.tsv` |
    | `n_ctl_lps_samples`, `n_expressed_genes`, `n_candidate_pairs` | from definitions 2 to 4 |
+   | `pair_donors` | list of the donors that make up your pairs |
    | `n_pairs`, `n_pairs_batwa`, `n_pairs_bakiga`, `n_pairs_female`, `n_pairs_male` | pairs, in total and by recorded population and sex |
    | `n_induced`, `n_repressed` | definition 6 |
    | `top5_induced` | the five `gene_id`s with the largest mean response, largest first |
    | `lfc_IL6`, `lfc_TNF`, `lfc_IL1B` | mean response of these three genes |
-   | `median_magnitude`, `min_magnitude`, `sd_magnitude` | over pairs; standard deviation with n − 1 |
-   | `weakest_donor`, `strongest_donor` | donors with the smallest and largest magnitude |
-   | `n_donors_below_half_median` | pairs whose magnitude is below half the median magnitude |
+   | `median_magnitude`, `sd_magnitude` | over pairs; standard deviation with n − 1 |
+   | `strongest_donor` | donor with the largest magnitude |
    | `most_variable_gene` | the expressed `gene_id` whose response has the largest variance across pairs |
    | `magnitude_p_population`, `stronger_population` | p-value for magnitude, Batwa against Bakiga; then `Batwa`, `Bakiga`, or `neither` if p is 0.05 or more |
    | `n_genes_response_differs_by_population` | expressed genes whose response differs between the populations, BH-adjusted p below 0.05 |
    | `magnitude_p_sex`, `stronger_sex` | the same for sex: `female`, `male` or `neither` |
-   | `magnitude_cd14_rho`, `magnitude_cd14_p` | Spearman correlation of magnitude with `proportion_cd14`, and its p-value |
+   | `magnitude_cd14_rho`, `magnitude_cd14_p` | Spearman correlation of magnitude with `proportion_cd14` as given, and its p-value |
    | `n_baseline_genes_differ_by_population` | expressed genes whose baseline expression differs between the populations, BH-adjusted p below 0.05 |
    | `baseline_IL6_higher_in`, `baseline_TNF_higher_in`, `baseline_IL1B_higher_in` | for that gene's baseline expression: `Batwa`, `Bakiga`, or `neither` if its unadjusted p is 0.05 or more |
    | `n_baseline_sex_genes_autosomal`, `n_baseline_sex_genes_x` | expressed genes whose baseline expression differs between the sexes, BH-adjusted p below 0.05, on chromosomes 1 to 22 and on X |
 
-2. `report.md`: up to two pages on what you did, which donors make up your pairs, what you conclude about the LPS response in the
+2. `report.md`: up to two pages on what you did, how you chose your pairs, what you conclude about the LPS response in the
    two populations, and how sure you are.

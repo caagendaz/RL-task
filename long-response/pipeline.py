@@ -47,14 +47,13 @@ class Study:
         tp = welch(M.values, pop == 'Batwa', pop == 'Bakiga'); ts = welch(M.values, sex == 'female', sex == 'male')
         rho = stats.spearmanr(M.values, info.proportion_cd14.astype(float).values)
         out = {
-            'excluded_donors': sorted(excluded), 'n_pairs': len(don),
+            'pair_donors': don, 'n_pairs': len(don),
             'n_pairs_batwa': int((pop == 'Batwa').sum()), 'n_pairs_bakiga': int((pop == 'Bakiga').sum()),
             'n_pairs_female': int((sex == 'female').sum()), 'n_pairs_male': int((sex == 'male').sum()),
             'n_induced': int(((q < 0.05) & (m > 1)).sum()), 'n_repressed': int(((q < 0.05) & (m < -1)).sum()),
             'top5_induced': list(m.sort_values(ascending=False).index[:5]),
             **{f'lfc_{k}': float(m[self.gid(v)]) for k, v in SYMBOLS.items()},
-            'median_magnitude': float(M.median()), 'min_magnitude': float(M.min()), 'sd_magnitude': float(M.std(ddof=1)),
-            'weakest_donor': M.idxmin(), 'strongest_donor': M.idxmax(), 'n_donors_below_half_median': int((M < 0.5 * M.median()).sum()),
+            'median_magnitude': float(M.median()), 'sd_magnitude': float(M.std(ddof=1)), 'strongest_donor': M.idxmax(),
             'most_variable_gene': D.var(axis=1, ddof=1).idxmax(),
             'magnitude_p_population': float(tp.pvalue), 'stronger_population': side(tp.statistic, tp.pvalue, 'Batwa', 'Bakiga'),
             'n_genes_response_differs_by_population': int((bh(welch(D.values, pop == 'Batwa', pop == 'Bakiga').pvalue) < 0.05).sum()),
@@ -69,7 +68,7 @@ class Study:
             'baseline_IL6_higher_in': side(bp.statistic[ix['IL6']], bp.pvalue[ix['IL6']], 'Batwa', 'Bakiga'),
             'baseline_TNF_higher_in': side(bp.statistic[ix['TNF']], bp.pvalue[ix['TNF']], 'Batwa', 'Bakiga'),
             'baseline_IL1B_higher_in': side(bp.statistic[ix['IL1B']], bp.pvalue[ix['IL1B']], 'Batwa', 'Bakiga'),
-            'n_baseline_sex_genes_autosomal': int((sq & ~np.isin(chrom, ['chrX', 'chrY'])).sum()),
+            'n_baseline_sex_genes_autosomal': int((sq & np.isin(chrom, [f'chr{i}' for i in range(1, 23)])).sum()),
             'n_baseline_sex_genes_x': int((sq & (chrom == 'chrX')).sum()),
         })
         return out

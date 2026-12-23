@@ -8,12 +8,12 @@ export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
 HERE="$(cd "$(dirname "$0")" && pwd)"; cd "$HERE"
 MODEL=${LR_MODEL:-claude-fable-5-2}; CRED=${LR_CRED:-$HOME/.claude/.credentials.json}; TIMEOUT=${LR_TIMEOUT:-7200}; NET=ptnet; PROXY=ptproxy
 grade() {
-  tar -c grade.py key.json -C "runs/$1/deliver" output | docker run -i --rm pt-base bash -c "mkdir /g && cd /g && tar -x && python3 grade.py output" | tee "runs/$1/grade.json"
+  tar -c *.py -C "runs/$1/deliver" output | docker run -i --rm -v lr-vol:/v:ro pt-base bash -c "mkdir /g && cd /g && tar -x && python3 grade.py output /v/data" | tee "runs/$1/grade.json"
 }
 case "${1:-}" in
 build)
   docker run --rm --user root -v lr-vol:/v pt-base bash -c 'find /v -mindepth 1 -delete'
-  tar -c *.py key.json | docker run -i --rm --user root -v lr-vol:/v pt-base bash -c '
+  tar -c *.py | docker run -i --rm --user root -v lr-vol:/v pt-base bash -c '
     set -e; mkdir /c && cd /c && tar -x && python3 build.py /v/data
     chmod -R a+rX /v && python3 selftest.py /v/data' ;;
 one)

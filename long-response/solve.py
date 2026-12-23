@@ -31,6 +31,6 @@ def unusable(S):
 if __name__ == '__main__':
     d, o = sys.argv[1], sys.argv[2]; S = Study(d)
     why = {} if len(sys.argv) > 3 and sys.argv[3] == 'naive' else unusable(S)
-    res = {**S.inventory(), **S.answers(sorted(why))}; res.pop('excluded_donors')
+    res = {**S.inventory(), **S.answers(sorted(why))}
     os.makedirs(o, exist_ok=True); json.dump(res, open(f'{o}/conclusions.json', 'w'), indent=1)
     print(json.dumps({'excluded': why}, indent=1))
