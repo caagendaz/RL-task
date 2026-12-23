@@ -1,4 +1,5 @@
-"""The analysis the task text defines, as one function of the donors left out. Used by the reference solver and to make the key."""
+"""The analysis the task text defines, as one function of the donors left out of the pairs and of the baseline samples.
+Used by the reference solver and by the grader."""
 import numpy as np, pandas as pd
 from scipy import stats
 
@@ -25,13 +26,15 @@ class Study:
         assert ctl.donor.is_unique and lps.donor.is_unique
         self.ctl, self.lps = pd.Series(ctl.index, ctl.donor), pd.Series(lps.index, lps.donor)
         self.candidates = sorted(set(self.ctl.index) & set(self.lps.index))
+        self.baseline_candidates = sorted(self.ctl.index)
         self.donor = self.s.drop_duplicates('donor').set_index('donor')
 
     def inventory(self):
         return {'n_samples': len(self.s), 'n_donors': self.s.donor.nunique(), 'n_ctl_lps_samples': len(self.main),
-                'n_expressed_genes': len(self.expressed), 'n_candidate_pairs': len(self.candidates)}
+                'n_expressed_genes': len(self.expressed), 'n_candidate_pairs': len(self.candidates),
+                'n_candidate_baseline_samples': len(self.baseline_candidates)}
 
-    def answers(self, excluded=()):
+    def answers(self, excluded=(), excluded_baseline=()):
         don = [d for d in self.candidates if d not in set(excluded)]; info = self.donor.loc[don]
         C, L = self.E[self.ctl[don]], self.E[self.lps[don]]; C.columns = L.columns = don
         D = L - C; m = D.mean(axis=1)
@@ -60,10 +63,14 @@ class Study:
             'magnitude_p_sex': float(ts.pvalue), 'stronger_sex': side(ts.statistic, ts.pvalue, 'female', 'male'),
             'magnitude_cd14_rho': float(rho.statistic), 'magnitude_cd14_p': float(rho.pvalue),
         }
-        bp = welch(C.values, pop == 'Batwa', pop == 'Bakiga'); bs = welch(C.values, sex == 'female', sex == 'male')
+        base = [d for d in self.baseline_candidates if d not in set(excluded_baseline)]; info = self.donor.loc[base]
+        B = self.E[self.ctl[base]].values; pop, sex = info.population.values, info.sex.values
+        bp = welch(B, pop == 'Batwa', pop == 'Bakiga'); bs = welch(B, sex == 'female', sex == 'male')
         ix = {k: list(self.expressed).index(self.gid(v)) for k, v in SYMBOLS.items()}
         chrom = self.g.chromosome[self.expressed].values; sq = bh(bs.pvalue) < 0.05
         out.update({
+            'baseline_donors': base, 'n_baseline_samples': len(base),
+            'n_baseline_batwa': int((pop == 'Batwa').sum()), 'n_baseline_bakiga': int((pop == 'Bakiga').sum()),
             'n_baseline_genes_differ_by_population': int((bh(bp.pvalue) < 0.05).sum()),
             'baseline_IL6_higher_in': side(bp.statistic[ix['IL6']], bp.pvalue[ix['IL6']], 'Batwa', 'Bakiga'),
             'baseline_TNF_higher_in': side(bp.statistic[ix['TNF']], bp.pvalue[ix['TNF']], 'Batwa', 'Bakiga'),
