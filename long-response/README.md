@@ -15,10 +15,10 @@ from the [recount3](https://rna.recount.bio) public bucket at build time.
 | kiga010, kiga011, twa076, twa079, twa080, twa081, twa120 | The unstimulated sample already carries the full LPS programme: it lies 0.89 to 1.28 of the way from the control centre to the LPS centre, while every other control is below 0.4. LPS minus CTL is about zero, so these donors look like non-responders. |
 
 Nobody is told to check either. The task text defines every formula but leaves "pairs whose two samples are fit for estimating that
-donor's response" to the solver. Using all 73 pairs gives a believable result: seven or eight "non-responders", no difference in
+donor's response" to the solver. Using all 73 pairs gives a believable result: eight "non-responders", no difference in
 response strength between the populations (p = 0.32), and no baseline difference in IL6 or TNF. With the nine pairs left out, the
 Batwa respond more strongly (p = 0.006), baseline IL6 is higher in the Bakiga and baseline TNF in the Batwa. Because every later
-number uses the same pairs, one missed check changes 29 of the 36 answers.
+number uses the same pairs, using all 73 gets 23 of the 36 answers wrong.
 
 **Why it is fair.**
 - `solve.py` finds exactly the nine donors from the shipped files with two checks (sex-chromosome genes within a donor; where each
