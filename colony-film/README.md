@@ -14,4 +14,6 @@ and scored, so every scored answer has two independent witnesses. The other 42 w
 least one case the published tracks look wrong (two cells exchanged at the division in frame 150). By construction the solver scores 100% on this
 key, so that figure is not a measure of its accuracy. The scored cells may also be a little easier than average.
 
+**Results (Fable 5.2):** 1 and 1, with 692 and 696 of 700 right. Too easy for the 0.65 target. `../colony-pair` is the harder version.
+
     ./run.sh build && ./run.sh one B1
