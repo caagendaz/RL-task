@@ -12,4 +12,5 @@ Folder 02 is left out for the reason given in `../colony-gap`; `solve_pictures.p
     ./run.sh build && ./run.sh one P1
 
 **Results (Fable 5.2).** P1: score 0, with 64.5, 56.5, 43.6 and 53.6% right, valid, stopped by itself after 29.7 minutes. Its report says it could not show that the 75% target was met.
-More runs are under way.
+P2: score 0, with 78.9, 69.6, 62.6 and 63.5% right, valid, stopped by itself after 51.4 minutes. It named patches of cells near the picture edge as its limit.
+P3 is under way.
