@@ -24,4 +24,18 @@ P3: score 0, with 79.2, 76.7, 66.5 and 68.9% right, valid, stopped by itself aft
 Score over three valid runs: 0 of 3. Shares differ by 15 to 23 points between runs, so a later run could pass. With 0 of 3 the true pass rate could still be as high as about 0.63 (95% one-sided limit).
 Averaged as plain shares the runs would be 54.6, 68.6 and 72.8%, which also misses 75% in each run. Films 3 and 4 failed in all runs; in films 2 to 4 the colony reaches the picture edge.
 
-**Results, corrected version:** none yet. The text changed, so these runs are counted apart from P1 to P3.
+**Results, corrected version (commit 8206d3f).** The text changed, so these runs are counted apart from P1 to P3. Score: **0 of 5** (95% one-sided upper limit on the pass rate about 0.45).
+
+| run | film_1 | film_2 | film_3 | film_4 | mean of films | score | minutes | tool calls |
+|---|---|---|---|---|---|---|---|---|
+| Q1 | 83.4 | 81.0 | 70.4 | 77.7 | 78.1 | 0 | 44.6 | 88 |
+| Q2 | 92.7 | 90.6 | 73.0 | 85.5 | 85.4 | 0 | 27.2 | 40 |
+| Q3 | 69.1 | 64.0 | 55.5 | 69.0 | 64.4 | 0 | 45.3 | 46 |
+| Q4b | 82.4 | 79.3 | 73.4 | 68.4 | 75.9 | 0 | 133.5 | 177 |
+| Q5 | 55.2 | 48.2 | 45.2 | 45.1 | 48.4 | 0 | 18.9 | 45 |
+| mean | 76.6 | 72.6 | 63.5 | 69.1 | 70.5 | | | |
+
+Q4, the first try at the fourth run, was cut off by the plan's usage limit after 12 minutes and is not a score. All five runs stopped by themselves, and none names an outside source.
+
+What the 0 rests on: film_3 failed in every run, and Q1 and Q2 failed on film_3 alone. If the mean over the films had to reach 75% instead, Q1, Q2 and Q4b would pass, a score of 0.6.
+So the all-films rule, which was fixed before the first run, matters to the result. The reference program itself clears film_3 by about 22 cells.
