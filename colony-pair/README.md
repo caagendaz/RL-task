@@ -18,3 +18,6 @@ already written into `grade.py` when the solver first ran on it, and it got 97.9
 wrong in the human tracks, so a perfect score is not expected.
 
     ./run.sh build && ./run.sh one P1
+
+**Results (Fable 5.2):** one valid run, score 1, with 99.6% (938 of 942) and 99.5% (930 of 935). Fable beat the reference tracker on both films, so the task is
+fair but far too easy for the 0.65 target. Two earlier runs were cut off (usage limit, Docker stopped) and do not count, and a second run was stopped early.
