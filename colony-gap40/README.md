@@ -12,6 +12,9 @@ A probe with no pass mark. Same real films and rules as `../colony-gap`, on whic
 
 `solve.py` is the unchanged method from `../colony-gap`, set to 40 minutes. A fair pass mark needs a method, other than the model being tested, that reaches it.
 
+**Ceiling check** (`ceiling.py`, a scratch test that needs the raw human tracks). Told the true local motion of the neighbours, the same method links 91 to 97% of cells right in the first step
+but 65 to 82% in the last. Chained over five steps that is roughly 30 to 55%, close to what it gets without help. So its limit is telling neighbouring cells apart, not finding the motion.
+
     ./run.sh build && ./run.sh one H1
 
 Results: none yet.
