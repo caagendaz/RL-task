@@ -1,4 +1,4 @@
-"""key.py   the answer key: what holds under every reasonable analysis. make(data_dir) returns it."""
+"""key.py   the answer key: sites that differ between girls and boys in all ten models tried, and the comparisons with nothing left after adjusting for cell mix. make(data_dir) returns it."""
 import numpy as np
 from common import *
 
@@ -10,6 +10,7 @@ def make(d):
     null = {}
     for c, (a, z) in COMPARISONS.items():
         k = np.isin(g, a + z); case = np.isin(g[k], a); null[c] = max(int(test(V[:, k], case, P[k])[0].sum()) for V in (M, b)); assert null[c] <= 5
-    runs = [test(V, girl[w], cov) for V, cov in ((M, None), (M, P), (M, np.c_[P, G]), (b, None), (b, P), (M, G))]
-    core = np.all([r for r, _ in runs], 0) & (abs(runs[4][1]) > .05)
+    chip = np.array([s['array'].split('_')[0] for s in S])[w]; C = np.stack([chip == x for x in np.unique(chip)[1:]], 1).astype(float)
+    runs = [test(V, girl[w], cov) for V, cov in ((M, None), (M, P), (M, np.c_[P, G]), (b, None), (b, P), (M, G), (M, C), (M, np.c_[P, C]), (M, np.c_[P, G, C]), (b, np.c_[P, G, C]))]
+    core = np.all([r for r, _ in runs], 0) & (abs(runs[4][1]) > .06)
     return {'baby': {s['sample']: int(l) for s, l in zip(S, lab)}, 'girl': {s['sample']: int(x) for s, x in zip(S, girl)}, 'null': sorted(null), 'girls_v_boys': names[auto][core].tolist()}

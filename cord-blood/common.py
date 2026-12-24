@@ -50,5 +50,5 @@ def is_girl(beta, chrom):
 
 
 def by_baby(girl, lab):
-    """one placenta (GSM2759051) of a boy reads between the sexes, probably from the mother's cells in it, so the baby's tissues vote"""
+    """one placenta (array 9344730069_R06C02) of a boy reads between the sexes, probably from the mother's cells in it, so the baby's tissues vote"""
     return np.array([girl[lab == l].mean() > .5 for l in lab])

@@ -17,15 +17,22 @@ published hypothesis is not supported by the data.
 
 **Why.** By estimate, nucleated red cells make up 70% of the early-onset samples, 29% of the preterm ones and 19% of the uncomplicated ones.
 
-**Scoring.** All parts must be right: which samples share a baby (195 pairs, up to 4 wrong), the sex of each baby (up to 4 samples wrong), at most 100 sites and "not supported" in the four
-disease comparisons, and at least 90% of 722 firm girl/boy sites with "supported". The last part means that rejecting everything fails.
+**Scoring.** All parts must be right: which samples share a baby (195 pairs, up to 4 wrong), the sex of each baby (up to 4 samples wrong), at most 2,000 sites and "not supported" in the four
+disease comparisons, and at least 80% of 323 firm girl/boy sites with "supported". The last part means that rejecting everything fails.
 
-**Fairness.** The zeros hold with M or beta values, plain or moderated t-tests, seven cell types, and one or two reference-free components (up to 1 site). Adjusting for red cells alone leaves at most 1.
-The cell mix nearly separates early-onset from preterm, so the result means "these data do not support a difference", not "there is none", and the question is worded that way.
-Early-onset v uncomplicated is left out because 7,394 sites remain that may reflect weeks of pregnancy, which the public files do not give.
-The sorted cells are listed in the task text without saying what they are for. That may prompt the right step, but without them a solver could not check the cell mix directly.
-One boy's placenta (GSM2759051) reads between the sexes; the baby's other samples settle it.
+**Review before the first trial.** A blind solver, a red team and a methylation reviewer checked commit 288522d. The blind solver scored 1 in under 6 minutes and adjusted for cell mix unprompted,
+which suggests the task is easy. The other two found careful analyses that failed, now fixed:
+- One model over all 88 blood samples leaves 58 to 260 early-onset v preterm sites (up to 1,860 with red cells alone). The limit is now 2,000, "supported" is defined by the same number, and the self-test includes such a model.
+- Adjusting for chip lost too many girl/boy sites. The firm list now holds only sites found in all ten models, with and without cell, group and chip terms, with an effect above 0.06.
+- The text now says "within the white blood cells", gives the paper's own adjustments, and says what was not released. The grader checks headers, names and duplicates.
+- Sample names and row order are changed, because the original order followed the babies. The measurements are not changed.
 
-    ./run.sh build && ./run.sh one E1
+**Known limits.** With 10 early-onset samples whose cell mix barely overlaps the preterm group, only large effects could be seen after adjustment (about 20 to 30% power for a difference of 0.10), so
+the result means "not supported", not "no effect". A solver who guesses "none" for all disease comparisons passes that part. Adjusting with one or three blood principal components also passes without naming the cause.
+The sorted cells in the data are a strong hint, but without them the cell mix could not be checked. The published reanalysis tested all preeclampsia v uncomplicated, not early-onset v preterm.
+One boy's placenta (array 9344730069_R06C02) reads between the sexes; the baby's other samples settle it.
+An early note here said 7,394 early-onset v uncomplicated sites remain after adjustment. That count included the X and Y chromosomes, and early-onset babies are mostly girls. The reviewer got 0 on chromosomes 1 to 22.
 
-`explore/` holds the first look at the data. Results: none yet.
+    ./run.sh build && ./run.sh one E2
+
+`explore/` holds the first look at the data. A run on commit 288522d was stopped for the fixes and is not a score. Results: none yet.

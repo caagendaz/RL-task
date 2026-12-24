@@ -33,11 +33,11 @@ def main(out, keyfile):
     for r in csv.reader(gzip.open(os.path.join(SRC, 'sites.gz'), 'rt', errors='replace')):
         if h is None: h = [r.index(x) for x in ('CHR', 'MAPINFO', 'UCSC_RefGene_Name')] if r and r[0] == 'IlmnID' else None
         elif len(r) > max(h): ann[r[0]] = [r[i] for i in h]
-    m, ids, b = matrix('blood.gz')
+    m, ids, b = matrix('blood.gz'); o = np.random.default_rng(7).permutation(b.shape[1]); b = b[:, o]   # only the order and the names of the samples change
     np.save(f'{out}/methylation.npy', b)
     with open(f'{out}/samples.csv', 'w', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(['sample', 'array', 'tissue', 'group'])
-        for g, t, s in zip(m['!Sample_geo_accession'][0], m['!Sample_title'][0], m['!Sample_source_name_ch1'][0]): w.writerow([g, t, *s.split(', ')])
+        for n, j in enumerate(o): w.writerow([f'S{n + 1:03d}', m['!Sample_title'][0][j], *m['!Sample_source_name_ch1'][0][j].split(', ')])
     with open(f'{out}/sites.csv', 'w', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(['site', 'chromosome', 'position', 'gene']); w.writerows([i, *ann[i]] for i in ids)
     m, i2, r = matrix('sorted.gz'); pos = {x: k for k, x in enumerate(i2)}; full = np.full((len(ids), r.shape[1]), np.nan, 'f4')
