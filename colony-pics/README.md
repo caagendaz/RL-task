@@ -3,10 +3,13 @@
 The same four real films, times and 75% pass mark as `../colony-gap`, but the solver gets only the pictures, as at the level where Fable got 59% in `../colony-ladder` (film_4 here; one run, five films in one session).
 With outlines given, Fable got 89 to 96%, so the hard part is finding the cells and tracing them at the same time.
 
-**Fairness.** People could outline the cells: the published outlines were corrected by hand. From those outlines `solve.py` gets 84, 83, 78 and 83%, so outlines plus a known method pass.
-No program here does both steps from the pictures alone. The people who corrected the outlines had a picture every minute, so some outlines may rest on more than the solver sees.
-The pass mark was fixed before any Fable run on this task. The outlines go to a folder that the solver never gets. Folder 02 of the archive is left out for the reason given in `../colony-gap`.
+**Fairness.** `solve_pictures.py` reads only the files the solver gets and scores 1, with 80.6, 80.9, 77.1 and 79.6% right, in about 3 minutes on 4 cores. The mark was fixed before it was written
+and has not moved. Its settings were chosen on archive folder 02, which is not in the task. Two limits on that: the linking idea was first developed on films 2 and 4 (`../colony-gap`), and the four
+task films were scored four times while the program was improved (first 77, 76, 69 and 70%), so they are not strictly held out. The program was finished after Fable's run P1.
+From the human outlines, `solve.py` gets 84, 83, 78 and 83%; the self-test uses that. The outlines go to a folder that the solver never gets.
+Folder 02 is left out for the reason given in `../colony-gap`; `solve_pictures.py` gets about 66% there.
 
     ./run.sh build && ./run.sh one P1
 
-Results: none yet.
+**Results (Fable 5.2).** P1: score 0, with 64.5, 56.5, 43.6 and 53.6% right, valid, stopped by itself after 29.7 minutes. Its report says it could not show that the 75% target was met.
+More runs are under way.
