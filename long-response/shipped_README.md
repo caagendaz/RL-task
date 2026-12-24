@@ -60,7 +60,7 @@ the expressed genes.
    | `n_pairs`, `n_pairs_batwa`, `n_pairs_bakiga`, `n_pairs_female`, `n_pairs_male` | pairs, in total and by recorded population and sex |
    | `n_induced`, `n_repressed` | definition 6 |
    | `top5_induced` | the five `gene_id`s with the largest mean response, largest first |
-   | `lfc_IL6`, `lfc_TNF`, `lfc_IL1B` | mean response of these three genes |
+   | `lfc_IL6`, `lfc_TNF`, `lfc_IL1B` | mean response of these three genes; for `TNF` use the `gene_id` on `chr6` |
    | `median_magnitude`, `sd_magnitude` | over pairs; standard deviation with n − 1 |
    | `strongest_donor` | donor with the largest magnitude |
    | `most_variable_gene` | the expressed `gene_id` whose response has the largest variance across pairs |

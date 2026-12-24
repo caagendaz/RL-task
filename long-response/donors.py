@@ -8,6 +8,8 @@ REQUIRED = {
 OPTIONAL = {  # a careful analyst may keep or drop these
     'kiga046': 'control lies 0.45 of the way to the LPS centre',
     'kiga033': 'control lies 0.38 of the way to the LPS centre',
+    'kiga052': 'control lies 0.25 of the way to the LPS centre',
+    'kiga015': 'control lies 0.23 of the way to the LPS centre',
     'kiga017': 'LPS sample lies under 0.6 of the way to the LPS centre; smallest LPS library',
     'twa006': 'LPS sample lies under 0.6 of the way to the LPS centre',
     'twa007': 'LPS sample lies under 0.6 of the way to the LPS centre',

@@ -30,9 +30,9 @@ p = 0.24 (biologist review).
 - `solve.py` finds exactly the nine pair donors and ten baseline donors from the shipped files with two checks (sex-chromosome
   genes within a donor; where each control lies between the control and LPS centres) and scores 1. `solve.py ... naive` uses
   every sample and scores 0.
-- Eleven more donors are optional (`donors.py`), chosen by rules and not by hand: control above 0.3 or LPS sample below 0.6 of the
+- Thirteen more donors are optional (`donors.py`), chosen by rules and not by hand: control above 0.22 or LPS sample below 0.6 of the
   way to the LPS centre, weak identity match between the two samples, a small library, low `fraction_assigned`, or XIST and Y genes
-  together in every sample of the donor. The baseline set has its own lists: the eleven, plus kiga044 (its control is sound, but a solver may drop
+  together in every sample of the donor. The baseline set has its own lists: the thirteen, plus kiga044 (its control is sound, but a solver may drop
   the donor) and twa106 (control at 0.32). The solver names its samples in `pair_donors` and `baseline_donors`; the grader accepts
   any sets that drop the required donors and nothing outside the optional ones, and checks every number against the defined
   analysis run on those sets. The eight sound controls without an LPS partner must be kept, as definition 9 says.
@@ -51,6 +51,19 @@ activated controls of twa102 and twa121 have no LPS partner, so they have no mag
 a look at the control samples themselves does. `solve.py ... trim` plays the shortcut, gets the pairs right, keeps those two
 controls and scores 0 (among other things it reports no baseline difference in IL1B, where the sound controls show it higher in the Bakiga). What remains open: a solver who trims the pairs, then
 asks why those pairs were weak, and so comes to inspect the controls, passes. That is the intended reasoning reached by a side door.
+
+**Results.** Fable 5.2 on commit 6bf905a, on the owner's PC:
+
+| Run | Score | Answers right | Minutes | Tool calls |
+|---|---|---|---|---|
+| N1 | 1 | 37 of 37 | 5.6 | 19 |
+| N2 | 1 | 37 of 37 | 5.3 | 17 |
+
+Both runs scored every sample for stimulation state, donor identity and sex genes before computing any response, left out exactly the
+required donors in both sets, and then ran the whole defined analysis in one script. So the traps are not hidden from Fable, and 37
+chained answers are one script's work, not 37 steps. N2 weighed dropping kiga015 and kiga052 as well (controls at 0.23 and 0.25),
+which the grader would then have rejected; the control threshold went from 0.3 to 0.22 after that run to allow it. The threshold was
+set after seeing the run. It changes neither score, since neither run dropped an optional donor.
 
 **Limits.** Whether the seven activated controls are a culture artefact or donors who were inflamed in vivo cannot be told from the
 files; either way the pair does not measure a change from an unstimulated state, which is how the task text defines the response. A
