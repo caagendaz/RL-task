@@ -39,3 +39,12 @@ Q4, the first try at the fourth run, was cut off by the plan's usage limit after
 
 What the 0 rests on: film_3 failed in every run, and Q1 and Q2 failed on film_3 alone. If the mean over the films had to reach 75% instead, Q1, Q2 and Q4b would pass, a score of 0.6.
 So the all-films rule, which was fixed before the first run, matters to the result. The reference program itself clears film_3 by about 22 cells.
+
+**Where the wrong cells are (Q1, Q2, Q3, Q4b, Q5).**
+- A hard core: 15, 24, 132 and 69 cells of films 1 to 4 are wrong in all five runs, against 0.3, 0.7, 5 and 1.6 expected if errors were independent. Only 13 of them got the same wrong ancestor each time, so they do not point to a wrong key.
+- Edge: end cells within 60 pixels of the picture edge are wrong about twice as often (54% against 29%), but they are 4% of the cells, and 92% of the errors lie further in.
+- film_3 has 40 such cells, most on the left side where the colony leaves the picture. Each run got 31 to 36 of them wrong, and `solve_pictures.py` gets 27 wrong, so they lower film_3 for any method.
+  Without them Q2 would just pass (75.0%) and the score would be 0.2; the program would get 79.0% on film_3.
+- Method: the three runs that solved all links of a step together (Q1, Q2, Q4b) passed 2 or 3 films each. The two that let each cell pick its parent alone (Q3, Q5) passed none.
+- Time did not help: the best run took 27 minutes, the longest 134. Fable's own estimate was too high in four of five runs, by up to about 40 points in Q5.
+- No run tried to reach the network, the key, the outlines or the source dataset.
