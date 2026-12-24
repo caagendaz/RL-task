@@ -17,4 +17,5 @@ but 65 to 82% in the last. Chained over five steps that is roughly 30 to 55%, cl
 
     ./run.sh build && ./run.sh one H1
 
-Results: none yet.
+**Result (Fable 5.2, run H1, incomplete: stopped by the 3-hour limit).** Its saved interim answer has 82.5, 85.3, 62.6, 81.7 and 40.1% right, 19 to 47 points above the reference method.
+No pass mark can be set, because nothing but Fable reaches these shares. The ceiling check above therefore describes the reference method and not the level itself.
