@@ -19,4 +19,5 @@ that a careful method or person can still solve, and to build the fair task ther
 
     ./run.sh build && ./run.sh one L1
 
-Results: none yet.
+**Result (Fable 5.2, one valid run L1, 46.6 minutes).** Right: 99.0% at 2 minutes, 97.0% at 5, 92.1% at 10, 58.9% at 20 and 10.9% at 40. Fable itself expected 98, 92, 88, 55 and 15 to 20%.
+It breaks between 10 and 20 minutes. At 40 minutes it is close to the crude guess. Each level is another colony, so part of a difference between two levels can be the colony.
