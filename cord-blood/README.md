@@ -35,4 +35,7 @@ An early note here said 7,394 early-onset v uncomplicated sites remain after adj
 
     ./run.sh build && ./run.sh one E2
 
-`explore/` holds the first look at the data. A run on commit 288522d was stopped for the fixes and is not a score. Results: none yet.
+`explore/` holds the first look at the data. A run on commit 288522d was stopped for the fixes and is not a score.
+
+**Result (Fable 5.2, one run on 691de7f):** score 1 in 4.9 minutes. Every part was right: 0 wrong pairs, 0 wrong sexes, 0 to 3 sites in the disease comparisons, 99.4% of the firm girl/boy sites.
+It estimated the cell mix before comparing any groups, so it never met the misleading result unprepared. The task is fair but too easy for the 0.65 target.
