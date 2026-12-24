@@ -12,4 +12,5 @@ result, and before any Fable run on this task. The margin is thinnest in film 3 
 
     ./run.sh build && ./run.sh one G1
 
-Results: none yet.
+**Result (Fable 5.2, one valid run G1, 69.7 minutes).** Score 1: 95.2, 96.4, 89.3 and 95.5% right, above the reference method in every film. Fair, but too easy for the 0.65 target.
+A second run was stopped early because the first was not close, and is not a score.
