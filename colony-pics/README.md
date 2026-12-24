@@ -1,7 +1,7 @@
 # Cell families with a picture every 20 minutes, pictures only
 
 The same four real films, times and 75% pass mark as `../colony-gap`, but the solver gets only the pictures, as at the level where Fable got 59% in `../colony-ladder` (film_4 here; one run, five films in one session).
-With outlines given, Fable got 89 to 96% (one run), so without them it loses 10 to 45 points.
+With outlines given, Fable got 89 to 96% (one run), so without them it loses 16 to 46 points.
 
 **Fairness.** `solve_pictures.py` reads only the files the solver gets and scores 1, with 80.6, 81.2, 77.2 and 79.8% right, in about 4 minutes on 4 cores. So the task can be solved, shown by a program
 that was tuned with sight of its scores: the mark was fixed before the program was written, and its settings were chosen on archive folder 02, but the linking idea was first developed on films 2 and 4, and
