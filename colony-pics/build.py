@@ -9,6 +9,7 @@ from scipy import ndimage as nd
 URL, SIZE = 'https://zenodo.org/api/records/7260137/files/ctc_format.zip/content', 2244995409
 FILMS = {'film_1': '00', 'film_2': '01', 'film_3': '03', 'film_4': '04'}   # archive folders
 TIMES = range(480, 681, 20)
+SWAPS = {'01': (2143, 4279), '03': (4040, 4063), '04': (1602, 4278)}   # pairs of tracks whose parents are exchanged: in the dense film each daughter pair was given to the neighbour's division
 EDGE = 30   # end cells whose centre is this close to the image edge are not listed: their outlines can be cut off
 
 
@@ -55,6 +56,7 @@ def main(out, ref, key, local=None):
         os.makedirs(f'{out}/{film}', exist_ok=True); os.makedirs(f'{ref}/{film}', exist_ok=True); track = lambda t: f'{s}_GT/TRA/man_track{t:04d}.tif'
         raw = fetch([f'{s}/t{t:04d}.tif' for t in TIMES] + [track(t) for t in TIMES] + [f'{s}_GT/TRA/man_track.txt'], local)
         par = {int(r[0]): (int(r[1]), int(r[3])) for r in (l.split() for l in raw[f'{s}_GT/TRA/man_track.txt'].decode().splitlines())}
+        if s in SWAPS: a, b = SWAPS[s]; (ta, pa), (tb, pb) = par[a], par[b]; par[a], par[b] = (ta, pb), (tb, pa)
         def root(c):
             while par[c][0] > A and par[c][1]: c = par[c][1]
             return c if par[c][0] <= A else None

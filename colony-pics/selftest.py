@@ -13,4 +13,7 @@ for name, a, want in (('key', K, 1), ('reference method', run(), 1), ('film 2 ju
         if a: json.dump(a, open(f'{t}/conclusions.json', 'w'))
         r = grade(t, K)
     bad += r['score'] != want; print('ok  ' if r['score'] == want else 'FAIL', name, r['score'], [r[f]['share'] for f in K if f in r])
+with tempfile.TemporaryDirectory() as t:   # a link to the key, a pipe and a missing folder score 0; a byte-order mark and spaces are accepted
+    p = f'{t}/conclusions.json'; os.symlink(f'{H}/key.json', p); a = grade(t, K)['score']; os.remove(p); os.mkfifo(p); b = grade(t, K)['score']; os.remove(p); c = grade(f'{t}/none', K)['score']
+    open(p, 'w', encoding='utf-8-sig').write(json.dumps({f: {e: f' {s} ' for e, s in v.items()} for f, v in K.items()})); d = grade(t, K)['score']; ok = (a, b, c, d) == (0, 0, 0, 1); bad += not ok; print('ok  ' if ok else 'FAIL', 'odd files', (a, b, c, d))
 print('FAILED' if bad else 'PASSED', bad); sys.exit(bool(bad))
