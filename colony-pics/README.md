@@ -48,3 +48,6 @@ So the all-films rule, which was fixed before the first run, matters to the resu
 - Method: the three runs that solved all links of a step together (Q1, Q2, Q4b) passed 2 or 3 films each. The two that let each cell pick its parent alone (Q3, Q5) passed none.
 - Time did not help: the best run took 27 minutes, the longest 134. Fable's own estimate was too high in four of five runs, by up to about 40 points in Q5.
 - No run tried to reach the network, the key, the outlines or the source dataset.
+
+**Effort level.** `run.sh` passes no effort level, so all eight runs (P1 to P3, Q1 to Q5) used the default of Claude Code, which its documentation gives as `medium` for Fable 5.2 (not read from the transcripts; CLI pinned at 2.1.353).
+Higher levels were not tested and could score better, so the 0 of 5 holds for `medium` only.
