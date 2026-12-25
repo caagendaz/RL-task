@@ -7,7 +7,8 @@
 # CI_EFFORT sets the effort level (default medium, the CLI's own default for Fable 5.2)
 set -uo pipefail
 export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
-HERE="$(cd "$(dirname "$0")" && pwd)"; cd "$HERE"
+# CI_HERE and CI_VOL let ../colony-gap30 use this script with its own files
+HERE="${CI_HERE:-$(cd "$(dirname "$0")" && pwd)}"; VOL=${CI_VOL:-ci-vol}; cd "$HERE"
 MODEL=${CI_MODEL:-claude-fable-5-2}; CRED=${CI_CRED:-$HOME/.claude/.credentials.json}; TIMEOUT=${CI_TIMEOUT:-10800}; NET=ptnet; PROXY=ptproxy; EFFORT=${CI_EFFORT:-medium}
 grade() {
   # the key is unpacked outside the folder that holds the solver's files
@@ -17,8 +18,8 @@ grade() {
 case "${1:-}" in
 build)
   docker build --target base -t cl-base - < Dockerfile && docker build --target agent -t cl-agent - < Dockerfile || exit 1
-  docker run --rm --user root -v ci-vol:/v pt-base bash -c 'find /v -mindepth 1 -delete'
-  tar -c *.py *.json | docker run -i --rm --user root -v ci-vol:/v cl-base bash -c '
+  docker run --rm --user root -v "$VOL":/v pt-base bash -c 'find /v -mindepth 1 -delete'
+  tar -c *.py *.json | docker run -i --rm --user root -v "$VOL":/v cl-base bash -c '
     set -e; mkdir /c && cd /c && tar -x && python3 build.py /v/data /v/outlines /tmp/key.json && cmp /tmp/key.json key.json && chmod -R a+rX /v && python3 selftest.py /v/outlines' ;;
 one|resume)
   ID=$2; EP=data; OUT=runs/$ID; B=ci_box
@@ -37,7 +38,7 @@ one|resume)
   docker ps --format '{{.Names}}' | grep -qx $PROXY || { echo "start $PROXY first: see README.md" >&2; exit 1; }
   # the agent sees only the frames and the two cell lists
   [ -z "$(docker ps -q -f name=^$B\$)" ] || { echo "$B is already running" >&2; exit 1; }
-  docker run --rm --user root -v ci-vol:/o:ro -v ci-view:/w pt-base bash -c "find /w -mindepth 1 -delete; cp -r /o/$EP/* /w/ && chmod -R a+rX /w" || exit 2
+  docker run --rm --user root -v "$VOL":/o:ro -v ci-view:/w pt-base bash -c "find /w -mindepth 1 -delete; cp -r /o/$EP/* /w/ && chmod -R a+rX /w" || exit 2
   mkdir -p "$OUT/deliver"; docker rm -f $B >/dev/null 2>&1
   # keep 2 GB for Docker itself, so that a run that uses too much memory loses a process and not the whole Docker engine
   MEM=${CI_MEM:-$(( $(docker info --format '{{.MemTotal}}') / 1073741824 - 2 ))}; [ "$MEM" -ge 4 ] || { echo "Docker has too little memory" >&2; exit 1; }
