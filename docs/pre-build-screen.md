@@ -258,7 +258,7 @@ project may read eleven or thirteen.
 | 12 | Stereoselectivity / biocatalysis | public corpus supports a reference at AUPRC ~0.93; the same source reports a plain random forest at **~0.83**, and the gap is the training set | 1 | **Yes — it is how this one actually closed** |
 | 13 | trna-prs (pathogenicity, person-level, find-the-defect) | **MitoTIP alone, zero-shot, ROC-AUC 0.97 / PR-AUC 0.88** from a downloadable file; person-level dies to the cross-validating script; find-the-defect closes on recall of a public convention | 4, then 5, then 9 | **Yes** |
 | 14 | RNA inverse folding | published **90/100 in our exact harness**, **100/100 tool-free**; `RNA.inverse_fold` **55/57** at zero budget cost; hard set was 56/57 isolated-pair targets, empty under `noLP` | 1, then 3 | **Yes** |
-| — | tRNA episode 2 (this repo) | mt half complete by construction; nuclear small-variant denominator **30 rows** | 2 | **Yes** |
+| — | tRNA episode 2 (this repo) | mt half complete by construction; nuclear small-variant denominator **30 rows** (re-measured against real GtRNAdb intervals on 2026-12-21: **31**, 5 labelled, 0 pathogenic; see `episode2-screen.md`) | 2 | **Yes** |
 
 ### What the screen does not catch
 
