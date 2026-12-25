@@ -1,0 +1,49 @@
+Batch_number,SDR_number,Sample,Temperature,Type_sample,Identity,Mass_mg,Dead_after_test
+Batch1,S-715,A1,30,Control,Control_1,NA,NA
+Batch1,S-715,A2,30,Control,Control_2,NA,NA
+Batch1,S-715,A3,30,Control,Control_3,NA,NA
+Batch1,S-715,A4,30,Control,Control_4,NA,NA
+Batch1,S-715,A5,30,Control,Control_5,NA,NA
+Batch1,S-715,A6,30,Control,Control_6,NA,NA
+Batch1,S-715,B1,30,Acheta domesticus,Acheta domesticus_I1,28.56,0
+Batch1,S-715,B2,30,Acheta domesticus,Acheta domesticus_I2,16.64,0
+Batch1,S-715,B3,30,Acheta domesticus,Acheta domesticus_I3,19.51,0
+Batch1,S-715,B4,30,Acheta domesticus,Acheta domesticus_I4,16.27,0
+Batch1,S-715,B5,30,Acheta domesticus,Acheta domesticus_I5,14.34,0
+Batch1,S-715,B6,30,Acheta domesticus,Acheta domesticus_I6,18.58,0
+Batch1,S-715,C1,30,Acheta domesticus,Acheta domesticus_I7,19.9,0
+Batch1,S-715,C2,30,Acheta domesticus,Acheta domesticus_I8,15.33,0
+Batch1,S-715,C3,30,Acheta domesticus,Acheta domesticus_I9,28.48,0
+Batch1,S-715,C4,30,Acheta domesticus,Acheta domesticus_I10,13.55,0
+Batch1,S-715,C5,30,Acheta domesticus,Acheta domesticus_I11,8,0
+Batch1,S-715,C6,30,Acheta domesticus,Acheta domesticus_I12,12.49,0
+Batch1,S-715,D1,30,Acheta domesticus,Acheta domesticus_I13,17.27,0
+Batch1,S-715,D2,30,Acheta domesticus,Acheta domesticus_I14,51.45,0
+Batch1,S-715,D3,30,Acheta domesticus,Acheta domesticus_I15,18.24,0
+Batch1,S-715,D4,30,Acheta domesticus,Acheta domesticus_I16,20.26,1
+Batch1,S-715,D5,30,Acheta domesticus,Acheta domesticus_I17,11.85,0
+Batch1,S-715,D6,30,Acheta domesticus,Acheta domesticus_I18,15.54,0
+Batch2,S-727,A1,20,Control,Control_7,NA,NA
+Batch2,S-727,A2,20,Control,Control_8,NA,NA
+Batch2,S-727,A3,20,Control,Control_9,NA,NA
+Batch2,S-727,A4,20,Control,Control_10,NA,NA
+Batch2,S-727,A5,20,Control,Control_11,NA,NA
+Batch2,S-727,A6,20,Control,Control_12,NA,NA
+Batch2,S-727,B1,20,Acheta domesticus,Acheta domesticus_I19,14.3,0
+Batch2,S-727,B2,20,Acheta domesticus,Acheta domesticus_I20,17.83,0
+Batch2,S-727,B3,20,Acheta domesticus,Acheta domesticus_I21,24.93,0
+Batch2,S-727,B4,20,Acheta domesticus,Acheta domesticus_I22,21.1,0
+Batch2,S-727,B5,20,Acheta domesticus,Acheta domesticus_I23,22,1
+Batch2,S-727,B6,20,Acheta domesticus,Acheta domesticus_I24,18.81,0
+Batch2,S-727,C1,20,Acheta domesticus,Acheta domesticus_I25,12.72,0
+Batch2,S-727,C2,20,Acheta domesticus,Acheta domesticus_I26,32.94,0
+Batch2,S-727,C3,20,Acheta domesticus,Acheta domesticus_I27,26.13,0
+Batch2,S-727,C4,20,Acheta domesticus,Acheta domesticus_I28,15.57,0
+Batch2,S-727,C5,20,Acheta domesticus,Acheta domesticus_I29,30.13,0
+Batch2,S-727,C6,20,Acheta domesticus,Acheta domesticus_I30,21.61,0
+Batch2,S-727,D1,20,Acheta domesticus,Acheta domesticus_I31,26.76,0
+Batch2,S-727,D2,20,Acheta domesticus,Acheta domesticus_I32,17.66,0
+Batch2,S-727,D3,20,Acheta domesticus,Acheta domesticus_I33,22.54,0
+Batch2,S-727,D4,20,Acheta domesticus,Acheta domesticus_I34,18.77,0
+Batch2,S-727,D5,20,Acheta domesticus,Acheta domesticus_I35,22.82,0
+Batch2,S-727,D6,20,Acheta domesticus,Acheta domesticus_I36,20.98,0

@@ -1,0 +1,23 @@
+{
+  "wt_atp_deg": 521,
+  "wt_atp_up": 206,
+  "wt_atp_down": 315,
+  "ntt_atp_deg": 1068,
+  "ntt_atp_up": 610,
+  "ntt_atp_down": 458,
+  "shared_up": 147,
+  "shared_down": 198,
+  "strain_nominal": 368,
+  "strain_nominal_up": 85,
+  "strain_nominal_down": 283,
+  "lfc_wt_RGS2": 1.73538583547386,
+  "lfc_ntt_RGS2": 1.89295828605548,
+  "lfc_wt_GPA2": -0.600632420928893,
+  "lfc_ntt_GPA2": -0.376919992450438,
+  "lfc_wt_TPK1": -1.2415776738386,
+  "lfc_ntt_TPK1": -1.13923231288307,
+  "lfc_wt_YAK1": -0.841479076873853,
+  "lfc_ntt_YAK1": -1.02265600993878,
+  "lfc_wt_MSN4": -0.677467972659308,
+  "lfc_ntt_MSN4": -0.497995875214144
+}

@@ -1,0 +1,66 @@
+{
+ "br_F_m1": {
+  "decimals": 2,
+  "exact": false
+ },
+ "br_F_m3": {
+  "decimals": 2,
+  "exact": false
+ },
+ "br_F_m5": {
+  "decimals": 2,
+  "exact": false
+ },
+ "br_F_m7": {
+  "decimals": 2,
+  "exact": false
+ },
+ "dr_F_m1": {
+  "decimals": 2,
+  "exact": false
+ },
+ "dr_F_m3": {
+  "decimals": 2,
+  "exact": false
+ },
+ "dr_F_m5": {
+  "decimals": 2,
+  "exact": false
+ },
+ "dr_F_m7": {
+  "decimals": 2,
+  "exact": false
+ },
+ "br_df2_m5": {
+  "decimals": 0,
+  "exact": true
+ },
+ "dr_df2_m7": {
+  "decimals": 0,
+  "exact": true
+ },
+ "meta_n_pops": {
+  "decimals": 0,
+  "exact": true
+ },
+ "a_lrt": {
+  "decimals": 2,
+  "exact": false
+ },
+ "K_lrt": {
+  "decimals": 2,
+  "exact": false
+ },
+ "fec_chisq_m1": {
+  "decimals": 2,
+  "exact": false
+ },
+ "fec_chisq_m3": {
+  "decimals": 2,
+  "exact": false
+ },
+ "sex_F": {
+  "decimals": 2,
+  "exact": false
+ }
+}

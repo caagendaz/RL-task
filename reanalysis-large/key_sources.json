@@ -1,0 +1,23 @@
+{
+ "wt_atp_deg": "paper",
+ "wt_atp_up": "paper",
+ "wt_atp_down": "paper",
+ "ntt_atp_deg": "paper",
+ "ntt_atp_up": "paper",
+ "ntt_atp_down": "paper",
+ "shared_up": "paper",
+ "shared_down": "paper",
+ "strain_nominal": "paper",
+ "strain_nominal_up": "paper",
+ "strain_nominal_down": "paper",
+ "lfc_wt_RGS2": "paper",
+ "lfc_wt_GPA2": "deposit",
+ "lfc_wt_TPK1": "deposit",
+ "lfc_wt_YAK1": "deposit",
+ "lfc_wt_MSN4": "deposit",
+ "lfc_ntt_RGS2": "paper",
+ "lfc_ntt_GPA2": "deposit",
+ "lfc_ntt_TPK1": "deposit",
+ "lfc_ntt_YAK1": "deposit",
+ "lfc_ntt_MSN4": "deposit"
+}

@@ -1,0 +1,49 @@
+Streaming uncompressed interleaved reads to STDOUT...
+Enable interleaved output mode for paired-end input.
+
+Read1 before filtering:
+total reads: 23067892
+total bases: 3460183800
+Q20 bases: 3369026721(97.3655%)
+Q30 bases: 3215231910(92.9208%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 23067892
+total bases: 3460183800
+Q20 bases: 3348695794(96.778%)
+Q30 bases: 3152677498(91.113%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 22944745
+total bases: 3394955616
+Q20 bases: 3314302171(97.6243%)
+Q30 bases: 3166497309(93.2707%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 22944745
+total bases: 3394965208
+Q20 bases: 3293395336(97.0082%)
+Q30 bases: 3104103597(91.4326%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 45889490
+reads failed due to low quality: 238092
+reads failed due to too many N: 7754
+reads failed due to too short: 414
+reads failed due to adapter dimer: 34
+reads with adapter trimmed: 2465498
+bases trimmed due to adapters: 93713653
+
+Duplication rate: 15.6877%
+
+Insert size peak (evaluated by paired-end reads): 268
+
+JSON report: fastp.json
+HTML report: fastp.html
+
+fastp --stdin --interleaved_in --stdout --adapter_sequence AGATCGGAAGAGCACACGTCTGAACTCCAGTCA --adapter_sequence_r2 AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -w 3 -j fastp.json -h fastp.html 
+fastp v1.4.0, time used: 895 seconds

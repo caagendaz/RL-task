@@ -1,0 +1,86 @@
+{
+ "wt_atp_deg": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "wt_atp_up": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "wt_atp_down": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "ntt_atp_deg": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "ntt_atp_up": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "ntt_atp_down": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "shared_up": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "shared_down": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "strain_nominal": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "strain_nominal_up": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "strain_nominal_down": {
+  "type": "rel",
+  "tol": 0.1
+ },
+ "lfc_wt_RGS2": {
+  "type": "abs",
+  "tol": 0.15
+ },
+ "lfc_wt_GPA2": {
+  "type": "abs",
+  "tol": 0.15
+ },
+ "lfc_wt_TPK1": {
+  "type": "abs",
+  "tol": 0.15
+ },
+ "lfc_wt_YAK1": {
+  "type": "abs",
+  "tol": 0.15
+ },
+ "lfc_wt_MSN4": {
+  "type": "abs",
+  "tol": 0.15
+ },
+ "lfc_ntt_RGS2": {
+  "type": "abs",
+  "tol": 0.15
+ },
+ "lfc_ntt_GPA2": {
+  "type": "abs",
+  "tol": 0.15
+ },
+ "lfc_ntt_TPK1": {
+  "type": "abs",
+  "tol": 0.15
+ },
+ "lfc_ntt_YAK1": {
+  "type": "abs",
+  "tol": 0.15
+ },
+ "lfc_ntt_MSN4": {
+  "type": "abs",
+  "tol": 0.15
+ }
+}

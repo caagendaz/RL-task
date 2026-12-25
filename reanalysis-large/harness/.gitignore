@@ -1,0 +1,4 @@
+runs/
+smoke.*
+*.log
+.loopdev

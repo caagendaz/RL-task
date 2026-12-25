@@ -1,0 +1,90 @@
+{
+ "ucrit_juv": {
+  "decimals": 0,
+  "exact": false
+ },
+ "ucrit_mat": {
+  "decimals": 0,
+  "exact": false
+ },
+ "ucrit_juv_se": {
+  "decimals": 1,
+  "exact": false
+ },
+ "ucrit_t": {
+  "decimals": 1,
+  "exact": false
+ },
+ "ucrit_df": {
+  "decimals": 1,
+  "exact": false
+ },
+ "ucrit_d": {
+  "decimals": 2,
+  "exact": false
+ },
+ "rel_juv": {
+  "decimals": 2,
+  "exact": false
+ },
+ "rel_mat": {
+  "decimals": 2,
+  "exact": false
+ },
+ "rel_t": {
+  "decimals": 1,
+  "exact": false
+ },
+ "rel_df": {
+  "decimals": 1,
+  "exact": false
+ },
+ "rel_d": {
+  "decimals": 2,
+  "exact": false
+ },
+ "ct_juv": {
+  "decimals": 1,
+  "exact": false
+ },
+ "ct_mat": {
+  "decimals": 1,
+  "exact": false
+ },
+ "ct_t": {
+  "decimals": 1,
+  "exact": false
+ },
+ "ct_df": {
+  "decimals": 1,
+  "exact": false
+ },
+ "chi_ucrit": {
+  "decimals": 1,
+  "exact": false
+ },
+ "chi_rel": {
+  "decimals": 1,
+  "exact": false
+ },
+ "chi_ct": {
+  "decimals": 1,
+  "exact": false
+ },
+ "std_ucrit": {
+  "decimals": 2,
+  "exact": false
+ },
+ "std_ct": {
+  "decimals": 2,
+  "exact": false
+ },
+ "gsi_male_n": {
+  "decimals": 0,
+  "exact": true
+ },
+ "gsi_female_mean": {
+  "decimals": 2,
+  "exact": false
+ }
+}

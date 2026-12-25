@@ -1,0 +1,92 @@
+[
+ {
+  "id": "e3_n",
+  "question": "Experiment 3: number of samples in the final allometric model (all species).",
+  "unit": "count"
+ },
+ {
+  "id": "e3_alpha",
+  "question": "Experiment 3: allometric scaling exponent (slope of log rate on log mass), all species.",
+  "unit": ""
+ },
+ {
+  "id": "e3_alpha_se",
+  "question": "Experiment 3: standard error of that exponent.",
+  "unit": ""
+ },
+ {
+  "id": "e3_alpha_t",
+  "question": "Experiment 3: t statistic of that exponent.",
+  "unit": ""
+ },
+ {
+  "id": "e3_r2",
+  "question": "Experiment 3: R-squared of that model.",
+  "unit": ""
+ },
+ {
+  "id": "e3ns_alpha",
+  "question": "Experiment 3: allometric exponent with the snails (Pomatias elegans) removed.",
+  "unit": ""
+ },
+ {
+  "id": "e3ns_df",
+  "question": "Experiment 3: residual degrees of freedom of the model without snails.",
+  "unit": "count"
+ },
+ {
+  "id": "e3ns_r2",
+  "question": "Experiment 3: R-squared of the model without snails.",
+  "unit": ""
+ },
+ {
+  "id": "e3_E",
+  "question": "Experiment 3: activation energy E from the Boltzmann-Arrhenius model of mass-corrected rate (all species), as a positive number.",
+  "unit": "eV"
+ },
+ {
+  "id": "e3_E_se",
+  "question": "Experiment 3: standard error of E.",
+  "unit": "eV"
+ },
+ {
+  "id": "e3_E_r2",
+  "question": "Experiment 3: R-squared of the Boltzmann-Arrhenius model.",
+  "unit": ""
+ },
+ {
+  "id": "e3_q10",
+  "question": "Experiment 3: Q10 between 20 and 30 C from the mass-corrected rates.",
+  "unit": ""
+ },
+ {
+  "id": "e4_alpha",
+  "question": "Experiment 4: allometric scaling exponent of the amphipods.",
+  "unit": ""
+ },
+ {
+  "id": "e4_alpha_se",
+  "question": "Experiment 4: standard error of that exponent.",
+  "unit": ""
+ },
+ {
+  "id": "e4_df",
+  "question": "Experiment 4: residual degrees of freedom of that model.",
+  "unit": "count"
+ },
+ {
+  "id": "e4_r2",
+  "question": "Experiment 4: R-squared of that model.",
+  "unit": ""
+ },
+ {
+  "id": "e5_n",
+  "question": "Experiment 5: number of beetle measurements used to fit the thermal performance curve.",
+  "unit": "count"
+ },
+ {
+  "id": "e5_E",
+  "question": "Experiment 5: activation energy E of the fitted Sharpe-Schoolfield model.",
+  "unit": "eV"
+ }
+]

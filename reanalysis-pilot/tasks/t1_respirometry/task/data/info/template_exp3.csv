@@ -1,0 +1,97 @@
+Batch_number,SDR_number,Sample,Test_number,Temperature,Type_sample,Identity,Mass_mg,Nb_individuals,Dead_before_test,Dead_after_test
+Batch1,S-715,A1,Test1,20,Drosophila melanogaster,Drosophila_melanogaster_1individual_I1,0.98,1,0,0
+Batch1,S-715,A2,Test1,20,Drosophila melanogaster,Drosophila_melanogaster_1individual_I2,0.68,1,0,0
+Batch1,S-715,A3,Test1,20,Drosophila melanogaster,Drosophila_melanogaster_1individual_I3,0.64,1,0,0
+Batch1,S-715,A4,Test1,20,Drosophila melanogaster,Drosophila_melanogaster_2individual_I4,1.21,2,0,1
+Batch1,S-715,A5,Test1,20,Drosophila melanogaster,Drosophila_melanogaster_2individual_I5,1.32,2,0,1
+Batch1,S-715,A6,Test1,20,Drosophila melanogaster,Drosophila_melanogaster_3individual_I6,2.11,3,0,0
+Batch1,S-715,B1,Test1,20,Drosophila melanogaster,Drosophila_melanogaster_4individual_I7,3.31,4,0,0
+Batch1,S-715,B2,Test1,20,Iberoformica subrufa,Iberoformica_subrufa_I1,4.71,1,0,0
+Batch1,S-715,B3,Test1,20,Iberoformica subrufa,Iberoformica_subrufa_I2,3.59,1,0,0
+Batch1,S-715,B4,Test1,20,Pardosa sp,Pardosa_sp_I1,26.2,1,0,0
+Batch1,S-715,B5,Test1,20,Pardosa sp,Pardosa_sp_I2,26.1,1,0,0
+Batch1,S-715,B6,Test1,20,Pardosa sp,Pardosa_sp_I3,44.01,1,0,0
+Batch1,S-715,C1,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus _I1,45.88,1,0,0
+Batch1,S-715,C2,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus _I2,53.79,1,0,0
+Batch1,S-715,C3,Test1,20,Pyrrhocoris apterus,Pyrrhocoris_apterus _I3,38.91,1,0,0
+Batch1,S-715,C4,Test1,20,Acheta domesticus,Acheta_domesticus_I1,146.76,1,0,0
+Batch1,S-715,C5,Test1,20,Acheta domesticus,Acheta_domesticus_I2,123.59,1,0,0
+Batch1,S-715,C6,Test1,20,Acheta domesticus,Acheta_domesticus_I3,173.04,1,0,0
+Batch1,S-715,D1,Test1,20,Armadillidium vulgare,Armadillidium_vulgare_I1,18.94,1,0,0
+Batch1,S-715,D2,Test1,20,Pomatias elegans,Pomatias_elegans_I1,361,1,0,0
+Batch1,S-715,D3,Test1,20,Control,Control_1,NA,NA,NA,NA
+Batch1,S-715,D4,Test1,20,Control,Control_2,NA,NA,NA,NA
+Batch1,S-715,D5,Test1,20,Control,Control_3,NA,NA,NA,NA
+Batch1,S-715,D6,Test1,20,Control,Control_4,NA,NA,NA,NA
+Batch2,S-727,A1,Test1,30,Drosophila melanogaster,Drosophila_melanogaster_1individual_I8,0.76,1,0,0
+Batch2,S-727,A2,Test1,30,Drosophila melanogaster,Drosophila_melanogaster_1individual_I9,0.82,1,0,1
+Batch2,S-727,A3,Test1,30,Drosophila melanogaster,Drosophila_melanogaster_1individual_I10,0.6,1,0,0
+Batch2,S-727,A4,Test1,30,Drosophila melanogaster,Drosophila_melanogaster_2individual_I11,1.79,2,0,0
+Batch2,S-727,A5,Test1,30,Drosophila melanogaster,Drosophila_melanogaster_2individual_I12,1.84,2,0,1
+Batch2,S-727,A6,Test1,30,Drosophila melanogaster,Drosophila_melanogaster_3individual_I13,1.92,3,0,1
+Batch2,S-727,B1,Test1,30,Drosophila melanogaster,Drosophila_melanogaster_4individual_I14,2.88,4,0,2
+Batch2,S-727,B2,Test1,30,Iberoformica subrufa,Iberoformica_subrufa_I3,4.01,1,0,0
+Batch2,S-727,B3,Test1,30,Iberoformica subrufa,Iberoformica_subrufa_I4,4.08,1,0,0
+Batch2,S-727,B4,Test1,30,Pardosa sp,Pardosa_sp_I4,36.98,1,0,0
+Batch2,S-727,B5,Test1,30,Pardosa sp,Pardosa_sp_I5,30.28,1,0,0
+Batch2,S-727,B6,Test1,30,Pardosa sp,Pardosa_sp_I6,13.38,1,0,0
+Batch2,S-727,C1,Test1,30,Pyrrhocoris apterus,Pyrrhocoris_apterus _I4,46.12,1,0,0
+Batch2,S-727,C2,Test1,30,Pyrrhocoris apterus,Pyrrhocoris_apterus _I5,38.33,1,0,0
+Batch2,S-727,C3,Test1,30,Pyrrhocoris apterus,Pyrrhocoris_apterus _I6,38.17,1,0,0
+Batch2,S-727,C4,Test1,30,Acheta domesticus,Acheta_domesticus_I4,136.41,1,0,0
+Batch2,S-727,C5,Test1,30,Acheta domesticus,Acheta_domesticus_I5,208.01,1,0,0
+Batch2,S-727,C6,Test1,30,Acheta domesticus,Acheta_domesticus_I6,132.79,1,0,0
+Batch2,S-727,D1,Test1,30,Armadillidium vulgare,Armadillidium_vulgare_I2,33.98,1,0,0
+Batch2,S-727,D2,Test1,30,Pomatias elegans,Pomatias_elegans_I2,229.02,1,0,0
+Batch2,S-727,D3,Test1,30,Control,Control_5,NA,NA,NA,NA
+Batch2,S-727,D4,Test1,30,Control,Control_6,NA,NA,NA,NA
+Batch2,S-727,D5,Test1,30,Control,Control_7,NA,NA,NA,NA
+Batch2,S-727,D6,Test1,30,Control,Control_8,NA,NA,NA,NA
+Batch1,S-727,A1,Test2,30,Drosophila melanogaster,Drosophila_melanogaster_1individual_I1,0.98,1,0,0
+Batch1,S-727,A2,Test2,30,Drosophila melanogaster,Drosophila_melanogaster_1individual_I2,0.68,1,0,0
+Batch1,S-727,A3,Test2,30,Drosophila melanogaster,Drosophila_melanogaster_1individual_I3,0.64,1,0,0
+Batch1,S-727,A4,Test2,30,Drosophila melanogaster,Drosophila_melanogaster_2individual_I4,1.21,2,1,2
+Batch1,S-727,A5,Test2,30,Drosophila melanogaster,Drosophila_melanogaster_2individual_I5,0.66,2,1,1
+Batch1,S-727,A6,Test2,30,Drosophila melanogaster,Drosophila_melanogaster_3individual_I6,2.11,3,0,1
+Batch1,S-727,B1,Test2,30,Drosophila melanogaster,Drosophila_melanogaster_4individual_I7,3.31,4,0,3
+Batch1,S-727,B2,Test2,30,Iberoformica subrufa,Iberoformica_subrufa_I1,4.71,1,0,0
+Batch1,S-727,B3,Test2,30,Iberoformica subrufa,Iberoformica_subrufa_I2,3.59,1,0,0
+Batch1,S-727,B4,Test2,30,Pardosa sp,Pardosa_sp_I1,26.2,1,0,0
+Batch1,S-727,B5,Test2,30,Pardosa sp,Pardosa_sp_I2,26.1,1,0,0
+Batch1,S-727,B6,Test2,30,Pardosa sp,Pardosa_sp_I3,44.01,1,0,0
+Batch1,S-727,C1,Test2,30,Pyrrhocoris apterus,Pyrrhocoris_apterus _I1,45.88,1,0,0
+Batch1,S-727,C2,Test2,30,Pyrrhocoris apterus,Pyrrhocoris_apterus _I2,53.79,1,0,0
+Batch1,S-727,C3,Test2,30,Pyrrhocoris apterus,Pyrrhocoris_apterus _I3,38.91,1,0,0
+Batch1,S-727,C4,Test2,30,Acheta domesticus,Acheta_domesticus_I1,146.76,1,0,0
+Batch1,S-727,C5,Test2,30,Acheta domesticus,Acheta_domesticus_I2,123.59,1,0,0
+Batch1,S-727,C6,Test2,30,Acheta domesticus,Acheta_domesticus_I3,173.04,1,0,0
+Batch1,S-727,D1,Test2,30,Armadillidium vulgare,Armadillidium_vulgare_I1,18.94,1,0,0
+Batch1,S-727,D2,Test2,30,Pomatias elegans,Pomatias_elegans_I1,361,1,0,0
+Batch1,S-727,D3,Test2,30,Control,Control_1,NA,NA,NA,NA
+Batch1,S-727,D4,Test2,30,Control,Control_2,NA,NA,NA,NA
+Batch1,S-727,D5,Test2,30,Control,Control_3,NA,NA,NA,NA
+Batch1,S-727,D6,Test2,30,Control,Control_4,NA,NA,NA,NA
+Batch2,S-715,A1,Test2,20,Drosophila melanogaster,Drosophila_melanogaster_1individual_I8,0.76,1,0,0
+Batch2,S-715,A2,Test2,20,Drosophila melanogaster,Drosophila_melanogaster_1individual_I9,0.82,1,1,1
+Batch2,S-715,A3,Test2,20,Drosophila melanogaster,Drosophila_melanogaster_1individual_I10,0.6,1,0,1
+Batch2,S-715,A4,Test2,20,Drosophila melanogaster,Drosophila_melanogaster_2individual_I11,1.79,2,0,0
+Batch2,S-715,A5,Test2,20,Drosophila melanogaster,Drosophila_melanogaster_2individual_I12,1.84,2,1,1
+Batch2,S-715,A6,Test2,20,Drosophila melanogaster,Drosophila_melanogaster_3individual_I13,1.92,3,1,1
+Batch2,S-715,B1,Test2,20,Drosophila melanogaster,Drosophila_melanogaster_4individual_I14,2.88,4,2,2
+Batch2,S-715,B2,Test2,20,Iberoformica subrufa,Iberoformica_subrufa_I3,4.01,1,0,0
+Batch2,S-715,B3,Test2,20,Iberoformica subrufa,Iberoformica_subrufa_I4,4.08,1,0,0
+Batch2,S-715,B4,Test2,20,Pardosa sp,Pardosa_sp_I4,36.98,1,0,0
+Batch2,S-715,B5,Test2,20,Pardosa sp,Pardosa_sp_I5,30.28,1,0,0
+Batch2,S-715,B6,Test2,20,Pardosa sp,Pardosa_sp_I6,13.38,1,0,0
+Batch2,S-715,C1,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus _I4,46.12,1,0,0
+Batch2,S-715,C2,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus _I5,38.33,1,0,0
+Batch2,S-715,C3,Test2,20,Pyrrhocoris apterus,Pyrrhocoris_apterus _I6,38.17,1,0,0
+Batch2,S-715,C4,Test2,20,Acheta domesticus,Acheta_domesticus_I4,136.41,1,0,0
+Batch2,S-715,C5,Test2,20,Acheta domesticus,Acheta_domesticus_I5,208.01,1,0,0
+Batch2,S-715,C6,Test2,20,Acheta domesticus,Acheta_domesticus_I6,132.79,1,0,0
+Batch2,S-715,D1,Test2,20,Armadillidium vulgare,Armadillidium_vulgare_I2,33.98,1,0,0
+Batch2,S-715,D2,Test2,20,Pomatias elegans,Pomatias_elegans_I2,229.02,1,0,0
+Batch2,S-715,D3,Test2,20,Control,Control_5,NA,NA,NA,NA
+Batch2,S-715,D4,Test2,20,Control,Control_6,NA,NA,NA,NA
+Batch2,S-715,D5,Test2,20,Control,Control_7,NA,NA,NA,NA
+Batch2,S-715,D6,Test2,20,Control,Control_8,NA,NA,NA,NA

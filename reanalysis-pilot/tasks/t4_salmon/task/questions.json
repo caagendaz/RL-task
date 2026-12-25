@@ -1,0 +1,112 @@
+[
+ {
+  "id": "ucrit_juv",
+  "question": "Mean absolute Ucrit, juveniles.",
+  "unit": "cm/s"
+ },
+ {
+  "id": "ucrit_mat",
+  "question": "Mean absolute Ucrit, mature fish.",
+  "unit": "cm/s"
+ },
+ {
+  "id": "ucrit_juv_se",
+  "question": "Standard error of the mean absolute Ucrit, juveniles.",
+  "unit": "cm/s"
+ },
+ {
+  "id": "ucrit_t",
+  "question": "Welch t statistic, absolute Ucrit.",
+  "unit": ""
+ },
+ {
+  "id": "ucrit_df",
+  "question": "Welch degrees of freedom, absolute Ucrit.",
+  "unit": ""
+ },
+ {
+  "id": "ucrit_d",
+  "question": "Cohen's d, absolute Ucrit.",
+  "unit": ""
+ },
+ {
+  "id": "rel_juv",
+  "question": "Mean relative Ucrit, juveniles.",
+  "unit": "BL/s"
+ },
+ {
+  "id": "rel_mat",
+  "question": "Mean relative Ucrit, mature fish.",
+  "unit": "BL/s"
+ },
+ {
+  "id": "rel_t",
+  "question": "Welch t statistic, relative Ucrit.",
+  "unit": ""
+ },
+ {
+  "id": "rel_df",
+  "question": "Welch degrees of freedom, relative Ucrit.",
+  "unit": ""
+ },
+ {
+  "id": "rel_d",
+  "question": "Cohen's d, relative Ucrit.",
+  "unit": ""
+ },
+ {
+  "id": "ct_juv",
+  "question": "Mean CTmax, juveniles.",
+  "unit": "C"
+ },
+ {
+  "id": "ct_mat",
+  "question": "Mean CTmax, mature fish.",
+  "unit": "C"
+ },
+ {
+  "id": "ct_t",
+  "question": "Welch t statistic, CTmax.",
+  "unit": ""
+ },
+ {
+  "id": "ct_df",
+  "question": "Welch degrees of freedom, CTmax.",
+  "unit": ""
+ },
+ {
+  "id": "chi_ucrit",
+  "question": "Body weight vs absolute Ucrit: chi-square of weight.",
+  "unit": ""
+ },
+ {
+  "id": "chi_rel",
+  "question": "Body weight vs relative Ucrit: chi-square of weight.",
+  "unit": ""
+ },
+ {
+  "id": "chi_ct",
+  "question": "Body weight vs CTmax: chi-square of weight.",
+  "unit": ""
+ },
+ {
+  "id": "std_ucrit",
+  "question": "Body weight vs absolute Ucrit: standardised coefficient.",
+  "unit": ""
+ },
+ {
+  "id": "std_ct",
+  "question": "Body weight vs CTmax: standardised coefficient.",
+  "unit": ""
+ },
+ {
+  "id": "gsi_male_n",
+  "question": "Number of mature males with a gonadosomatic index.",
+  "unit": "count"
+ },
+ {
+  "id": "gsi_female_mean",
+  "question": "Mean gonadosomatic index of mature females.",
+  "unit": "%"
+ }
+]

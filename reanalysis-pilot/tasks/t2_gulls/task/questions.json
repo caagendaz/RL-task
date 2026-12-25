@@ -1,0 +1,152 @@
+[
+ {
+  "id": "dens_n_obs",
+  "question": "Number of observations in the nest-density model.",
+  "unit": "count"
+ },
+ {
+  "id": "dens_n_pairs",
+  "question": "Number of unique pairs in the nest-density model.",
+  "unit": "count"
+ },
+ {
+  "id": "roof_mean",
+  "question": "Mean number of neighbours within 5 m, rooftop observations.",
+  "unit": "nests"
+ },
+ {
+  "id": "roof_sd",
+  "question": "SD of the number of neighbours within 5 m, rooftop observations.",
+  "unit": "nests"
+ },
+ {
+  "id": "ground_mean",
+  "question": "Mean number of neighbours within 5 m, ground observations.",
+  "unit": "nests"
+ },
+ {
+  "id": "ground_sd",
+  "question": "SD of the number of neighbours within 5 m, ground observations.",
+  "unit": "nests"
+ },
+ {
+  "id": "dens_hab_chisq",
+  "question": "Nest-density model: chi-square of the breeding context main effect.",
+  "unit": ""
+ },
+ {
+  "id": "icc",
+  "question": "Intraclass correlation of the marine diet proportion among chicks of the same nest (random-intercept model on all diet rows).",
+  "unit": ""
+ },
+ {
+  "id": "diet_missing",
+  "question": "Number of assayed eggs with no diet data.",
+  "unit": "count"
+ },
+ {
+  "id": "diet_two_chicks",
+  "question": "Number of assayed eggs whose nest has diet data from two chicks.",
+  "unit": "count"
+ },
+ {
+  "id": "diet_min",
+  "question": "Lowest per-nest marine diet proportion among assayed eggs.",
+  "unit": "proportion"
+ },
+ {
+  "id": "diet_max",
+  "question": "Highest per-nest marine diet proportion among assayed eggs.",
+  "unit": "proportion"
+ },
+ {
+  "id": "diet_mean",
+  "question": "Mean per-nest marine diet proportion among assayed eggs.",
+  "unit": "proportion"
+ },
+ {
+  "id": "diet_sd",
+  "question": "SD of the per-nest marine diet proportion among assayed eggs.",
+  "unit": "proportion"
+ },
+ {
+  "id": "lay_n_obs",
+  "question": "Number of observations in the laying-date model.",
+  "unit": "count"
+ },
+ {
+  "id": "lay_n_pairs",
+  "question": "Number of unique pairs in the laying-date model.",
+  "unit": "count"
+ },
+ {
+  "id": "testo_int_chisq",
+  "question": "Testosterone model (breeding context x year): chi-square of the interaction.",
+  "unit": ""
+ },
+ {
+  "id": "emm_ground_2023",
+  "question": "Estimated marginal mean testosterone, ground 2023.",
+  "unit": "pg/mg"
+ },
+ {
+  "id": "emm_roof_2023",
+  "question": "Estimated marginal mean testosterone, rooftop 2023.",
+  "unit": "pg/mg"
+ },
+ {
+  "id": "emm_ground_2024",
+  "question": "Estimated marginal mean testosterone, ground 2024.",
+  "unit": "pg/mg"
+ },
+ {
+  "id": "emm_roof_2024",
+  "question": "Estimated marginal mean testosterone, rooftop 2024.",
+  "unit": "pg/mg"
+ },
+ {
+  "id": "t1_n_obs",
+  "question": "Table 1 model (density, diet, year, egg volume, laying date): number of observations.",
+  "unit": "count"
+ },
+ {
+  "id": "t1_density",
+  "question": "Table 1 model: estimate for scaled nest density.",
+  "unit": "pg/mg"
+ },
+ {
+  "id": "t1_diet",
+  "question": "Table 1 model: estimate for scaled marine diet proportion.",
+  "unit": "pg/mg"
+ },
+ {
+  "id": "t1_year",
+  "question": "Table 1 model: estimate for year 2024 (reference 2023).",
+  "unit": "pg/mg"
+ },
+ {
+  "id": "t1_eggvol",
+  "question": "Table 1 model: estimate for scaled mean egg volume.",
+  "unit": "pg/mg"
+ },
+ {
+  "id": "t1_laydate",
+  "question": "Table 1 model: estimate for scaled laying date.",
+  "unit": "pg/mg"
+ },
+ {
+  "id": "t1_laydate_chisq",
+  "question": "Table 1 model: chi-square for scaled laying date.",
+  "unit": ""
+ },
+ {
+  "id": "paired_abs_t",
+  "question": "Ground pairs sampled in both years: absolute value of the paired t statistic for testosterone.",
+  "unit": ""
+ },
+ {
+  "id": "paired_sd",
+  "question": "Ground pairs sampled in both years: SD of the within-pair change in testosterone.",
+  "unit": "pg/mg"
+ }
+]

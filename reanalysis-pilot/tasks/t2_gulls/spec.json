@@ -1,0 +1,122 @@
+{
+ "dens_n_obs": {
+  "decimals": 0,
+  "exact": true
+ },
+ "dens_n_pairs": {
+  "decimals": 0,
+  "exact": true
+ },
+ "roof_mean": {
+  "decimals": 2,
+  "exact": false
+ },
+ "roof_sd": {
+  "decimals": 2,
+  "exact": false
+ },
+ "ground_mean": {
+  "decimals": 2,
+  "exact": false
+ },
+ "ground_sd": {
+  "decimals": 2,
+  "exact": false
+ },
+ "dens_hab_chisq": {
+  "decimals": 2,
+  "exact": false
+ },
+ "icc": {
+  "decimals": 2,
+  "exact": false
+ },
+ "diet_missing": {
+  "decimals": 0,
+  "exact": true
+ },
+ "diet_two_chicks": {
+  "decimals": 0,
+  "exact": true
+ },
+ "diet_min": {
+  "decimals": 2,
+  "exact": false
+ },
+ "diet_max": {
+  "decimals": 2,
+  "exact": false
+ },
+ "diet_mean": {
+  "decimals": 2,
+  "exact": false
+ },
+ "diet_sd": {
+  "decimals": 2,
+  "exact": false
+ },
+ "lay_n_obs": {
+  "decimals": 0,
+  "exact": true
+ },
+ "lay_n_pairs": {
+  "decimals": 0,
+  "exact": true
+ },
+ "testo_int_chisq": {
+  "decimals": 2,
+  "exact": false
+ },
+ "emm_ground_2023": {
+  "decimals": 2,
+  "exact": false
+ },
+ "emm_roof_2023": {
+  "decimals": 2,
+  "exact": false
+ },
+ "emm_ground_2024": {
+  "decimals": 2,
+  "exact": false
+ },
+ "emm_roof_2024": {
+  "decimals": 2,
+  "exact": false
+ },
+ "t1_n_obs": {
+  "decimals": 0,
+  "exact": true
+ },
+ "t1_density": {
+  "decimals": 2,
+  "exact": false
+ },
+ "t1_diet": {
+  "decimals": 2,
+  "exact": false
+ },
+ "t1_year": {
+  "decimals": 2,
+  "exact": false
+ },
+ "t1_eggvol": {
+  "decimals": 2,
+  "exact": false
+ },
+ "t1_laydate": {
+  "decimals": 2,
+  "exact": false
+ },
+ "t1_laydate_chisq": {
+  "decimals": 2,
+  "exact": false
+ },
+ "paired_abs_t": {
+  "decimals": 2,
+  "exact": false
+ },
+ "paired_sd": {
+  "decimals": 2,
+  "exact": false
+ }
+}
