@@ -54,3 +54,22 @@ Higher levels were not tested and could score better, so the 0 of 5 holds for `m
 
 **X1 (`xhigh`)** was cut off by the usage limit after 72 minutes and is not a score. Its unfinished answer had 71.2, 69.6, 62.3 and 66.0% right.
 From M1 on, `run.sh` freezes the box at a usage limit and continues the same session after the reset. Paused time does not count toward the three hours, and `pauses.txt` lists the pauses.
+
+**Results at `max` effort (Fable 5.2, same task files).** M1: score 0, with 88.8, 81.0, 78.1 and 74.3% right (695 of 936 in film_4, 7 cells short), 135 minutes of work, paused once by hand and resumed.
+M2: **score 1**, with 90.9, 90.6, 79.9 and 85.7% right, 157.5 minutes, no pause, better than `solve_pictures.py` in every film. Its tool calls show no network use and no look at the key or outlines. M3 was stopped on request and is not a score.
+So Fable fails at the default effort (0 of 5) and can pass at `max` (1 of 2). This version should not be called hard without naming the effort level.
+
+What M2 did: ten rounds of rebuilding in 157 minutes; candidate links from several motion estimates per step, also shifted by 12 pixels in eight directions, chosen together by an integer programme; checks against biology (division timing, area, smooth motion) in place of answers; a vote of ten variants, weighted by doubtful links.
+
+Share right by kind of cell (medium = mean of Q1 to Q5):
+
+| cells | number | medium | M1 | M2 | solve_pictures.py |
+|---|---|---|---|---|---|
+| all | 3,895 | 70 | 80 | 87 | 80 |
+| largest move in a step under 30 px | 920 | 83 | 90 | 96 | 91 |
+| largest move in a step over 70 px | 192 | 22 | 54 | 38 | 46 |
+| end cell within 60 px of the edge | 173 | 46 | 65 | 64 | 57 |
+| family lost 3 or more members out of view | 65 | 28 | 48 | 51 | 60 |
+| path over 300 px | 438 | 53 | 66 | 78 | 59 |
+
+Number of divisions, cell length and crowding make little difference. Large moves are hard for every solver, so longer gaps would fail the reference program first. `../colony-crop` tests the one property where the program is ahead of M2.
