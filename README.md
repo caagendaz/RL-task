@@ -153,3 +153,7 @@ Screening conditions specific to *this* repo's build order, on top of the screen
 Designed jointly by three threads — biologist, red team and AI researcher — with
 the predecessor project's full post-mortem in
 `caagendaz/takehome` and the thread write-ups under `final/`.
+
+## License
+
+Proprietary, all rights reserved. See [LICENSE](LICENSE). Third-party data and code keep their own licences.
