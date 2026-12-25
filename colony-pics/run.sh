@@ -52,6 +52,8 @@ one|resume)
     [ -f "$OUT/part.jsonl" ] && [ -f "$OUT/seconds_used" ] || { echo "nothing to resume in $OUT" >&2; exit 2; }
     [ ! -f "$OUT/effort" ] || EFFORT=$(cat "$OUT/effort")
     USED=$(cat "$OUT/seconds_used"); SID=$(grep -m1 -o '"session_id":"[^"]*"' "$OUT/part.jsonl" | cut -d'"' -f4); [ -n "$SID" ] || exit 2
+    docker ps --format '{{.Names}}' | grep -qx $PROXY || { echo "start $PROXY first: see README.md" >&2; exit 1; }
+    docker network connect $NET $B 2>/dev/null   # in case it was cut off from the network when it was paused
     docker unpause $B >/dev/null 2>&1 || docker start $B >/dev/null || exit 1
     docker exec -u root $B pkill -9 -x 'claude|node|timeout'; sleep 2; sync_cred
     # a line that was cut in the middle must not run into the next one
