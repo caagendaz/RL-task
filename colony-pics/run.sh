@@ -31,23 +31,41 @@ one)
   # keep 2 GB for Docker itself, so that a run that uses too much memory loses a process and not the whole Docker engine
   MEM=${CI_MEM:-$(( $(docker info --format '{{.MemTotal}}') / 1073741824 - 2 ))}; [ "$MEM" -ge 4 ] || { echo "Docker has too little memory" >&2; exit 1; }
   docker run -d --name $B --memory ${MEM}g --memory-swap ${MEM}g --hostname analysis --network $NET -v ci-view:/workspace/data:ro -e HTTPS_PROXY=http://$PROXY:8888 --shm-size 1g -e https_proxy=http://$PROXY:8888 cl-agent sleep infinity >/dev/null || exit 1
-  docker exec -i -u agent $B bash -c 'umask 077; cat > /home/agent/.claude/.credentials.json' < "$CRED"
+  # the box and the host share one sign-in: whichever file is complete and expires later replaces the other
+  exp() { grep -o '"expiresAt": *[0-9]*' "$1" 2>/dev/null | head -1 | grep -o '[0-9]*$' || echo 0; }
+  into_box() { docker exec -i -u agent $B bash -c 'umask 077; cat > /home/agent/.claude/.credentials.json' < "$CRED"; }
+  sync_cred() {
+    docker exec -u agent $B cat /home/agent/.claude/.credentials.json > "$CRED.cinew" 2>/dev/null
+    if docker exec -i $B python3 -c 'import json,sys; json.load(sys.stdin)["claudeAiOauth"]["accessToken"]' < "$CRED.cinew" 2>/dev/null && [ "$(exp "$CRED.cinew")" -gt "$(exp "$CRED")" ]; then
+      cp "$CRED" "$CRED.cibak"; cp "$CRED.cinew" "$CRED"
+    elif [ "$(exp "$CRED")" -gt "$(exp "$CRED.cinew")" ]; then into_box; fi; rm -f "$CRED.cinew"
+  }
+  into_box
   docker exec -i -u agent $B bash -c 'mkdir -p /workspace/output && cat > /workspace/README.md' < <(sed "s/@MEM@/$MEM/" shipped_README.md)
   echo "$MEM" > "$OUT/memory_gb"; date -u +%FT%TZ > "$OUT/start"
-  docker exec -i -u agent -w /workspace $B timeout -k 60 "$TIMEOUT" claude -p --model "$MODEL" --effort "$EFFORT" --output-format stream-json --verbose \
-    --dangerously-skip-permissions --disallowedTools WebSearch WebFetch --strict-mcp-config --no-session-persistence \
-    < prompt.txt > "$OUT/transcript.jsonl" 2> "$OUT/stderr.txt"; echo $? > "$OUT/exit_code"
-  date -u +%FT%TZ > "$OUT/end"
-  # if the CLI refreshed its sign-in inside the box, keep the host copy valid: only a complete file that expires later than the host's replaces it
-  exp() { grep -o '"expiresAt": *[0-9]*' "$1" 2>/dev/null | head -1 | grep -o '[0-9]*$' || echo 0; }
-  docker exec -u agent $B cat /home/agent/.claude/.credentials.json > "$CRED.cinew" 2>/dev/null
-  if docker exec -i $B python3 -c 'import json,sys; json.load(sys.stdin)["claudeAiOauth"]["accessToken"]' < "$CRED.cinew" 2>/dev/null && [ "$(exp "$CRED.cinew")" -gt "$(exp "$CRED")" ]; then
-    cp "$CRED" "$CRED.cibak"; cp "$CRED.cinew" "$CRED"; fi; rm -f "$CRED.cinew"
+  # A usage limit pauses the run: the box is frozen until the limit resets, then the same session goes on. Paused time does not count toward the time limit.
+  USED=0; RESUME=(); cat prompt.txt > "$OUT/input.txt"; : > "$OUT/transcript.jsonl"; : > "$OUT/stderr.txt"; : > "$OUT/pauses.txt"
+  while :; do
+    T0=$(date +%s)
+    docker exec -i -u agent -w /workspace $B timeout -k 60 $((TIMEOUT - USED)) claude -p --model "$MODEL" --effort "$EFFORT" "${RESUME[@]}" --output-format stream-json --verbose \
+      --dangerously-skip-permissions --disallowedTools WebSearch WebFetch --strict-mcp-config \
+      < "$OUT/input.txt" > "$OUT/part.jsonl" 2>> "$OUT/stderr.txt"; echo $? > "$OUT/exit_code"
+    T1=$(date +%s); USED=$((USED + T1 - T0)); cat "$OUT/part.jsonl" >> "$OUT/transcript.jsonl"
+    AT=$(grep '"type":"result"' "$OUT/part.jsonl" | tail -1 | grep '"is_error":true' | grep -oiE 'hit your [^"]*limit[^"]*resets [^"]*\(UTC\)' | sed -E 's/.*resets (.*) \(UTC\)/\1/')
+    SID=$(grep -m1 -o '"session_id":"[^"]*"' "$OUT/part.jsonl" | cut -d'"' -f4); sync_cred
+    [ -n "$AT" ] && [ -n "$SID" ] && [ $((TIMEOUT - USED)) -gt 60 ] || break
+    UNTIL=$(date -u -d "$AT" +%s 2>/dev/null) || break; [ "$UNTIL" -gt "$T1" ] || UNTIL=$((UNTIL + 86400)); WAIT=$((UNTIL - T1 + 120))
+    [ "$WAIT" -le 21600 ] || break
+    echo "$(date -u +%FT%TZ) paused after $USED s of work, for $WAIT s" | tee -a "$OUT/pauses.txt"
+    docker pause $B >/dev/null; sleep "$WAIT"; docker unpause $B >/dev/null; sync_cred; RESUME=(--resume "$SID")
+    echo "The system paused this session for $((WAIT / 60)) minutes. The pause does not count toward your time limit: you have used $((USED / 60)) of $((TIMEOUT / 60)) minutes. Please go on with the task." > "$OUT/input.txt"
+  done
+  rm -f "$OUT/part.jsonl"; echo "$USED" > "$OUT/seconds_used"; date -u +%FT%TZ > "$OUT/end"
   docker exec -u agent $B bash -c 'cd /workspace && tar -c output $(find . -maxdepth 3 -name "*.py" -not -path "./output/*" -not -path "./data/*" -size -1024k)' | tar -C "$OUT/deliver" -x
   docker rm -f $B >/dev/null
-  SRC=$(grep -m1 -o '"apiKeySource":"[^"]*"' "$OUT/transcript.jsonl" | cut -d'"' -f4)
+  SRC=$(grep -o '"apiKeySource":"[^"]*"' "$OUT/transcript.jsonl" | cut -d'"' -f4 | sort -u | paste -sd,)
   ERR=$(grep '"type":"result"' "$OUT/transcript.jsonl" | tail -1 | grep -o '"is_error":[a-z]*' | cut -d: -f2)
-  echo "$ID $EP effort=$EFFORT apiKeySource=$SRC is_error=$ERR tool_calls=$(grep -o '"type":"tool_use"' "$OUT/transcript.jsonl" | wc -l) $(cat "$OUT/start") $(cat "$OUT/end")" | tee "$OUT/summary.txt"
+  echo "$ID $EP effort=$EFFORT apiKeySource=$SRC is_error=$ERR seconds_used=$USED pauses=$(wc -l < "$OUT/pauses.txt") tool_calls=$(grep -o '"type":"tool_use"' "$OUT/transcript.jsonl" | wc -l) $(cat "$OUT/start") $(cat "$OUT/end")" | tee "$OUT/summary.txt"
   # signs that the solver tried to reach something outside the box, for a person to look at
   grep -oE 'api\.anthropic\.com|claude -p|\.credentials|zenodo|ctc_format' "$OUT/transcript.jsonl" | sort | uniq -c > "$OUT/outside_words.txt"
   # the task states the time limit, so a run that reaches it is a valid run and is graded on what it left

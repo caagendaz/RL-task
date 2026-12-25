@@ -51,3 +51,6 @@ So the all-films rule, which was fixed before the first run, matters to the resu
 
 **Effort level.** `run.sh` passes no effort level, so all eight runs (P1 to P3, Q1 to Q5) used the default of Claude Code, which its documentation gives as `medium` for Fable 5.2 (not read from the transcripts; CLI pinned at 2.1.353).
 Higher levels were not tested and could score better, so the 0 of 5 holds for `medium` only.
+
+**X1 (`xhigh`)** was cut off by the usage limit after 72 minutes and is not a score. Its unfinished answer had 71.2, 69.6, 62.3 and 66.0% right.
+From M1 on, `run.sh` freezes the box at a usage limit and continues the same session after the reset. Paused time does not count toward the three hours, and `pauses.txt` lists the pauses.
