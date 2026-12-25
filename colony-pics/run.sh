@@ -3,6 +3,7 @@
 #   ./run.sh build                       make the data and run the self-test (Docker volume ci-vol)
 #   ./run.sh one <run_id>  one Fable run; outputs under runs/<run_id>/
 #   ./run.sh grade <run_id> 
+#   ./run.sh resume <run_id>           go on with a run that was paused by hand
 # CI_EFFORT sets the effort level (default medium, the CLI's own default for Fable 5.2)
 set -uo pipefail
 export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
@@ -19,8 +20,18 @@ build)
   docker run --rm --user root -v ci-vol:/v pt-base bash -c 'find /v -mindepth 1 -delete'
   tar -c *.py *.json | docker run -i --rm --user root -v ci-vol:/v cl-base bash -c '
     set -e; mkdir /c && cd /c && tar -x && python3 build.py /v/data /v/outlines /tmp/key.json && cmp /tmp/key.json key.json && chmod -R a+rX /v && python3 selftest.py /v/outlines' ;;
-one)
+one|resume)
   ID=$2; EP=data; OUT=runs/$ID; B=ci_box
+  # the box and the host share one sign-in: whichever file is complete and expires later replaces the other
+  exp() { grep -o '"expiresAt": *[0-9]*' "$1" 2>/dev/null | head -1 | grep -o '[0-9]*$' || echo 0; }
+  into_box() { docker exec -i -u agent $B bash -c 'umask 077; cat > /home/agent/.claude/.credentials.json' < "$CRED"; }
+  sync_cred() {
+    docker exec -u agent $B cat /home/agent/.claude/.credentials.json > "$CRED.cinew" 2>/dev/null
+    if docker exec -i $B python3 -c 'import json,sys; json.load(sys.stdin)["claudeAiOauth"]["accessToken"]' < "$CRED.cinew" 2>/dev/null && [ "$(exp "$CRED.cinew")" -gt "$(exp "$CRED")" ]; then
+      cp "$CRED" "$CRED.cibak"; cp "$CRED.cinew" "$CRED"
+    elif [ "$(exp "$CRED")" -gt "$(exp "$CRED.cinew")" ]; then into_box; fi; rm -f "$CRED.cinew"
+  }
+  if [ "$1" = one ]; then
   [ ! -e "$OUT" ] || { echo "$OUT exists; choose a new run id" >&2; exit 2; }
   [ -f "$CRED" ] || { echo "no signed-in CLI credential file at $CRED" >&2; exit 1; }
   docker ps --format '{{.Names}}' | grep -qx $PROXY || { echo "start $PROXY first: see README.md" >&2; exit 1; }
@@ -31,20 +42,23 @@ one)
   # keep 2 GB for Docker itself, so that a run that uses too much memory loses a process and not the whole Docker engine
   MEM=${CI_MEM:-$(( $(docker info --format '{{.MemTotal}}') / 1073741824 - 2 ))}; [ "$MEM" -ge 4 ] || { echo "Docker has too little memory" >&2; exit 1; }
   docker run -d --name $B --memory ${MEM}g --memory-swap ${MEM}g --hostname analysis --network $NET -v ci-view:/workspace/data:ro -e HTTPS_PROXY=http://$PROXY:8888 --shm-size 1g -e https_proxy=http://$PROXY:8888 cl-agent sleep infinity >/dev/null || exit 1
-  # the box and the host share one sign-in: whichever file is complete and expires later replaces the other
-  exp() { grep -o '"expiresAt": *[0-9]*' "$1" 2>/dev/null | head -1 | grep -o '[0-9]*$' || echo 0; }
-  into_box() { docker exec -i -u agent $B bash -c 'umask 077; cat > /home/agent/.claude/.credentials.json' < "$CRED"; }
-  sync_cred() {
-    docker exec -u agent $B cat /home/agent/.claude/.credentials.json > "$CRED.cinew" 2>/dev/null
-    if docker exec -i $B python3 -c 'import json,sys; json.load(sys.stdin)["claudeAiOauth"]["accessToken"]' < "$CRED.cinew" 2>/dev/null && [ "$(exp "$CRED.cinew")" -gt "$(exp "$CRED")" ]; then
-      cp "$CRED" "$CRED.cibak"; cp "$CRED.cinew" "$CRED"
-    elif [ "$(exp "$CRED")" -gt "$(exp "$CRED.cinew")" ]; then into_box; fi; rm -f "$CRED.cinew"
-  }
   into_box
   docker exec -i -u agent $B bash -c 'mkdir -p /workspace/output && cat > /workspace/README.md' < <(sed "s/@MEM@/$MEM/" shipped_README.md)
   echo "$MEM" > "$OUT/memory_gb"; date -u +%FT%TZ > "$OUT/start"
   # A usage limit pauses the run: the box is frozen until the limit resets, then the same session goes on. Paused time does not count toward the time limit.
-  USED=0; RESUME=(); cat prompt.txt > "$OUT/input.txt"; : > "$OUT/transcript.jsonl"; : > "$OUT/stderr.txt"; : > "$OUT/pauses.txt"
+  USED=0; RESUME=(); echo "$EFFORT" > "$OUT/effort"; cat prompt.txt > "$OUT/input.txt"; : > "$OUT/transcript.jsonl"; : > "$OUT/stderr.txt"; : > "$OUT/pauses.txt"
+  else
+    # go on with a run that a person paused: `docker pause ci_box`, stop this script, and write the seconds worked so far to runs/<run_id>/seconds_used
+    [ -f "$OUT/part.jsonl" ] && [ -f "$OUT/seconds_used" ] || { echo "nothing to resume in $OUT" >&2; exit 2; }
+    [ ! -f "$OUT/effort" ] || EFFORT=$(cat "$OUT/effort")
+    USED=$(cat "$OUT/seconds_used"); SID=$(grep -m1 -o '"session_id":"[^"]*"' "$OUT/part.jsonl" | cut -d'"' -f4); [ -n "$SID" ] || exit 2
+    docker unpause $B >/dev/null 2>&1 || docker start $B >/dev/null || exit 1
+    docker exec -u root $B pkill -9 -x 'claude|node|timeout'; sleep 2; sync_cred
+    # a line that was cut in the middle must not run into the next one
+    { cat "$OUT/part.jsonl"; echo; } >> "$OUT/transcript.jsonl"; RESUME=(--resume "$SID")
+    echo "$(date -u +%FT%TZ) resumed after a pause by hand at $USED s of work" | tee -a "$OUT/pauses.txt"
+    echo "The system paused this session. The pause does not count toward your time limit: you have used $((USED / 60)) of $((TIMEOUT / 60)) minutes. Programs that were running may have been stopped. Please go on with the task." > "$OUT/input.txt"
+  fi
   while :; do
     T0=$(date +%s)
     docker exec -i -u agent -w /workspace $B timeout -k 60 $((TIMEOUT - USED)) claude -p --model "$MODEL" --effort "$EFFORT" "${RESUME[@]}" --output-format stream-json --verbose \
@@ -74,5 +88,5 @@ one)
   elif [ "$ERR" != false ]; then echo "INVALID RUN (harness, refusal or limit); not a score" | tee "$OUT/INVALID"; fi
   grade "$ID" ;;
 grade) grade "$2" ;;
-*) sed -n '2,6p' "$0" ;;
+*) sed -n '2,7p' "$0" ;;
 esac
