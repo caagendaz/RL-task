@@ -73,6 +73,13 @@ one|resume)
     T1=$(date +%s); USED=$((USED + T1 - T0)); cat "$OUT/part.jsonl" >> "$OUT/transcript.jsonl"
     AT=$(grep '"type":"result"' "$OUT/part.jsonl" | tail -1 | grep '"is_error":true' | grep -oiE 'hit your [^"]*limit[^"]*resets [^"]*\(UTC\)' | sed -E 's/.*resets (.*) \(UTC\)/\1/')
     SID=$(grep -m1 -o '"session_id":"[^"]*"' "$OUT/part.jsonl" | cut -d'"' -f4); sync_cred
+    # a dropped connection or a stale sign-in is no fault of the solver: wait two minutes and go on with the same session, at most 10 times
+    if [ -z "$AT" ] && [ -n "$SID" ] && [ "${DROPS:=0}" -lt 10 ] && [ $((TIMEOUT - USED)) -gt 60 ] && grep '"type":"result"' "$OUT/part.jsonl" | tail -1 | grep '"is_error":true' |
+      grep -qiE 'certificate|connection|network|ENOTFOUND|EAI_AGAIN|ECONN|ETIMEDOUT|fetch failed|login|sign-?in|oauth|authenticat|API Error: (401|5[0-9][0-9])'; then
+      DROPS=$((DROPS + 1)); echo "$(date -u +%FT%TZ) connection or sign-in error $DROPS after $USED s of work" | tee -a "$OUT/pauses.txt"
+      docker pause $B >/dev/null; sleep 120; docker unpause $B >/dev/null; sync_cred; RESUME=(--resume "$SID")
+      echo "The connection was interrupted. The interruption does not count toward your time limit: you have used $((USED / 60)) of $((TIMEOUT / 60)) minutes. Please go on with the task." > "$OUT/input.txt"; continue
+    fi
     [ -n "$AT" ] && [ -n "$SID" ] && [ $((TIMEOUT - USED)) -gt 60 ] || break
     UNTIL=$(date -u -d "$AT" +%s 2>/dev/null) || break; [ "$UNTIL" -gt "$T1" ] || UNTIL=$((UNTIL + 86400)); WAIT=$((UNTIL - T1 + 120))
     [ "$WAIT" -le 21600 ] || break

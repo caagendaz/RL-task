@@ -10,4 +10,6 @@ The same films, key and rules as `../colony-pics`, but **at least 85%** of the l
     ./run.sh one R1
 
 **R1 is invalid and not a score.** Its sign-in expired after 51 minutes, because another client on the same computer had renewed the shared sign-in. `run.sh` now brings the two copies back in step every 20 seconds.
-R1 is replaced by R4, so the runs that count are R2, R3 and R4. This was decided without regard to its unfinished answer.
+
+**R2 is invalid and not a score.** The computer's network dropped out for about half a minute, 9 minutes into the run and before any answer was written. After such an error `run.sh` now waits and continues the same session, up to 10 times, without counting the wait.
+R1 and R2 are replaced, so the runs that count are R3, R4 and R5. This was decided without regard to the unfinished answers.
