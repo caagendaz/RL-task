@@ -73,3 +73,18 @@ Share right by kind of cell (medium = mean of Q1 to Q5):
 | path over 300 px | 438 | 53 | 66 | 78 | 59 |
 
 Number of divisions, cell length and crowding make little difference. Large moves are hard for every solver, so longer gaps would fail the reference program first. `../colony-crop` tests the one property where the program is ahead of M2.
+
+**More runs at `max` effort, same files as M1 and M2.** M4: **score 1**, with 93.6, 94.2, 81.7 and 90.6% right, 129 minutes. M5: **score 1**, with 94.5, 94.7, 90.4 and 93.8% right, 115 minutes.
+Both valid, no pause, no try at the network, key or source dataset. M5 once listed the processes in its box and saw the runner's command line (model, effort, time limit). M6 was paused on request after 6 minutes and is not a score.
+**So Fable passes 3 of 4 at `max` effort, and this version is not hard at that level.** M1 is the only run that failed.
+
+Why the scores rose from M1 to M5: nothing carried over. Every run had a new box with an empty home folder and output folder, the same 52 data files, and the same start record (model, CLI 2.1.353, tools). The image was rebuilt between M3 and G1;
+M3's and M6's boxes hold the same installed files by name and size. Four scores rise in order by chance 1 time in 24. The runs differ mainly in how they estimated motion (our reading, not tested by experiment):
+
+| | M1 | M2 | M4 | M5 |
+|---|---|---|---|---|
+| right overall (%) | 80.4 | 86.7 | 90.0 | 93.3 |
+| largest step over 70 px (%) | 54 | 38 | 56 | 68 |
+| motion | one smooth field, three starts | optical flow and shifted copies | four registrations compete by linking cost | seeds where two estimates agree, spread cell by cell |
+
+What is left: M5 has 260 wrong cells. 133 are also wrong in M4 (26 expected by chance), 88 of them with the same wrong start cell. 54 are wrong in all four runs, 33 of them in film_3. They move far and sit near the edge.
