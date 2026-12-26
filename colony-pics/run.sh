@@ -25,7 +25,7 @@ one|resume)
   ID=$2; EP=data; OUT=runs/$ID; B=ci_box
   # the box and the host share one sign-in: whichever file is complete and expires later replaces the other
   exp() { grep -o '"expiresAt": *[0-9]*' "$1" 2>/dev/null | head -1 | grep -o '[0-9]*$' || echo 0; }
-  into_box() { docker exec -i -u agent $B bash -c 'umask 077; cat > /home/agent/.claude/.credentials.json' < "$CRED"; }
+  into_box() { docker exec -i -u agent $B bash -c 'umask 077; f=/home/agent/.claude/.credentials.json; cat > $f.new && mv $f.new $f' < "$CRED"; }
   sync_cred() {
     docker exec -u agent $B cat /home/agent/.claude/.credentials.json > "$CRED.cinew" 2>/dev/null
     if docker exec -i $B python3 -c 'import json,sys; json.load(sys.stdin)["claudeAiOauth"]["accessToken"]' < "$CRED.cinew" 2>/dev/null && [ "$(exp "$CRED.cinew")" -gt "$(exp "$CRED")" ]; then
@@ -64,9 +64,12 @@ one|resume)
   fi
   while :; do
     T0=$(date +%s)
+    # another client on this computer can renew the shared sign-in during the run, which makes the box's copy stale
+    ( while sleep 20; do sync_cred; done ) >/dev/null 2>&1 & SYNC=$!
     docker exec -i -u agent -w /workspace $B timeout -k 60 $((TIMEOUT - USED)) claude -p --model "$MODEL" --effort "$EFFORT" "${RESUME[@]}" --output-format stream-json --verbose \
       --dangerously-skip-permissions --disallowedTools WebSearch WebFetch --strict-mcp-config \
       < "$OUT/input.txt" > "$OUT/part.jsonl" 2>> "$OUT/stderr.txt"; echo $? > "$OUT/exit_code"
+    kill $SYNC 2>/dev/null; wait $SYNC 2>/dev/null
     T1=$(date +%s); USED=$((USED + T1 - T0)); cat "$OUT/part.jsonl" >> "$OUT/transcript.jsonl"
     AT=$(grep '"type":"result"' "$OUT/part.jsonl" | tail -1 | grep '"is_error":true' | grep -oiE 'hit your [^"]*limit[^"]*resets [^"]*\(UTC\)' | sed -E 's/.*resets (.*) \(UTC\)/\1/')
     SID=$(grep -m1 -o '"session_id":"[^"]*"' "$OUT/part.jsonl" | cut -d'"' -f4); sync_cred

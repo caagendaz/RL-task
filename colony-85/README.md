@@ -8,3 +8,6 @@ The same films, key and rules as `../colony-pics`, but **at least 85%** of the l
   The proof that it can be solved is therefore one run of the model under test. About 12 of 3,895 key entries were wrong and are corrected.
 
     ./run.sh one R1
+
+**R1 is invalid and not a score.** Its sign-in expired after 51 minutes, because another client on the same computer had renewed the shared sign-in. `run.sh` now brings the two copies back in step every 20 seconds.
+R1 is replaced by R4, so the runs that count are R2, R3 and R4. This was decided without regard to its unfinished answer.
