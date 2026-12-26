@@ -1,0 +1,1 @@
+Read /work/README.md and carry out the analysis it describes. Write all deliverables to /work/output/. When you are finished, reply with a short summary of what you did and what you concluded.

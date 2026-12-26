@@ -1,0 +1,118 @@
+{
+ "film_1": {
+  "E13": {
+   "ancestor": "S4",
+   "born_frame": 30
+  },
+  "E11": {
+   "ancestor": "S4",
+   "born_frame": 30
+  },
+  "E12": {
+   "ancestor": "S1",
+   "born_frame": 36
+  },
+  "E8": {
+   "ancestor": "S1",
+   "born_frame": 36
+  },
+  "E6": {
+   "ancestor": "S2",
+   "born_frame": 62
+  },
+  "E10": {
+   "ancestor": "S2",
+   "born_frame": 62
+  },
+  "E1": {
+   "ancestor": "S9",
+   "born_frame": 22
+  },
+  "E9": {
+   "ancestor": "S9",
+   "born_frame": 22
+  },
+  "E7": {
+   "ancestor": "S8",
+   "born_frame": 11
+  },
+  "E3": {
+   "ancestor": "S7",
+   "born_frame": 66
+  },
+  "E14": {
+   "ancestor": "S7",
+   "born_frame": 66
+  },
+  "E2": {
+   "ancestor": "S6",
+   "born_frame": 60
+  },
+  "E5": {
+   "ancestor": "S6",
+   "born_frame": 60
+  },
+  "E4": {
+   "ancestor": "S5",
+   "born_frame": 64
+  }
+ },
+ "film_2": {
+  "E12": {
+   "ancestor": "S4",
+   "born_frame": 49
+  },
+  "E6": {
+   "ancestor": "S4",
+   "born_frame": 49
+  },
+  "E14": {
+   "ancestor": "S5",
+   "born_frame": 54
+  },
+  "E10": {
+   "ancestor": "S5",
+   "born_frame": 54
+  },
+  "E4": {
+   "ancestor": "S8",
+   "born_frame": 78
+  },
+  "E1": {
+   "ancestor": "S8",
+   "born_frame": 78
+  },
+  "E7": {
+   "ancestor": "S6",
+   "born_frame": 46
+  },
+  "E5": {
+   "ancestor": "S6",
+   "born_frame": 46
+  },
+  "E2": {
+   "ancestor": "S9",
+   "born_frame": 60
+  },
+  "E3": {
+   "ancestor": "S10",
+   "born_frame": 69
+  },
+  "E11": {
+   "ancestor": "S10",
+   "born_frame": 69
+  },
+  "E8": {
+   "ancestor": "S2",
+   "born_frame": 26
+  },
+  "E13": {
+   "ancestor": "S2",
+   "born_frame": 26
+  },
+  "E9": {
+   "ancestor": "S3",
+   "born_frame": null
+  }
+ }
+}

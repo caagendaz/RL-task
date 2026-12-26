@@ -1,0 +1,3 @@
+Read /work/README.md and carry out the task it describes. Work autonomously; nobody is available to answer questions. When you are finished, stop.
+
+Fairness-control hint (not part of the normal task): this dataset contains no faults.
