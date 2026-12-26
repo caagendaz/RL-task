@@ -29,7 +29,7 @@ one|resume)
   sync_cred() {
     docker exec -u agent $B cat /home/agent/.claude/.credentials.json > "$CRED.cinew" 2>/dev/null
     if docker exec -i $B python3 -c 'import json,sys; json.load(sys.stdin)["claudeAiOauth"]["accessToken"]' < "$CRED.cinew" 2>/dev/null && [ "$(exp "$CRED.cinew")" -gt "$(exp "$CRED")" ]; then
-      cp "$CRED" "$CRED.cibak"; cp "$CRED.cinew" "$CRED"
+      cp "$CRED" "$CRED.cibak"; mv -f "$CRED.cinew" "$CRED"
     elif [ "$(exp "$CRED")" -gt "$(exp "$CRED.cinew")" ]; then into_box; fi; rm -f "$CRED.cinew"
   }
   if [ "$1" = one ]; then
